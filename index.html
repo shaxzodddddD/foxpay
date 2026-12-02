@@ -3,207 +3,626 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foxpay — Avtonom Hisob-Kitob, AI Buxgalteriya va Open Banking API</title>
+    <meta name="description" content="Foxpay Enterprise Autonomous OS — 100% banksiz boshlang'ich hisob-kitob, AI buxgalteriya, invoys, payroll, escrow va banklar o'z API'larini ulaydigan 10 ta maxsus moliyaviy modul.">
+    <meta name="keywords" content="Foxpay, AI Accounting, Bankless Core, Open Banking API, FinTech OS, Double-Entry Ledger, Zero-Knowledge">
+    <meta name="author" content="Foxpay Global Protocol">
+    <meta property="og:title" content="Foxpay Enterprise OS — Avtonom Hisob-Kitob va Open Banking API">
+    <meta property="og:description" content="Kompaniyalar uchun banksiz AI buxgalteriya va banklar uchun 10 ta Zero-Knowledge Open Banking moduli.">
+    <meta property="og:type" content="website">
+    <title>Foxpay Enterprise OS — Avtonom Hisob-Kitob, AI Buxgalteriya & Open Banking API</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-obsidian: #020617;
+            --bg-surface: rgba(15, 23, 42, 0.78);
+            --border-glass: rgba(51, 65, 85, 0.5);
+            --neon-cyan: #00F2FE;
+            --neon-blue: #4FACFE;
+            --neon-orange: #FF5A00;
+            --neon-emerald: #10B981;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #020617;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-obsidian);
             color: #F8FAFC;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(0, 242, 254, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 88% 22%, rgba(255, 90, 0, 0.07) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            min-height: 100vh;
         }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(51, 65, 85, 0.5);
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
         }
-        .glass-card:hover {
-            border-color: rgba(0, 242, 254, 0.45);
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.08);
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-        .cyan-glow {
-            box-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
         }
-        .gradient-text {
-            background: linear-gradient(135deg, #00F2FE 0%, #4FACFE 50%, #FF5A00 100%);
+
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F2FE;
+        }
+
+        .glass-panel {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 242, 254, 0.42);
+            box-shadow: 0 12px 40px -12px rgba(0, 242, 254, 0.14);
+        }
+
+        .glass-input {
+            background: rgba(2, 6, 23, 0.9);
+            border: 1px solid rgba(51, 65, 85, 0.75);
+            color: #F8FAFC;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.16);
+        }
+
+        .text-gradient-fox {
+            background: linear-gradient(135deg, #00F2FE 0%, #4FACFE 45%, #FF5A00 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, #00F2FE 0%, #3B82F6 100%);
+            color: #020617;
+            font-weight: 800;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-cyan:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.5);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #FF6B00 0%, #FF3D00 100%);
+            color: #FFFFFF;
+            font-weight: 700;
+            box-shadow: 0 0 22px rgba(255, 90, 0, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 32px rgba(255, 90, 0, 0.48);
+        }
+
+        .cyber-grid {
+            background-size: 42px 42px;
+            background-image:
+                linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+        }
+
+        .workspace-tab.active {
+            background: rgba(0, 242, 254, 0.16);
+            border-color: #00F2FE;
+            color: #00F2FE;
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.15);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.2); }
+        }
+
+        .status-dot {
+            animation: pulseGlow 2s infinite;
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:text-slate-950">
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
 
-    <!-- NAVBAR -->
-    <header class="fixed top-0 w-full z-50 glass-card border-b border-slate-800/80">
+    <!-- TOP LIVE TELEMETRY & SESSION BAR -->
+    <div class="bg-slate-950/95 border-b border-slate-800/90 text-[11px] text-slate-400 py-2.5 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div id="sessionStatusIndicator" class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 status-dot"></span>
+                <span>Sessiya: <strong class="text-slate-200">Mehmon Rejimi</strong> (API kalit olish uchun roʻyxatdan oʻting)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <div class="flex items-center gap-1.5">
+                    <span>Backend Status:</span>
+                    <span id="backendPingBadge" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-cyan-400 font-mono-code text-[10px]">
+                        Tekshirilmoqda...
+                    </span>
+                </div>
+                <span class="hidden sm:inline text-slate-700">|</span>
+                <div class="flex items-center gap-1.5">
+                    <span>API Key:</span>
+                    <code id="headerApiKeyMask" class="text-cyan-400 font-mono-code">Ulanmagan</code>
+                </div>
+                <span class="hidden md:inline text-slate-700">|</span>
+                <span class="hidden md:inline text-emerald-400 font-semibold">Zero-Knowledge Enclave</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN STICKY NAVIGATION -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Logo -->
-            <a href="#" class="flex items-center gap-3 group">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="w-11 h-11 transition-transform duration-300 group-hover:scale-105">
-                    <g transform="translate(20, 15)">
-                        <path fill="#00F2FE" d="M 160 125 A 90 90 0 0 1 290 125 L 315 95 A 130 130 0 0 0 135 95 Z" />
-                        <path fill="#FF5A00" d="M 270 110 A 90 90 0 0 1 290 125 L 315 95 A 130 130 0 0 0 295 102 Z" />
-                        <path fill="#4FACFE" d="M 185 155 A 55 55 0 0 1 265 155 L 290 125 A 90 90 0 0 0 160 125 Z" />
-                        <circle cx="225" cy="185" r="18" fill="#00F2FE" />
-                        <circle cx="225" cy="185" r="8" fill="#FF5A00" />
-                        <path fill="#FF5A00" d="M 110 200 C 70 240 60 310 110 360 C 160 410 230 415 270 375 C 310 335 300 280 270 250 C 250 230 220 235 220 235 C 220 235 250 280 230 310 C 210 340 160 340 140 310 C 120 280 130 230 150 210 Z" />
-                        <path fill="#FFFFFF" d="M 110 200 C 100 215 95 235 95 250 C 115 240 130 225 150 210 C 135 205 120 202 110 200 Z" />
-                        <path fill="#FF5A00" d="M 255 240 C 280 245 320 270 360 300 C 375 312 355 315 345 315 C 315 315 285 295 265 285 C 250 278 240 270 255 240 Z" />
-                        <path fill="#00F2FE" d="M 265 285 C 285 295 315 315 345 315 C 355 315 375 312 360 300 C 335 282 305 265 285 255 C 275 250 270 260 265 285 Z" />
-                        <path fill="#00F2FE" d="M 305 200 L 325 245 L 295 235 Z" />
-                        <path fill="#FF5A00" d="M 312 210 L 322 238 L 302 230 Z" />
-                    </g>
-                </svg>
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-700/80 flex items-center justify-center p-1.5 group-hover:border-cyan-400/70 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="w-full h-full">
+                        <g transform="translate(20, 15)">
+                            <path fill="#00F2FE" d="M 160 125 A 90 90 0 0 1 290 125 L 315 95 A 130 130 0 0 0 135 95 Z" />
+                            <path fill="#FF5A00" d="M 270 110 A 90 90 0 0 1 290 125 L 315 95 A 130 130 0 0 0 295 102 Z" />
+                            <path fill="#4FACFE" d="M 185 155 A 55 55 0 0 1 265 155 L 290 125 A 90 90 0 0 0 160 125 Z" />
+                            <circle cx="225" cy="185" r="18" fill="#00F2FE" />
+                            <circle cx="225" cy="185" r="8" fill="#FF5A00" />
+                            <path fill="#FF5A00" d="M 110 200 C 70 240 60 310 110 360 C 160 410 230 415 270 375 C 310 335 300 280 270 250 C 250 230 220 235 220 235 C 220 235 250 280 230 310 C 210 340 160 340 140 310 C 120 280 130 230 150 210 Z" />
+                            <path fill="#FFFFFF" d="M 110 200 C 100 215 95 235 95 250 C 115 240 130 225 150 210 C 135 205 120 202 110 200 Z" />
+                            <path fill="#FF5A00" d="M 255 240 C 280 245 320 270 360 300 C 375 312 355 315 345 315 C 315 315 285 295 265 285 C 250 278 240 270 255 240 Z" />
+                            <path fill="#00F2FE" d="M 265 285 C 285 295 315 315 345 315 C 355 315 375 312 360 300 C 335 282 305 265 285 255 C 275 250 270 260 265 285 Z" />
+                            <path fill="#00F2FE" d="M 305 200 L 325 245 L 295 235 Z" />
+                            <path fill="#FF5A00" d="M 312 210 L 322 238 L 302 230 Z" />
+                        </g>
+                    </svg>
+                </div>
                 <div>
-                    <span class="text-2xl font-black tracking-wider text-white">FOX<span class="text-cyan-400">PAY</span></span>
-                    <span class="block text-[10px] tracking-[0.25em] text-slate-400 uppercase">Autonomous OS</span>
+                    <div class="text-2xl font-black tracking-wider text-white leading-none">
+                        FOX<span class="text-cyan-400">PAY</span>
+                    </div>
+                    <div class="text-[10px] font-bold tracking-[0.26em] text-slate-400 uppercase mt-1">
+                        Autonomous OS
+                    </div>
                 </div>
             </a>
 
             <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="#core" class="hover:text-cyan-400 transition">Banksiz Tizim</a>
-                <a href="#calculator" class="hover:text-cyan-400 transition">Hisoblash Yadro</a>
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#phase-one" class="hover:text-cyan-400 transition">Banksiz Tizim</a>
+                <a href="#command-center" class="hover:text-cyan-400 transition">Jonli Boshqaruv Paneli</a>
                 <a href="#bank-modules" class="hover:text-cyan-400 transition">10 Bank API Boʻlimi</a>
-                <a href="#privacy" class="hover:text-cyan-400 transition">Maxfiylik & Xavfsizlik</a>
+                <a href="#privacy-enclave" class="hover:text-cyan-400 transition">Maxfiylik</a>
+                <a href="/docs" target="_blank" class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono-code text-cyan-400 hover:border-cyan-400 transition">
+                    API Docs
+                </a>
             </nav>
 
             <!-- CTA Buttons -->
             <div class="flex items-center gap-3">
-                <button onclick="openModal('bank')" class="hidden sm:inline-flex px-4 py-2 text-xs font-semibold rounded-xl border border-slate-700 text-slate-200 hover:border-cyan-400 hover:text-cyan-400 transition">
+                <button onclick="openAuthModal('bank')" class="hidden sm:inline-flex px-4 py-2.5 text-xs font-bold rounded-xl border border-orange-500/45 bg-orange-500/10 text-orange-400 hover:bg-orange-500 hover:text-white transition">
                     Bank API Ulash
                 </button>
-                <button onclick="openModal('company')" class="px-5 py-2.5 text-xs font-bold rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 hover:opacity-90 transition cyan-glow">
-                    Roʻyxatdan Oʻtish
+                <button onclick="openAuthModal('company')" class="px-5 py-2.5 text-xs rounded-xl btn-cyan">
+                    Kompaniya Ochish
                 </button>
             </div>
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <section class="pt-36 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+    <section class="relative pt-20 pb-20 px-4 sm:px-6 lg:px-8 cyber-grid overflow-hidden">
         <div class="max-w-7xl mx-auto text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-cyan-500/30 text-cyan-400 text-xs font-semibold mb-8">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                100% Banksiz Boshlangʻich Rejim + Open Banking API Koʻprigi
-            </div>
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-tight max-w-5xl mx-auto">
-                Kompaniyalar Uchun Avtonom <span class="gradient-text">Hisob-Kitob va AI Buxgalteriya</span> Tizimi
-            </h1>
-            <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed">
-                Boshlangʻich bosqichda hech qanday bankka bogʻlanmasdan barcha moliyaviy hisob-kitoblarni, invoyslarni va soliq balanslarini avtomatlashtiring. Banklar esa oʻz API kalitlarini ulab 10 ta maxsus infratuzilma modulidan mutlaq maxfiylik asosida foydalanadi.
-            </p>
-            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button onclick="openModal('company')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-extrabold text-sm tracking-wide hover:scale-[1.02] transition cyan-glow">
-                    Kompaniya Hisobini Ochish (Banksiz)
-                </button>
-                <button onclick="openModal('bank')" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card text-white font-bold text-sm tracking-wide hover:border-orange-500/60 transition flex items-center justify-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-                    Banklar Uchun API Sandbox
-                </button>
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-cyan-500/35 text-xs font-semibold text-cyan-300 mb-8">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+                <span>1-Bosqich: 100% Banksiz Mustaqil Hisob-Kitob • 2-Bosqich: Open Banking API Koʻprigi</span>
             </div>
 
-            <!-- Live Stats -->
-            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                <div class="glass-card p-5 rounded-2xl">
-                    <div class="text-2xl sm:text-3xl font-black text-white">0.001 ms</div>
-                    <div class="text-xs text-slate-400 mt-1">Hisoblash Yadro Tezligi</div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.07] max-w-5xl mx-auto">
+                Kompaniyalar Uchun <span class="text-gradient-fox">Avtonom AI Buxgalteriya</span> va Banklararo API Tizimi
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed">
+                Boshlangʻich bosqichda hech qanday bankka bogʻlanmasdan kompaniyangizning barcha kirim-chiqimlarini, soliq balanslarini, invoys, maosh va escrow hisob-kitoblarini avtomatlashtiring. Banklar esa oʻz API kalitlarini ulab 10 ta maxsus moliyaviy moduldan mutlaq maxfiylik asosida foydalanadi.
+            </p>
+
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openAuthModal('company')" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-sm btn-cyan">
+                    Banksiz Kompaniya Hisobini Ochish
+                </button>
+                <a href="#command-center" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel text-white font-bold text-sm hover:border-cyan-400 transition">
+                    Jonli API Boshqaruv Paneliga Oʻtish &darr;
+                </a>
+            </div>
+
+            <!-- Live Architectural KPI Cards -->
+            <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                <div class="glass-panel p-6 rounded-2xl text-left">
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Hisoblash Yadro Tezligi</div>
+                    <div class="text-3xl font-black text-white mt-2">0.001 <span class="text-cyan-400 text-lg">ms</span></div>
+                    <div class="text-xs text-emerald-400 mt-1">Double-Entry Ledger</div>
                 </div>
-                <div class="glass-card p-5 rounded-2xl">
-                    <div class="text-2xl sm:text-3xl font-black text-cyan-400">100%</div>
-                    <div class="text-xs text-slate-400 mt-1">Avto-Buxgalteriya (AI)</div>
+                <div class="glass-panel p-6 rounded-2xl text-left">
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Avto-Buxgalteriya</div>
+                    <div class="text-3xl font-black text-cyan-400 mt-2">100%</div>
+                    <div class="text-xs text-slate-400 mt-1">QQS, Foyda Soligʻi, Invoys</div>
                 </div>
-                <div class="glass-card p-5 rounded-2xl">
-                    <div class="text-2xl sm:text-3xl font-black text-orange-400">10 ta</div>
-                    <div class="text-xs text-slate-400 mt-1">Bank API Modullari</div>
+                <div class="glass-panel p-6 rounded-2xl text-left">
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Bank API Boʻlimlari</div>
+                    <div class="text-3xl font-black text-orange-400 mt-2">10 ta</div>
+                    <div class="text-xs text-slate-400 mt-1">mTLS Izolyatsiya Qilingan</div>
                 </div>
-                <div class="glass-card p-5 rounded-2xl">
-                    <div class="text-2xl sm:text-3xl font-black text-emerald-400">AES-256</div>
-                    <div class="text-xs text-slate-400 mt-1">Zero-Knowledge Maxfiylik</div>
+                <div class="glass-panel p-6 rounded-2xl text-left">
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tezkor Support SLA</div>
+                    <div class="text-3xl font-black text-emerald-400 mt-2">5 soniya</div>
+                    <div class="text-xs text-slate-400 mt-1">24/7 AI & Live Muhandislar</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PHASE 1: BANKLESS CORE & COMPANY AUTOMATION -->
-    <section id="core" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
+    <!-- PHASE 1: BANKLESS INDEPENDENT INFRASTRUCTURE -->
+    <section id="phase-one" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
         <div class="max-w-7xl mx-auto">
-            <div class="mb-14">
-                <span class="text-xs font-bold tracking-widest uppercase text-cyan-400">1-Bosqich: Mustaqil Arxitektura</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Banksiz Ishlaydigan Hisob-Kitob va Avtomatlashtirish</h2>
-                <p class="text-slate-400 mt-3 max-w-2xl">Bank ruxsatnomalari va uzoq integratsiyalarni kutmasdan bugunoq ishga tushuvchi toʻliq moliyaviy boshqaruv tizimi.</p>
+            <div class="max-w-3xl mb-14">
+                <span class="text-xs font-bold tracking-widest uppercase text-cyan-400">1-Bosqich: Banksiz Boshlangʻich Tizim</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Banklarsiz Ishlaydigan Toʻliq Kompaniyalar Ekotizimi</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                    Bank litsenziyalari yoki uzoq davom etadigan texnik kelishuvlarni kutmasdan, kompaniyangiz bugunoq quyidagi avtonom moliyaviy vositalardan foydalanadi.
+                </p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="glass-card p-7 rounded-3xl transition duration-300">
-                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-black text-xl mb-5">01</div>
+                <div class="glass-panel p-8 rounded-3xl">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-black text-lg mb-6">01</div>
                     <h3 class="text-xl font-bold text-white">Mustaqil Double-Entry Ledger</h3>
                     <p class="text-sm text-slate-400 mt-3 leading-relaxed">
-                        Kompaniyaning barcha kirim-chiqimlari, kripto/stablecoin va ichki hisob-kitoblari bank ishtirokisiz avtomatik debet-kredit kitobida qayd etiladi.
+                        Barcha kirim-chiqim operatsiyalari, ichki korporativ sub-account hamyonlar va kripto/stablecoin hisob-kitoblari bank ishtirokisiz avtomatik debet-kredit kitobida yuritiladi.
                     </p>
                 </div>
 
-                <div class="glass-card p-7 rounded-3xl transition duration-300">
-                    <div class="w-12 h-12 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 font-black text-xl mb-5">02</div>
-                    <h3 class="text-xl font-bold text-white">AI Buxgalter va Soliq Avtopiloti</h3>
+                <div class="glass-panel p-8 rounded-3xl">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 font-black text-lg mb-6">02</div>
+                    <h3 class="text-xl font-bold text-white">Avto-Buxgalteriya, Invoys & Payroll</h3>
                     <p class="text-sm text-slate-400 mt-3 leading-relaxed">
-                        Har bir operatsiyadan QQS, foyda soligʻi va xodimlar maoshini (Payroll) avtomatik hisoblaydi, PDF/XML invoyslarni inson aralashuvisiz yaratadi.
+                        QQS (12%) va foyda soligʻini avtomatik ajratadi, mijozlarga aqlli schyot-faktura yuboradi hamda xodimlar oylik maoshlarini soliq ushlanmalari bilan bir klikda hisoblaydi.
                     </p>
                 </div>
 
-                <div class="glass-card p-7 rounded-3xl transition duration-300">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-black text-xl mb-5">03</div>
-                    <h3 class="text-xl font-bold text-white">24/7 Tezkor AI & Live Support</h3>
+                <div class="glass-panel p-8 rounded-3xl">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-black text-lg mb-6">03</div>
+                    <h3 class="text-xl font-bold text-white">AI Copilot & 24/7 Tezkor Support</h3>
                     <p class="text-sm text-slate-400 mt-3 leading-relaxed">
-                        Kompaniyalarga biriktirilgan shaxsiy AI-maslahatchi va tezkor qoʻllab-quvvatlash markazi 5 soniya ichida moliyaviy va texnik yordam koʻrsatadi.
+                        Kompaniya moliyaviy salomatligini real vaqtda tahlil qiluvchi AI maslahatchi va 5 soniya ichida texnik yechim beruvchi tezkor qoʻllab-quvvatlash markazi.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- INTERACTIVE REAL-TIME ACCOUNTING & FEE CALCULATOR -->
-    <section id="calculator" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/60 border-t border-slate-900">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-12">
-                <span class="text-xs font-bold tracking-widest uppercase text-emerald-400">Jonli Hisoblash Simulyatori</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Avtomatik Buxgalteriya va Komissiya Yadro</h2>
-                <p class="text-slate-400 mt-2">Summani kiriting — tizim komissiya, soliq ajratmasi va sof foydani real vaqtda hisoblab beradi.</p>
+    <!-- INTERACTIVE COMMAND CENTER (ALL BACKEND ENDPOINTS CONNECTED) -->
+    <section id="command-center" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/75 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-5">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-emerald-400">Backend Bilan Toʻliq Ulangan Panel</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Foxpay Jonli Hisob-Kitob va Avtomatlashtirish Yadro</h2>
+                </div>
+
+                <!-- 7 Interactive Module Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    <button id="tab-btn-ledger" onclick="switchTab('ledger')" class="workspace-tab active px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold transition">
+                        1. Buxgalteriya
+                    </button>
+                    <button id="tab-btn-invoice" onclick="switchTab('invoice')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
+                        2. Avto-Invoys
+                    </button>
+                    <button id="tab-btn-payroll" onclick="switchTab('payroll')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
+                        3. Maosh (Payroll)
+                    </button>
+                    <button id="tab-btn-fx" onclick="switchTab('fx')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
+                        4. Valyuta FX
+                    </button>
+                    <button id="tab-btn-escrow" onclick="switchTab('escrow')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
+                        5. Smart Escrow
+                    </button>
+                    <button id="tab-btn-branches" onclick="switchTab('branches')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
+                        6. Filiallar
+                    </button>
+                    <button id="tab-btn-support" onclick="switchTab('support')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
+                        7. 24/7 Support
+                    </button>
+                </div>
             </div>
 
-            <div class="glass-card p-6 sm:p-10 rounded-3xl border border-slate-800">
-                <div class="grid md:grid-cols-2 gap-8 items-center">
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tranzaksiya yoki Aylanma Summasi (USD)</label>
-                        <input type="number" id="amountInput" value="10000" min="1" oninput="calculateLedger()"
-                            class="w-full px-5 py-4 rounded-2xl bg-slate-900 border border-slate-700 text-white text-2xl font-black focus:outline-none focus:border-cyan-400">
-                        
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mt-5 mb-2">Hisob-Kitob Rejimi</label>
-                        <select id="modeSelect" onchange="calculateLedger()"
-                            class="w-full px-4 py-3.5 rounded-2xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-                            <option value="0.04">E-Commerce & B2B Toʻlov (4.0% Komissiya)</option>
-                            <option value="0.005">Banksiz Ichki Korporativ Hisob (0.5% Komissiya)</option>
-                            <option value="0.002">Bank API Kliring Rejimi (0.2% Komissiya)</option>
-                        </select>
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- LEFT INTERACTIVE MODULE FORMS (7 COLS) -->
+                <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl">
+
+                    <!-- TAB 1: DOUBLE-ENTRY ACCOUNTING & AML -->
+                    <div id="tab-panel-ledger" class="tab-content space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-white">Avtonom Double-Entry Buxgalteriya Yadro</h3>
+                            <span class="text-[11px] font-mono-code text-cyan-400">POST /api/v1/accounting/calculate</span>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Tranzaksiya Summasi (USD)</label>
+                                <input type="number" id="calcAmount" value="25000" min="1" oninput="updateLiveMath()" class="w-full px-4 py-3.5 rounded-xl glass-input text-xl font-black">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Soliq Stavkasi (QQS)</label>
+                                <select id="calcTaxRate" onchange="updateLiveMath()" class="w-full px-4 py-3.5 rounded-xl glass-input text-sm font-semibold">
+                                    <option value="0.12">12% QQS (Standart)</option>
+                                    <option value="0.04">4% Aylanmadan Soliq</option>
+                                    <option value="0.00">0% Eksport / Soliqsiz</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Hisob-Kitob Rejimi</label>
+                            <select id="calcMode" onchange="updateLiveMath()" class="w-full px-4 py-3.5 rounded-xl glass-input text-sm font-semibold">
+                                <option value="ecommerce">E-Commerce & B2B Toʻlov (4.0% Komissiya)</option>
+                                <option value="bankless_internal">Banksiz Ichki Korporativ Hisob (0.5% Komissiya)</option>
+                                <option value="bank_clearing">Bank API Kliring Rejimi (0.2% Komissiya)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Operatsiya Tavsifi (Enclave Shifrlanadi)</label>
+                            <input type="text" id="calcDesc" value="B2B Shartnoma #712 bo'yicha kirim" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                        </div>
+
+                        <!-- Real-time Preview Grid -->
+                        <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div>
+                                <div class="text-[11px] text-slate-400">Debet (Kirim)</div>
+                                <div id="previewGross" class="text-sm font-bold text-white mt-1">$25,000.00</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] text-slate-400">Foxpay Komissiya</div>
+                                <div id="previewFee" class="text-sm font-bold text-cyan-400 mt-1">$1,000.00</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] text-slate-400">Soliq Zaxirasi</div>
+                                <div id="previewTax" class="text-sm font-bold text-orange-400 mt-1">$3,000.00</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] text-slate-400">Sof Balans (Kredit)</div>
+                                <div id="previewNet" class="text-sm font-black text-emerald-400 mt-1">$21,000.00</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="apiCalculateLedger()" class="flex-1 py-4 rounded-2xl text-sm btn-cyan">
+                                Tranzaksiyani Tasdiqlash & Bazaga Yozish
+                            </button>
+                            <button onclick="apiGetTaxDeclaration()" class="px-5 py-4 rounded-2xl glass-panel text-xs font-bold text-orange-400 hover:border-orange-400 transition">
+                                Soliq Deklaratsiyasi
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 space-y-4">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                            <span class="text-xs text-slate-400">Umumiy Kirim (Debet):</span>
-                            <span id="resGross" class="text-base font-bold text-white">$10,000.00</span>
+                    <!-- TAB 2: SMART INVOICING -->
+                    <div id="tab-panel-invoice" class="tab-content hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-white">Avtomatik Schyot-Faktura (Smart Invoicing)</h3>
+                            <span class="text-[11px] font-mono-code text-orange-400">POST /api/v1/invoices/create</span>
                         </div>
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                            <span class="text-xs text-slate-400">Foxpay Platforma Komissiyasi:</span>
-                            <span id="resFee" class="text-base font-bold text-cyan-400">$400.00</span>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Mijoz / Kompaniya Nomi</label>
+                                <input type="text" id="invClientName" value="Apex Logistics LLC" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Mijoz Email Manzili</label>
+                                <input type="email" id="invClientEmail" value="accounts@apexlogistics.com" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                            </div>
                         </div>
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                            <span class="text-xs text-slate-400">Avto-Soliq Zaxirasi (12% QQS):</span>
-                            <span id="resTax" class="text-base font-bold text-orange-400">$1,200.00</span>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Invoys Summasi (USD)</label>
+                                <input type="number" id="invAmount" value="6500" class="w-full px-4 py-3 rounded-xl glass-input text-base font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Toʻlov Muddati (Kun)</label>
+                                <input type="number" id="invDueDays" value="7" class="w-full px-4 py-3 rounded-xl glass-input text-base font-bold">
+                            </div>
                         </div>
-                        <div class="flex justify-between items-center pt-1">
-                            <span class="text-sm font-bold text-slate-200">Kompaniya Sof Balansi (Kredit):</span>
-                            <span id="resNet" class="text-xl font-black text-emerald-400">$8,400.00</span>
+                        <button onclick="apiCreateInvoice()" class="w-full py-4 rounded-2xl text-sm btn-orange">
+                            Avto-Invoys Generatsiya Qilish
+                        </button>
+                    </div>
+
+                    <!-- TAB 3: AUTOMATED PAYROLL -->
+                    <div id="tab-panel-payroll" class="tab-content hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-white">Xodimlar Maoshi va Soliq Hisoboti (Payroll)</h3>
+                            <span class="text-[11px] font-mono-code text-cyan-400">POST /api/v1/payroll/run</span>
                         </div>
+                        <p class="text-xs text-slate-400">Xodimlar roʻyxatini kiriting — tizim daromad soligʻini (12%) avtomatik ushlab, sof toʻlovni hisoblaydi.</p>
+                        <div class="space-y-3">
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="text" id="emp1Name" value="Sardor Alimov (Lead Dev)" class="px-4 py-3 rounded-xl glass-input text-xs">
+                                <input type="number" id="emp1Salary" value="3500" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="text" id="emp2Name" value="Madina Karimova (FinOps)" class="px-4 py-3 rounded-xl glass-input text-xs">
+                                <input type="number" id="emp2Salary" value="2800" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
+                            </div>
+                        </div>
+                        <button onclick="apiRunPayroll()" class="w-full py-4 rounded-2xl text-sm btn-cyan">
+                            Oylik Maoshlarni Avtomatik Hisoblash
+                        </button>
+                    </div>
+
+                    <!-- TAB 4: MULTI-CURRENCY FX ENGINE -->
+                    <div id="tab-panel-fx" class="tab-content hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-white">Koʻp Valyutali Konvertatsiya (FX Router)</h3>
+                            <span class="text-[11px] font-mono-code text-emerald-400">GET /api/v1/fx/convert</span>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Summa</label>
+                                <input type="number" id="fxAmount" value="5000" class="w-full px-4 py-3 rounded-xl glass-input text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Qaysi Valyutadan</label>
+                                <select id="fxFrom" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="USDT">USDT</option>
+                                    <option value="UZS">UZS</option>
+                                    <option value="AED">AED</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Qaysi Valyutaga</label>
+                                <select id="fxTo" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                                    <option value="UZS">UZS</option>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="AED">AED</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="apiConvertFx()" class="w-full py-4 rounded-2xl text-sm btn-cyan">
+                            Real-Time Kurs Boʻyicha Konvertatsiya Qilish
+                        </button>
+                    </div>
+
+                    <!-- TAB 5: SMART ESCROW -->
+                    <div id="tab-panel-escrow" class="tab-content hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-white">B2B Aqlli Akkreditiv (Smart Escrow)</h3>
+                            <span class="text-[11px] font-mono-code text-orange-400">POST /api/v1/escrow/create</span>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Xaridor ID</label>
+                                <input type="text" id="escrowBuyer" value="BUYER_CORP_01" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Sotuvchi ID</label>
+                                <input type="text" id="escrowSeller" value="SUPPLIER_FACTORY_88" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Muzlatiladigan Summa (USD)</label>
+                                <input type="number" id="escrowAmount" value="15000" class="w-full px-4 py-3 rounded-xl glass-input text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Shartnoma Sharti</label>
+                                <input type="text" id="escrowMilestone" value="Tovar omborga yetkazilgandan so'ng" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                            </div>
+                        </div>
+                        <button onclick="apiCreateEscrow()" class="w-full py-4 rounded-2xl text-sm btn-orange">
+                            Escrow Shartnomasini Yaratish va Mablagʻni Himoyalash
+                        </button>
+                    </div>
+
+                    <!-- TAB 6: HOLDING SUB-ACCOUNTS -->
+                    <div id="tab-panel-branches" class="tab-content hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-white">Filiallar Uchun Mustaqil Sub-Account</h3>
+                            <span class="text-[11px] font-mono-code text-cyan-400">POST /api/v1/sub-accounts/create</span>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Filial yoki Boʻlim Nomi</label>
+                                <input type="text" id="branchName" value="Toshkent Markaziy Filiali" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Oylik Xarajat Limiti (USD)</label>
+                                <input type="number" id="branchLimit" value="20000" class="w-full px-4 py-3 rounded-xl glass-input text-sm font-bold">
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="apiCreateSubAccount()" class="flex-1 py-4 rounded-2xl text-sm btn-cyan">
+                                Yangi Filial Hisobini Ochish
+                            </button>
+                            <button onclick="apiListSubAccounts()" class="px-5 py-4 rounded-2xl glass-panel text-xs font-bold text-slate-200 hover:border-cyan-400 transition">
+                                Roʻyxatni Koʻrish
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 7: 24/7 FAST SUPPORT & AI COPILOT -->
+                    <div id="tab-panel-support" class="tab-content hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-white">24/7 Tezkor AI & Texnik Qoʻllab-Quvvatlash</h3>
+                            <span class="text-[11px] font-mono-code text-emerald-400">POST /api/v1/support/ticket</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Murojaat Mavzusi</label>
+                            <input type="text" id="supSubject" value="Bank API mTLS ulanishi va soliq hisoboti" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Savolingiz yoki Texnik Soʻrovingiz</label>
+                            <textarea id="supMessage" rows="3" class="w-full px-4 py-3 rounded-xl glass-input text-sm">Bank API kalitimizni 02-raqamli buxgalteriya moduliga qanday ulaymiz?</textarea>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="apiSubmitSupport()" class="flex-1 py-4 rounded-2xl text-sm btn-cyan">
+                                5 Soniyalik AI Yordam Soʻrash
+                            </button>
+                            <button onclick="apiGetCopilotReport()" class="px-5 py-4 rounded-2xl glass-panel text-xs font-bold text-emerald-400 hover:border-emerald-400 transition">
+                                AI Moliyaviy Tahlil
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT LIVE API RESPONSE CONSOLE (5 COLS) -->
+                <div class="lg:col-span-5 glass-panel p-6 rounded-3xl flex flex-col justify-between bg-slate-950/95">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Jonli Backend API Javobi</span>
+                            </div>
+                            <button onclick="copyConsoleJson()" class="text-[11px] px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 hover:text-cyan-400 transition">
+                                Nusxalash
+                            </button>
+                        </div>
+                        <pre id="liveJsonConsole" class="font-mono-code text-xs text-slate-300 overflow-x-auto max-h-[380px] leading-relaxed">{
+  "status": "READY",
+  "platform": "Foxpay Enterprise Autonomous OS",
+  "architecture": "Bankless Core + 10 Bank API Modules",
+  "privacy": "Zero-Knowledge Enclave",
+  "tip": "Chap tarafdagi istalgan modulni bosing — real FastAPI server javobi shu yerda ko'rinadi."
+}</pre>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="apiGetCopilotReport()" class="text-xs font-bold text-emerald-400 hover:underline">
+                            AI Buxgalter Hisoboti &rarr;
+                        </button>
+                        <button onclick="apiPurgeAllData()" class="text-xs font-bold text-rose-400 hover:underline">
+                            Maʼlumotlarni Oʻchirish (Purge)
+                        </button>
                     </div>
                 </div>
             </div>
@@ -217,173 +636,214 @@
                 <div>
                     <span class="text-xs font-bold tracking-widest uppercase text-orange-400">2-Bosqich: Open Banking Ekotizimi</span>
                     <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Banklar Oʻz APIʼlarini Ulab Ishlatadigan 10 Ta Boʻlim</h2>
-                    <p class="text-slate-400 mt-3 max-w-2xl">Har bir bank oʻzining shifrlangan API kalitini ulab, quyidagi tayyor infratuzilma modullarini mustaqil ishga tushiradi.</p>
+                    <p class="text-slate-400 mt-3 max-w-2xl text-sm sm:text-base leading-relaxed">
+                        Har bir bank oʻzining shifrlangan API kalitini ulab, quyidagi 10 ta tayyor moliyaviy modulni izolyatsiya qilingan Zero-Knowledge muhitida ishga tushiradi.
+                    </p>
                 </div>
-                <button onclick="openModal('bank')" class="px-6 py-3 rounded-xl bg-orange-500/15 border border-orange-500/40 text-orange-400 text-xs font-bold hover:bg-orange-500 hover:text-slate-950 transition">
-                    API Kalit Olish & Sinash
+                <button onclick="openAuthModal('bank')" class="px-6 py-3.5 rounded-xl btn-orange text-xs">
+                    Bank API Tugunini Roʻyxatdan Oʻtkazish
                 </button>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4" id="modulesGrid">
-                <!-- Populated via JS for clean structure -->
+            <div id="bankModulesGrid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- Dynamically populated by JavaScript -->
             </div>
         </div>
     </section>
 
-    <!-- PRIVACY & USER RIGHTS SECTION -->
-    <section id="privacy" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/80 border-t border-slate-900">
-        <div class="max-w-7xl mx-auto">
-            <div class="glass-card p-8 sm:p-12 rounded-3xl border border-cyan-500/20">
-                <div class="grid lg:grid-cols-2 gap-10 items-center">
-                    <div>
-                        <span class="text-xs font-bold tracking-widest uppercase text-cyan-400">Zero-Knowledge & Data Sovereignty</span>
-                        <h2 class="text-3xl font-black text-white mt-2">API Maxfiyligi va Foydalanuvchilar Huquqlari</h2>
-                        <p class="text-slate-400 mt-4 text-sm leading-relaxed">
-                            Foxpay banklar va kompaniyalarning moliyaviy maʼlumotlarini koʻrmaydi va uchinchi shaxslarga bermaydi. Barcha hisob-kitoblar izolyatsiya qilingan kriptografik muhitda bajariladi.
-                        </p>
-                        <ul class="mt-6 space-y-3 text-sm text-slate-300">
-                            <li class="flex items-center gap-3">
-                                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold">✓</span>
-                                <strong>mTLS & AES-256-GCM:</strong> Bank API trafiklari ikki tomonlama kriptografik sertifikat bilan himoyalangan.
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold">✓</span>
-                                <strong>Tenant Isolation:</strong> Bir bankning maʼlumotlari boshqa bank yoki tashqi tizimlarga mutlaqo koʻrinmaydi.
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold">✓</span>
-                                <strong>Toʻliq Foydalanuvchi Nazorati:</strong> Maʼlumotlarni bir klikda eksport qilish, API ruxsatini uzish yoki butunlay oʻchirish huquqi.
-                            </li>
-                        </ul>
-                    </div>
+    <!-- PRIVACY & USER DATA SOVEREIGNTY -->
+    <section id="privacy-enclave" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/85 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto glass-panel p-8 sm:p-12 rounded-3xl border border-cyan-500/25">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-cyan-400">Zero-Knowledge & Data Sovereignty</span>
+                    <h2 class="text-3xl font-black text-white mt-2">API Maxfiyligi va Foydalanuvchilar Huquqlari</h2>
+                    <p class="text-slate-400 mt-4 text-sm leading-relaxed">
+                        Foxpay ulangan banklar va kompaniyalarning mijozlar bazasini koʻrmaydi, sotmaydi va uchinchi shaxslarga bermaydi. Barcha hisob-kitoblar kriptografik izolyatsiya qilingan muhitda bajariladi.
+                    </p>
+                    <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold mt-0.5">✓</span>
+                            <span><strong>Izolyatsiya Qilingan API Sandbox:</strong> Bir bankning API trafiklari va maʼlumotlari boshqa bankka mutlaqo koʻrinmaydi.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold mt-0.5">✓</span>
+                            <span><strong>SHA-256 & mTLS Shifrlash:</strong> Har bir tranzaksiya oʻzgarmas kriptografik xesh bilan muhrlanadi.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold mt-0.5">✓</span>
+                            <span><strong>1-Klikda Oʻchirish Huquqi:</strong> Foydalanuvchi istalgan soniyada API kalitini bekor qilishi va barcha maʼlumotlarini bazadan butunlay oʻchirishi mumkin.</span>
+                        </li>
+                    </ul>
+                </div>
 
-                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-                            <span class="text-cyan-400 font-bold">POST /v1/bank-gateway/calculate</span>
-                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">mTLS Encrypted</span>
-                        </div>
-<pre class="leading-relaxed text-slate-300">{
-  "bank_node_id": "BANK_UZ_99482_ISOLATED",
-  "privacy_mode": "ZERO_KNOWLEDGE_ENCLAVE",
-  "module": "AUTO_CORPORATE_ACCOUNTING",
-  "payload_hash": "0x9f84c2e1...77a1b",
-  "user_consent_token": "GRANTED_BY_OWNER",
-  "status": "SETTLED_IN_0.001MS"
-}</pre>
+                <div class="bg-slate-900/95 p-6 rounded-2xl border border-slate-800 font-mono-code text-xs text-slate-300">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                        <span class="text-cyan-400 font-bold">ZERO_KNOWLEDGE_POLICY.JSON</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">ENFORCED</span>
                     </div>
+<pre class="leading-relaxed overflow-x-auto">{
+  "encryption": "AES-256-GCM + TLS 1.3 mTLS",
+  "tenant_isolation": "STRICT_CRYPTOGRAPHIC_ENCLAVE",
+  "bank_api_visibility": "OWNER_ONLY",
+  "user_consent_required": true,
+  "instant_data_purge": "DELETE /api/v1/privacy/purge"
+}</pre>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-900 text-center text-xs text-slate-500">
+    <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-900 text-xs text-slate-500">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="font-bold text-slate-300">FOXPAY GLOBAL PROTOCOL &copy; 2026</div>
-            <div>Banksiz Hisob-Kitob • AI Buxgalteriya • Open Banking API</div>
+            <div class="font-bold text-slate-300">FOXPAY ENTERPRISE AUTONOMOUS OS &copy; 2026</div>
+            <div>Banksiz Hisob-Kitob • AI Buxgalteriya • 10 ta Open Banking API Moduli</div>
         </div>
     </footer>
 
-    <!-- REGISTRATION / API MODAL -->
-    <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-card max-w-md w-full p-7 rounded-3xl border border-slate-700 relative">
-            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-lg font-bold">&times;</button>
-            <h3 id="modalTitle" class="text-2xl font-black text-white">Kompaniya Hisobini Ochish</h3>
-            <p id="modalDesc" class="text-xs text-slate-400 mt-1">Banksiz mustaqil hisob-kitob va AI buxgalteriya 30 soniyada faollashadi.</p>
+    <!-- REGISTRATION & API KEY MODAL -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full p-7 rounded-3xl border border-slate-700 relative">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+            <h3 id="modalTitle" class="text-xl font-black text-white">Kompaniya Hisobini Ochish</h3>
+            <p class="text-xs text-slate-400 mt-1">Real FastAPI serveridan shaxsiy maxfiy API kalitingizni oling.</p>
 
-            <form onsubmit="handleRegister(event)" class="mt-6 space-y-4">
+            <form onsubmit="apiRegisterEntity(event)" class="mt-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Tashkilot Turi</label>
+                    <select id="regEntityType" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                        <option value="company">Kompaniya / E-Commerce (Banksiz Rejim)</option>
+                        <option value="bank">Bank / Moliya Instituti (10 ta Bank API Moduli)</option>
+                    </select>
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1">Tashkilot yoki Bank Nomi</label>
-                    <input type="text" required placeholder="Masalan: Alpha Commerce LLC"
-                        class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    <input type="text" id="regOrgName" required placeholder="Masalan: Fox Global Commerce" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1">Korporativ Email</label>
-                    <input type="email" required placeholder="finance@company.com"
-                        class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    <input type="email" id="regEmail" required placeholder="finance@company.com" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
                 </div>
                 <div class="flex items-start gap-2 pt-1">
-                    <input type="checkbox" required checked class="mt-1 accent-cyan-400">
-                    <span class="text-[11px] text-slate-400">Zero-Knowledge maxfiylik siyosati va maʼlumotlar ustidan toʻliq egalik huquqini tasdiqlayman.</span>
+                    <input type="checkbox" id="regConsent" required checked class="mt-1 accent-cyan-400">
+                    <span class="text-[11px] text-slate-400">Zero-Knowledge maxfiylik siyosati va maʼlumotlar ustidan 100% egalik huquqini tasdiqlayman.</span>
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-extrabold text-sm hover:opacity-90 transition">
-                    Tizimga Kirish va API Kalit Olish
+                <button type="submit" class="w-full py-3.5 rounded-xl text-sm btn-cyan">
+                    API Kalit Generatsiya Qilish
                 </button>
             </form>
-            <div id="modalSuccess" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs">
-                Muvaffaqiyatli! Shaxsiy izolyatsiya qilingan hisob va Sandbox API kalitingiz yaratildi.
-            </div>
+
+            <div id="regFeedbackBox" class="hidden mt-4 p-4 rounded-xl bg-slate-900 border border-emerald-500/40 text-xs"></div>
         </div>
     </div>
 
+    <!-- INTEGRATED JAVASCRIPT CONTROLLER (CONNECTED TO ALL FASTAPI ENDPOINTS) -->
     <script>
-        const bankModules = [
-            { id: "01", title: "Interbank Clearing", desc: "Banklararo sof saldoni millisekundlarda yopish." },
-            { id: "02", title: "Auto-Accounting ERP", desc: "Mijoz tranzaksiyalarini 1C/SAP provodkasiga oʻgirish." },
-            { id: "03", title: "AI Credit Scoring", desc: "Pul oqimi asosida kredit qobiliyatini soniyada baholash." },
-            { id: "04", title: "Financial Builder", desc: "Dasturchisiz kredit, BNPL va depozit tariflarini tuzish." },
-            { id: "05", title: "Cross-Border FX", desc: "Xalqaro valyuta konvertatsiyasi va likvidlik marshruti." },
-            { id: "06", title: "Smart Escrow", desc: "Yirik B2B shartnomalar uchun aqlli akkreditiv tizimi." },
-            { id: "07", title: "AML & Fraud Shield", desc: "Shubhali oʻtkazmalarni AI orqali oldindan bloklash." },
-            { id: "08", title: "Regulatory Reporting", desc: "Markaziy bank va soliq hisobotlarini avto-shakllantirish." },
-            { id: "09", title: "E-Commerce Acquiring", desc: "Internet-doʻkonlarga 1 ta API orqali toʻlov ulash." },
-            { id: "10", title: "Treasury Yield", desc: "Boʻsh likvidlikni avtomatik taqsimlash va daromad olish." }
+        let FOXPAY_API_KEY = localStorage.getItem('foxpay_api_key') || '';
+        let FOXPAY_TENANT_ID = localStorage.getItem('foxpay_tenant_id') || '';
+        let FOXPAY_ENTITY_TYPE = localStorage.getItem('foxpay_entity_type') || 'company';
+
+        const BANK_MODULES_LIST = [
+            { id: "01", title: "Instant Interbank Clearing", fee: "0.20%", sla: "0.001ms", desc: "Banklararo sof saldoni kun oxirini kutmasdan millisekundlarda yopish." },
+            { id: "02", title: "Automated Corporate Accounting", fee: "0.50%", sla: "0.005ms", desc: "Yuridik mijozlarning tranzaksiyalarini 1C, SAP va ERP provodkalariga oʻgirish." },
+            { id: "03", title: "AI Credit Scoring & Risk Engine", fee: "0.30%", sla: "0.010ms", desc: "Pul oqimi dinamikasi asosida kredit toʻlov qobiliyatini soniyada baholash." },
+            { id: "04", title: "No-Code Financial Product Builder", fee: "0.40%", sla: "0.002ms", desc: "Dasturchisiz kredit, BNPL, lizing va depozit tariflarini yaratish." },
+            { id: "05", title: "Cross-Border FX & Liquidity Router", fee: "0.25%", sla: "0.001ms", desc: "Xalqaro valyuta konvertatsiyasi va likvidlik oqimini minimal spredda boshqarish." },
+            { id: "06", title: "Smart Escrow & Trade Finance", fee: "1.00%", sla: "0.003ms", desc: "Yirik B2B shartnomalar va xalqaro savdo uchun aqlli akkreditiv hisob-kitobi." },
+            { id: "07", title: "Real-Time AML & Fraud Shield", fee: "0.10%", sla: "0.001ms", desc: "Shubhali tranzaksiyalarni toʻlovdan oldin neyrotarmoq orqali bloklash." },
+            { id: "08", title: "Automated Tax & Regulatory Reporting", fee: "0.30%", sla: "0.008ms", desc: "Markaziy bank va soliq organlari uchun hisobotlarni xatosiz generatsiya qilish." },
+            { id: "09", title: "Merchant & E-Commerce Acquiring", fee: "4.00%", sla: "0.002ms", desc: "Internet-doʻkonlarga 1 ta API orqali global toʻlov qabul qilishni ulash." },
+            { id: "10", title: "Treasury & Idle Cash Yield", fee: "0.20%", sla: "0.004ms", desc: "Bank gʻaznasidagi boʻsh likvidlikni avtomatik taqsimlab daromad olish." }
         ];
 
-        const grid = document.getElementById('modulesGrid');
-        bankModules.forEach(m => {
-            grid.innerHTML += `
-                <div class="glass-card p-5 rounded-2xl transition duration-300 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-black text-orange-400">MODUL #${m.id}</span>
-                        <h4 class="text-base font-bold text-white mt-2">${m.title}</h4>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">${m.desc}</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-cyan-400 font-semibold">
-                        <span>API Ready</span>
-                        <span>mTLS &rarr;</span>
-                    </div>
-                </div>
-            `;
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTenBankModules();
+            refreshSessionHeader();
+            updateLiveMath();
+            pingBackendServer();
         });
 
-        function calculateLedger() {
-            const amount = parseFloat(document.getElementById('amountInput').value) || 0;
-            const rate = parseFloat(document.getElementById('modeSelect').value);
-            const fee = amount * rate;
-            const tax = amount * 0.12;
-            const net = Math.max(0, amount - fee - tax);
-
-            document.getElementById('resGross').innerText = '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('resFee').innerText = '$' + fee.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('resTax').innerText = '$' + tax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('resNet').innerText = '$' + net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function openModal(type) {
-            const modal = document.getElementById('authModal');
-            const title = document.getElementById('modalTitle');
-            const desc = document.getElementById('modalDesc');
-            document.getElementById('modalSuccess').classList.add('hidden');
-
-            if (type === 'bank') {
-                title.innerText = "Bank Open Banking API Ulash";
-                desc.innerText = "10 ta moliyaviy modul va Zero-Knowledge mTLS Sandbox muhitiga kirish.";
-            } else {
-                title.innerText = "Kompaniya Hisobini Ochish";
-                desc.innerText = "Banksiz mustaqil hisob-kitob va AI buxgalteriya 30 soniyada faollashadi.";
+        async function pingBackendServer() {
+            const badge = document.getElementById('backendPingBadge');
+            try {
+                const start = performance.now();
+                const res = await fetch('/api/v1/bank/modules');
+                const ms = Math.round(performance.now() - start);
+                if (res.ok) {
+                    badge.innerText = `ONLINE (${ms}ms)`;
+                    badge.className = 'px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono-code text-[10px]';
+                } else {
+                    badge.innerText = 'API STANDBY';
+                }
+            } catch (e) {
+                badge.innerText = 'OFFLINE';
             }
-            modal.classList.remove('hidden');
         }
 
-        function closeModal() {
+        function refreshSessionHeader() {
+            const indicator = document.getElementById('sessionStatusIndicator');
+            const keyMask = document.getElementById('headerApiKeyMask');
+            if (FOXPAY_API_KEY) {
+                indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span><span>Faol Tugun: <strong class="text-white">${FOXPAY_TENANT_ID}</strong> (${FOXPAY_ENTITY_TYPE.toUpperCase()})</span>`;
+                keyMask.innerText = FOXPAY_API_KEY.slice(0, 14) + '••••••••••••';
+            } else {
+                indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 status-dot"></span><span>Sessiya: <strong class="text-slate-200">Mehmon Rejimi</strong> (API kalit olish uchun roʻyxatdan oʻting)</span>`;
+                keyMask.innerText = 'Ulanmagan';
+            }
+        }
+
+        function renderTenBankModules() {
+            const grid = document.getElementById('bankModulesGrid');
+            grid.innerHTML = BANK_MODULES_LIST.map(m => `
+                <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-400 text-xs font-black">MODUL #${m.id}</span>
+                            <span class="text-[11px] font-mono-code text-slate-400">${m.sla}</span>
+                        </div>
+                        <h4 class="text-base font-bold text-white group-hover:text-cyan-400 transition">${m.title}</h4>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">${m.desc}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">Tarif: <strong class="text-white">${m.fee}</strong></span>
+                        <button onclick="apiExecuteBankModule('${m.id}')" class="text-xs font-bold text-cyan-400 hover:underline">
+                            API Sinash &rarr;
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(tabKey) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.workspace-tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-panel-${tabKey}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabKey}`).classList.add('active');
+        }
+
+        function openAuthModal(type = 'company') {
+            document.getElementById('regEntityType').value = type;
+            document.getElementById('modalTitle').innerText = type === 'bank'
+                ? 'Bank Open Banking API Tugunini Ulash'
+                : 'Kompaniya Hisobini Ochish (Banksiz)';
+            document.getElementById('regFeedbackBox').classList.add('hidden');
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
             document.getElementById('authModal').classList.add('hidden');
         }
 
-        function handleRegister(e) {
-            e.preventDefault();
-            document.getElementById('modalSuccess').classList.remove('hidden');
+        function printToConsole(payload) {
+            const consoleEl = document.getElementById('liveJsonConsole');
+            consoleEl.innerText = typeof payload === 'string' ? payload : JSON.stringify(payload, null, 2);
         }
-    </script>
-</body>
-</html>
+
+        function copyConsoleJson() {
+            const text = document.getElementById('liveJsonConsole').innerText;
+            navigator.clipboard.writeText(text);
+        }
+
+        function updateLiveMath() {
+            const amount = parseFloat(document.
