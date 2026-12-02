@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Foxpay Enterprise Autonomous OS — 100% banksiz boshlang'ich hisob-kitob, AI buxgalteriya, invoys, payroll, escrow va banklar o'z API'larini ulaydigan 10 ta maxsus moliyaviy modul.">
-    <meta name="keywords" content="Foxpay, AI Accounting, Bankless Core, Open Banking API, FinTech OS, Double-Entry Ledger, Zero-Knowledge">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Foxpay Enterprise Autonomous OS — 100% banksiz boshlang'ich hisob-kitob, AI buxgalteriya, invoys, payroll, smart escrow va banklar o'z API'larini ulaydigan 10 ta maxsus moliyaviy modul.">
+    <meta name="keywords" content="Foxpay, AI Accounting, Bankless Core, Open Banking API, FinTech OS, Double-Entry Ledger, Zero-Knowledge, mTLS, Enterprise ERP">
     <meta name="author" content="Foxpay Global Protocol">
+    <meta name="robots" content="index, follow">
     <meta property="og:title" content="Foxpay Enterprise OS — Avtonom Hisob-Kitob va Open Banking API">
     <meta property="og:description" content="Kompaniyalar uchun banksiz AI buxgalteriya va banklar uchun 10 ta Zero-Knowledge Open Banking moduli.">
     <meta property="og:type" content="website">
@@ -13,16 +15,20 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-obsidian: #020617;
+            --bg-deep-slate: #060D1F;
             --bg-surface: rgba(15, 23, 42, 0.78);
-            --border-glass: rgba(51, 65, 85, 0.5);
+            --bg-surface-elevated: rgba(30, 41, 59, 0.55);
+            --border-glass: rgba(51, 65, 85, 0.52);
+            --border-highlight: rgba(0, 242, 254, 0.45);
             --neon-cyan: #00F2FE;
             --neon-blue: #4FACFE;
             --neon-orange: #FF5A00;
             --neon-emerald: #10B981;
+            --neon-purple: #A855F7;
         }
 
         * {
@@ -35,16 +41,19 @@
             background-color: var(--bg-obsidian);
             color: #F8FAFC;
             background-image:
-                radial-gradient(circle at 12% 8%, rgba(0, 242, 254, 0.08) 0%, transparent 42%),
-                radial-gradient(circle at 88% 22%, rgba(255, 90, 0, 0.07) 0%, transparent 42%),
-                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+                radial-gradient(circle at 10% 6%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 18%, rgba(255, 90, 0, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 50% 65%, rgba(79, 172, 254, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 20% 92%, rgba(16, 185, 129, 0.05) 0%, transparent 45%);
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .font-mono-code {
             font-family: 'JetBrains Mono', monospace;
         }
 
+        /* Custom Enterprise Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -63,22 +72,34 @@
             background: #00F2FE;
         }
 
+        /* Glassmorphism Containers */
         .glass-panel {
             background: var(--bg-surface);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid var(--border-glass);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .glass-panel:hover {
-            border-color: rgba(0, 242, 254, 0.42);
-            box-shadow: 0 12px 40px -12px rgba(0, 242, 254, 0.14);
+            border-color: var(--border-highlight);
+            box-shadow: 0 14px 44px -14px rgba(0, 242, 254, 0.15);
+        }
+
+        .glass-subcard {
+            background: rgba(2, 6, 23, 0.72);
+            border: 1px solid rgba(51, 65, 85, 0.55);
+            transition: all 0.25s ease;
+        }
+
+        .glass-subcard:hover {
+            border-color: rgba(0, 242, 254, 0.35);
+            background: rgba(15, 23, 42, 0.85);
         }
 
         .glass-input {
-            background: rgba(2, 6, 23, 0.9);
-            border: 1px solid rgba(51, 65, 85, 0.75);
+            background: rgba(2, 6, 23, 0.92);
+            border: 1px solid rgba(51, 65, 85, 0.8);
             color: #F8FAFC;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
@@ -89,8 +110,15 @@
             box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.16);
         }
 
+        /* Brand Gradients */
         .text-gradient-fox {
             background: linear-gradient(135deg, #00F2FE 0%, #4FACFE 45%, #FF5A00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-emerald {
+            background: linear-gradient(135deg, #10B981 0%, #00F2FE 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -100,12 +128,13 @@
             color: #020617;
             font-weight: 800;
             box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         .btn-cyan:hover {
             transform: translateY(-1px);
-            box-shadow: 0 0 35px rgba(0, 242, 254, 0.5);
+            box-shadow: 0 0 38px rgba(0, 242, 254, 0.52);
+            filter: brightness(1.05);
         }
 
         .btn-orange {
@@ -113,41 +142,82 @@
             color: #FFFFFF;
             font-weight: 700;
             box-shadow: 0 0 22px rgba(255, 90, 0, 0.28);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         .btn-orange:hover {
             transform: translateY(-1px);
-            box-shadow: 0 0 32px rgba(255, 90, 0, 0.48);
+            box-shadow: 0 0 34px rgba(255, 90, 0, 0.48);
+            filter: brightness(1.05);
         }
 
+        .btn-emerald {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: #020617;
+            font-weight: 800;
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-emerald:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 34px rgba(16, 185, 129, 0.48);
+        }
+
+        /* Cyber Grid Background */
         .cyber-grid {
-            background-size: 42px 42px;
+            background-size: 44px 44px;
             background-image:
-                linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+                linear-gradient(to right, rgba(30, 41, 59, 0.26) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.26) 1px, transparent 1px);
         }
 
+        /* Active Workspace Tab */
         .workspace-tab.active {
             background: rgba(0, 242, 254, 0.16);
             border-color: #00F2FE;
             color: #00F2FE;
-            box-shadow: 0 0 18px rgba(0, 242, 254, 0.15);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.18);
         }
 
+        /* Animations */
         @keyframes pulseGlow {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(1.2); }
+            50% { opacity: 0.45; transform: scale(1.22); }
         }
 
         .status-dot {
             animation: pulseGlow 2s infinite;
         }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Toast Notification */
+        #toastContainer {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
 
-    <!-- TOP LIVE TELEMETRY & SESSION BAR -->
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <div id="toastContainer"></div>
+
+    <!-- TOP LIVE TELEMETRY & SESSION TELEMETRY BAR -->
     <div class="bg-slate-950/95 border-b border-slate-800/90 text-[11px] text-slate-400 py-2.5 px-4">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div id="sessionStatusIndicator" class="flex items-center gap-2.5">
@@ -156,23 +226,23 @@
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <div class="flex items-center gap-1.5">
-                    <span>Backend Status:</span>
+                    <span>Core Engine:</span>
                     <span id="backendPingBadge" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-cyan-400 font-mono-code text-[10px]">
-                        Tekshirilmoqda...
+                        Ulanmoqda...
                     </span>
                 </div>
                 <span class="hidden sm:inline text-slate-700">|</span>
                 <div class="flex items-center gap-1.5">
-                    <span>API Key:</span>
+                    <span>API Kalit:</span>
                     <code id="headerApiKeyMask" class="text-cyan-400 font-mono-code">Ulanmagan</code>
                 </div>
                 <span class="hidden md:inline text-slate-700">|</span>
-                <span class="hidden md:inline text-emerald-400 font-semibold">Zero-Knowledge Enclave</span>
+                <span class="hidden md:inline text-emerald-400 font-semibold">Zero-Knowledge mTLS Enclave</span>
             </div>
         </div>
     </div>
 
-    <!-- MAIN STICKY NAVIGATION -->
+    <!-- MAIN STICKY NAVIGATION HEADER -->
     <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <!-- Brand Logo -->
@@ -204,18 +274,20 @@
                 </div>
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300">
                 <a href="#phase-one" class="hover:text-cyan-400 transition">Banksiz Tizim</a>
-                <a href="#command-center" class="hover:text-cyan-400 transition">Jonli Boshqaruv Paneli</a>
+                <a href="#command-center" class="hover:text-cyan-400 transition">Boshqaruv Paneli</a>
+                <a href="#ledger-history" class="hover:text-cyan-400 transition">Jonli Jurnal</a>
                 <a href="#bank-modules" class="hover:text-cyan-400 transition">10 Bank API Boʻlimi</a>
                 <a href="#privacy-enclave" class="hover:text-cyan-400 transition">Maxfiylik</a>
+                <a href="#faq-section" class="hover:text-cyan-400 transition">Savol-Javob</a>
                 <a href="/docs" target="_blank" class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono-code text-cyan-400 hover:border-cyan-400 transition">
-                    API Docs
+                    Swagger API
                 </a>
             </nav>
 
-            <!-- CTA Buttons -->
+            <!-- Header CTA Buttons -->
             <div class="flex items-center gap-3">
                 <button onclick="openAuthModal('bank')" class="hidden sm:inline-flex px-4 py-2.5 text-xs font-bold rounded-xl border border-orange-500/45 bg-orange-500/10 text-orange-400 hover:bg-orange-500 hover:text-white transition">
                     Bank API Ulash
@@ -228,7 +300,7 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section class="relative pt-20 pb-20 px-4 sm:px-6 lg:px-8 cyber-grid overflow-hidden">
+    <section class="relative pt-20 pb-24 px-4 sm:px-6 lg:px-8 cyber-grid overflow-hidden">
         <div class="max-w-7xl mx-auto text-center relative z-10">
             <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-cyan-500/35 text-xs font-semibold text-cyan-300 mb-8">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
@@ -250,27 +322,42 @@
                 <a href="#command-center" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel text-white font-bold text-sm hover:border-cyan-400 transition">
                     Jonli API Boshqaruv Paneliga Oʻtish &darr;
                 </a>
+                <button onclick="openAuthModal('bank')" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-sm btn-orange">
+                    Banklar Uchun API Sandbox
+                </button>
             </div>
 
             <!-- Live Architectural KPI Cards -->
-            <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
                 <div class="glass-panel p-6 rounded-2xl text-left">
-                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Hisoblash Yadro Tezligi</div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Hisoblash Yadro Tezligi</span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    </div>
                     <div class="text-3xl font-black text-white mt-2">0.001 <span class="text-cyan-400 text-lg">ms</span></div>
-                    <div class="text-xs text-emerald-400 mt-1">Double-Entry Ledger</div>
+                    <div class="text-xs text-emerald-400 mt-1">ACID Double-Entry Ledger</div>
                 </div>
                 <div class="glass-panel p-6 rounded-2xl text-left">
-                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Avto-Buxgalteriya</div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Avto-Buxgalteriya</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    </div>
                     <div class="text-3xl font-black text-cyan-400 mt-2">100%</div>
                     <div class="text-xs text-slate-400 mt-1">QQS, Foyda Soligʻi, Invoys</div>
                 </div>
                 <div class="glass-panel p-6 rounded-2xl text-left">
-                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Bank API Boʻlimlari</div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Bank API Boʻlimlari</span>
+                        <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+                    </div>
                     <div class="text-3xl font-black text-orange-400 mt-2">10 ta</div>
                     <div class="text-xs text-slate-400 mt-1">mTLS Izolyatsiya Qilingan</div>
                 </div>
                 <div class="glass-panel p-6 rounded-2xl text-left">
-                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tezkor Support SLA</div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tezkor Support SLA</span>
+                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                    </div>
                     <div class="text-3xl font-black text-emerald-400 mt-2">5 soniya</div>
                     <div class="text-xs text-slate-400 mt-1">24/7 AI & Live Muhandislar</div>
                 </div>
@@ -281,21 +368,30 @@
     <!-- PHASE 1: BANKLESS INDEPENDENT INFRASTRUCTURE -->
     <section id="phase-one" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
         <div class="max-w-7xl mx-auto">
-            <div class="max-w-3xl mb-14">
-                <span class="text-xs font-bold tracking-widest uppercase text-cyan-400">1-Bosqich: Banksiz Boshlangʻich Tizim</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Banklarsiz Ishlaydigan Toʻliq Kompaniyalar Ekotizimi</h2>
-                <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
-                    Bank litsenziyalari yoki uzoq davom etadigan texnik kelishuvlarni kutmasdan, kompaniyangiz bugunoq quyidagi avtonom moliyaviy vositalardan foydalanadi.
-                </p>
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold tracking-widest uppercase text-cyan-400">1-Bosqich: Banksiz Boshlangʻich Tizim</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Banklarsiz Ishlaydigan Toʻliq Kompaniyalar Ekotizimi</h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                        Bank litsenziyalari yoki uzoq davom etadigan texnik kelishuvlarni kutmasdan, kompaniyangiz bugunoq quyidagi avtonom moliyaviy vositalardan foydalanadi.
+                    </p>
+                </div>
+                <div class="text-xs font-mono-code text-slate-400 bg-slate-900/90 px-4 py-2.5 rounded-xl border border-slate-800">
+                    REJIM: <span class="text-emerald-400 font-bold">BANKLESS_AUTONOMOUS_V3</span>
+                </div>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="glass-panel p-8 rounded-3xl">
                     <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-black text-lg mb-6">01</div>
                     <h3 class="text-xl font-bold text-white">Mustaqil Double-Entry Ledger</h3>
                     <p class="text-sm text-slate-400 mt-3 leading-relaxed">
                         Barcha kirim-chiqim operatsiyalari, ichki korporativ sub-account hamyonlar va kripto/stablecoin hisob-kitoblari bank ishtirokisiz avtomatik debet-kredit kitobida yuritiladi.
                     </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-cyan-400 font-semibold">
+                        <span>Zero Bank Dependency</span>
+                        <span>0.5% Tarif</span>
+                    </div>
                 </div>
 
                 <div class="glass-panel p-8 rounded-3xl">
@@ -304,6 +400,10 @@
                     <p class="text-sm text-slate-400 mt-3 leading-relaxed">
                         QQS (12%) va foyda soligʻini avtomatik ajratadi, mijozlarga aqlli schyot-faktura yuboradi hamda xodimlar oylik maoshlarini soliq ushlanmalari bilan bir klikda hisoblaydi.
                     </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-orange-400 font-semibold">
+                        <span>1C / SAP / XML Eksport</span>
+                        <span>100% Avtomat</span>
+                    </div>
                 </div>
 
                 <div class="glass-panel p-8 rounded-3xl">
@@ -312,21 +412,61 @@
                     <p class="text-sm text-slate-400 mt-3 leading-relaxed">
                         Kompaniya moliyaviy salomatligini real vaqtda tahlil qiluvchi AI maslahatchi va 5 soniya ichida texnik yechim beruvchi tezkor qoʻllab-quvvatlash markazi.
                     </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-emerald-400 font-semibold">
+                        <span>5 Soniyalik Javob SLA</span>
+                        <span>24/7 Faol</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 font-black text-lg mb-6">04</div>
+                    <h3 class="text-xl font-bold text-white">Smart B2B Escrow Himoyasi</h3>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Yetkazib beruvchilar va hamkorlar oʻrtasidagi yirik shartnomalarda mablagʻlarni shart bajarilgunga qadar kriptografik seyfda (Enclave) xavfsiz ushlab turadi.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-purple-400 font-semibold">
+                        <span>Milestone Release</span>
+                        <span>Xavfsiz Savdo</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 font-black text-lg mb-6">05</div>
+                    <h3 class="text-xl font-bold text-white">Koʻp Valyutali FX Konvertatsiya</h3>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        USD, EUR, UZS, GBP, AED hamda USDT/USDC oʻrtasida minimal spred bilan tezkor konvertatsiya va xalqaro hisob-kitob marshrutizatori.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-blue-400 font-semibold">
+                        <span>7+ Valyuta Juftligi</span>
+                        <span>0.1% Spred</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 font-black text-lg mb-6">06</div>
+                    <h3 class="text-xl font-bold text-white">Holding va Filiallar Nazorati</h3>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Har bir filial yoki loyiha uchun alohida byudjet limitli Sub-Account ochib, barcha pul oqimlarini bitta bosh ekrandan nazorat qiling.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-rose-400 font-semibold">
+                        <span>Cheksiz Sub-Account</span>
+                        <span>Real-Time Limit</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- INTERACTIVE COMMAND CENTER (ALL BACKEND ENDPOINTS CONNECTED) -->
-    <section id="command-center" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/75 border-t border-slate-900">
+    <!-- INTERACTIVE COMMAND CENTER (ALL 15 BACKEND MODULES CONNECTED) -->
+    <section id="command-center" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/80 border-t border-slate-900">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-5">
                 <div>
-                    <span class="text-xs font-bold tracking-widest uppercase text-emerald-400">Backend Bilan Toʻliq Ulangan Panel</span>
+                    <span class="text-xs font-bold tracking-widest uppercase text-emerald-400">Backend Bilan Toʻliq Ulangan Boshqaruv Markazi</span>
                     <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Foxpay Jonli Hisob-Kitob va Avtomatlashtirish Yadro</h2>
                 </div>
 
-                <!-- 7 Interactive Module Tabs -->
+                <!-- 8 Interactive Module Tabs -->
                 <div class="flex flex-wrap gap-2">
                     <button id="tab-btn-ledger" onclick="switchTab('ledger')" class="workspace-tab active px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold transition">
                         1. Buxgalteriya
@@ -346,8 +486,11 @@
                     <button id="tab-btn-branches" onclick="switchTab('branches')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
                         6. Filiallar
                     </button>
+                    <button id="tab-btn-webhooks" onclick="switchTab('webhooks')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
+                        7. Webhooks & API
+                    </button>
                     <button id="tab-btn-support" onclick="switchTab('support')" class="workspace-tab px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 transition">
-                        7. 24/7 Support
+                        8. 24/7 Support
                     </button>
                 </div>
             </div>
@@ -373,6 +516,7 @@
                                 <select id="calcTaxRate" onchange="updateLiveMath()" class="w-full px-4 py-3.5 rounded-xl glass-input text-sm font-semibold">
                                     <option value="0.12">12% QQS (Standart)</option>
                                     <option value="0.04">4% Aylanmadan Soliq</option>
+                                    <option value="0.15">15% Korporativ Foyda Soligʻi</option>
                                     <option value="0.00">0% Eksport / Soliqsiz</option>
                                 </select>
                             </div>
@@ -393,7 +537,7 @@
                         </div>
 
                         <!-- Real-time Preview Grid -->
-                        <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="bg-slate-950/95 p-5 rounded-2xl border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4">
                             <div>
                                 <div class="text-[11px] text-slate-400">Debet (Kirim)</div>
                                 <div id="previewGross" class="text-sm font-bold text-white mt-1">$25,000.00</div>
@@ -409,6 +553,19 @@
                             <div>
                                 <div class="text-[11px] text-slate-400">Sof Balans (Kredit)</div>
                                 <div id="previewNet" class="text-sm font-black text-emerald-400 mt-1">$21,000.00</div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Cashflow Allocation Bar -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>Kapital Taqsimoti Vizualizatsiyasi</span>
+                                <span id="netMarginPercent" class="text-emerald-400 font-bold">84.0% Sof Foyda</span>
+                            </div>
+                            <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden flex">
+                                <div id="barNet" class="bg-emerald-400 h-full transition-all duration-300" style="width: 84%"></div>
+                                <div id="barTax" class="bg-orange-500 h-full transition-all duration-300" style="width: 12%"></div>
+                                <div id="barFee" class="bg-cyan-400 h-full transition-all duration-300" style="width: 4%"></div>
                             </div>
                         </div>
 
@@ -462,16 +619,20 @@
                         <p class="text-xs text-slate-400">Xodimlar roʻyxatini kiriting — tizim daromad soligʻini (12%) avtomatik ushlab, sof toʻlovni hisoblaydi.</p>
                         <div class="space-y-3">
                             <div class="grid grid-cols-2 gap-3">
-                                <input type="text" id="emp1Name" value="Sardor Alimov (Lead Dev)" class="px-4 py-3 rounded-xl glass-input text-xs">
-                                <input type="number" id="emp1Salary" value="3500" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
+                                <input type="text" id="emp1Name" value="Sardor Alimov (Lead Architect)" class="px-4 py-3 rounded-xl glass-input text-xs">
+                                <input type="number" id="emp1Salary" value="4200" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
-                                <input type="text" id="emp2Name" value="Madina Karimova (FinOps)" class="px-4 py-3 rounded-xl glass-input text-xs">
-                                <input type="number" id="emp2Salary" value="2800" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
+                                <input type="text" id="emp2Name" value="Madina Karimova (FinOps Lead)" class="px-4 py-3 rounded-xl glass-input text-xs">
+                                <input type="number" id="emp2Salary" value="3100" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="text" id="emp3Name" value="Jasur Tursunov (Security Ops)" class="px-4 py-3 rounded-xl glass-input text-xs">
+                                <input type="number" id="emp3Salary" value="2900" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
                             </div>
                         </div>
                         <button onclick="apiRunPayroll()" class="w-full py-4 rounded-2xl text-sm btn-cyan">
-                            Oylik Maoshlarni Avtomatik Hisoblash
+                            Oylik Maoshlarni Avtomatik Hisoblash va Tarqatish
                         </button>
                     </div>
 
@@ -494,6 +655,7 @@
                                     <option value="USDT">USDT</option>
                                     <option value="UZS">UZS</option>
                                     <option value="AED">AED</option>
+                                    <option value="GBP">GBP</option>
                                 </select>
                             </div>
                             <div>
@@ -504,6 +666,7 @@
                                     <option value="EUR">EUR</option>
                                     <option value="GBP">GBP</option>
                                     <option value="AED">AED</option>
+                                    <option value="USDT">USDT</option>
                                 </select>
                             </div>
                         </div>
@@ -569,7 +732,25 @@
                         </div>
                     </div>
 
-                    <!-- TAB 7: 24/7 FAST SUPPORT & AI COPILOT -->
+                    <!-- TAB 7: WEBHOOKS & API SECURITY -->
+                    <div id="tab-panel-webhooks" class="tab-content hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-white">HMAC-SHA256 Real-Time Webhook Sozlamalari</h3>
+                            <span class="text-[11px] font-mono-code text-purple-400">X-Foxpay-Signature</span>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            Saytingiz yoki bank serveringizga har bir tranzaksiya tasdiqlanganda kriptografik imzolangan JSON xabar yuborilishi uchun Webhook manzilini saqlang.
+                        </p>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Callback Webhook URL (HTTPS)</label>
+                            <input type="url" id="webhookUrlInput" value="https://api.yourcompany.com/webhooks/foxpay" class="w-full px-4 py-3 rounded-xl glass-input text-sm font-mono-code">
+                        </div>
+                        <button onclick="saveWebhookPreview()" class="w-full py-4 rounded-2xl text-sm btn-emerald">
+                            Webhook Manzilini Saqlash va Test Imzo Yaratish
+                        </button>
+                    </div>
+
+                    <!-- TAB 8: 24/7 FAST SUPPORT & AI COPILOT -->
                     <div id="tab-panel-support" class="tab-content hidden space-y-5">
                         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                             <h3 class="text-lg font-bold text-white">24/7 Tezkor AI & Texnik Qoʻllab-Quvvatlash</h3>
@@ -600,19 +781,24 @@
                     <div>
                         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
                             <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 status-dot"></span>
                                 <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Jonli Backend API Javobi</span>
                             </div>
-                            <button onclick="copyConsoleJson()" class="text-[11px] px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 hover:text-cyan-400 transition">
-                                Nusxalash
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <button onclick="copyConsoleJson()" class="text-[11px] px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 hover:text-cyan-400 transition">
+                                    Nusxalash
+                                </button>
+                                <button onclick="clearConsoleJson()" class="text-[11px] px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-400 hover:text-white transition">
+                                    Tozalash
+                                </button>
+                            </div>
                         </div>
-                        <pre id="liveJsonConsole" class="font-mono-code text-xs text-slate-300 overflow-x-auto max-h-[380px] leading-relaxed">{
+                        <pre id="liveJsonConsole" class="font-mono-code text-xs text-slate-300 overflow-x-auto max-h-[410px] leading-relaxed">{
   "status": "READY",
   "platform": "Foxpay Enterprise Autonomous OS",
   "architecture": "Bankless Core + 10 Bank API Modules",
   "privacy": "Zero-Knowledge Enclave",
-  "tip": "Chap tarafdagi istalgan modulni bosing — real FastAPI server javobi shu yerda ko'rinadi."
+  "instruction": "Chap tarafdagi istalgan modulni bosing — real FastAPI server javobi shu yerda ko'rinadi."
 }</pre>
                     </div>
 
@@ -629,8 +815,50 @@
         </div>
     </section>
 
-    <!-- PHASE 2: 10 BANK API MODULES -->
-    <section id="bank-modules" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
+    <!-- LIVE LEDGER AUDIT JOURNAL TABLE -->
+    <section id="ledger-history" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-cyan-400">Real-Time Double-Entry Audit</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Tranzaksiyalar va Avto-Buxgalteriya Jurnali</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="exportLedgerCsv()" class="px-4 py-2 rounded-xl glass-panel text-xs font-bold text-cyan-400 hover:border-cyan-400 transition">
+                        CSV / Excel Yuklash
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl overflow-hidden border border-slate-800">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] uppercase tracking-wider text-slate-400">
+                                <th class="py-4 px-5">Tranzaksiya ID</th>
+                                <th class="py-4 px-5">Rejim</th>
+                                <th class="py-4 px-5">Debet (Kirim)</th>
+                                <th class="py-4 px-5">Komissiya</th>
+                                <th class="py-4 px-5">Soliq Zaxirasi</th>
+                                <th class="py-4 px-5">Sof Kredit</th>
+                                <th class="py-4 px-5">SHA-256 Audit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledgerTableBody" class="divide-y divide-slate-800/70 text-xs font-mono-code">
+                            <tr>
+                                <td colspan="7" class="py-8 px-5 text-center text-slate-500 font-sans">
+                                    Hozircha joriy sessiyada tranzaksiyalar yoʻq. Yuqoridagi Buxgalteriya Yadro orqali hisob-kitob bajaring.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 2: 10 BANK API MODULES + SANDBOX TESTER -->
+    <section id="bank-modules" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/70 border-t border-slate-900">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
                 <div>
@@ -646,13 +874,13 @@
             </div>
 
             <div id="bankModulesGrid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <!-- Dynamically populated by JavaScript -->
+                <!-- Dynamically populated via JS -->
             </div>
         </div>
     </section>
 
     <!-- PRIVACY & USER DATA SOVEREIGNTY -->
-    <section id="privacy-enclave" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/85 border-t border-slate-900">
+    <section id="privacy-enclave" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
         <div class="max-w-7xl mx-auto glass-panel p-8 sm:p-12 rounded-3xl border border-cyan-500/25">
             <div class="grid lg:grid-cols-2 gap-10 items-center">
                 <div>
@@ -690,6 +918,48 @@
   "instant_data_purge": "DELETE /api/v1/privacy/purge"
 }</pre>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENTERPRISE FAQ ACCORDION -->
+    <section id="faq-section" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/75 border-t border-slate-900">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-cyan-400">Koʻp Beriladigan Savollar</span>
+                <h2 class="text-3xl font-black text-white mt-2">Tizim Qanday Ishlaydi?</h2>
+            </div>
+
+            <div class="space-y-4">
+                <details class="glass-panel p-6 rounded-2xl group" open>
+                    <summary class="font-bold text-white cursor-pointer flex items-center justify-between">
+                        <span>1. Boshlangʻich bosqichda bank hisob raqamisiz qanday ishlanadi?</span>
+                        <span class="text-cyan-400 text-lg">+</span>
+                    </summary>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Foxpay ichki Double-Entry Ledger (ikki tomonlama buxgalteriya kitobi) yordamida kompaniyaning barcha kirim-chiqimlarini, ichki balanslarini, soliq zaxiralarini va raqamli hisob-kitoblarini bank ruxsatisiz avtonom tarzda boshqaradi.
+                    </p>
+                </details>
+
+                <details class="glass-panel p-6 rounded-2xl group">
+                    <summary class="font-bold text-white cursor-pointer flex items-center justify-between">
+                        <span>2. Banklar Foxpay’ga ulansa maʼlumotlari boshqalarga koʻrinib qolmaydimi?</span>
+                        <span class="text-cyan-400 text-lg">+</span>
+                    </summary>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Yoʻq. Har bir bank alohida kriptografik Enclave muhitida ishlaydi. Bir bankning API kalitlari, mijozlari yoki tranzaksiya hajmi boshqa banklarga va uchinchi shaxslarga mutlaqo koʻrinmaydi.
+                    </p>
+                </details>
+
+                <details class="glass-panel p-6 rounded-2xl group">
+                    <summary class="font-bold text-white cursor-pointer flex items-center justify-between">
+                        <span>3. Buxgalteriya va soliq hisobotlari qanchalik avtomatlashgan?</span>
+                        <span class="text-cyan-400 text-lg">+</span>
+                    </summary>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Har bir tranzaksiya kiritilgan millisekundda tizim platforma komissiyasini, QQS (12%) va foyda soligʻi ulushini avtomatik ajratadi hamda tayyor soliq deklaratsiyasini shakllantiradi.
+                    </p>
+                </details>
             </div>
         </div>
     </section>
@@ -738,11 +1008,12 @@
         </div>
     </div>
 
-    <!-- INTEGRATED JAVASCRIPT CONTROLLER (CONNECTED TO ALL FASTAPI ENDPOINTS) -->
+    <!-- ENTERPRISE JAVASCRIPT CONTROLLER -->
     <script>
         let FOXPAY_API_KEY = localStorage.getItem('foxpay_api_key') || '';
         let FOXPAY_TENANT_ID = localStorage.getItem('foxpay_tenant_id') || '';
         let FOXPAY_ENTITY_TYPE = localStorage.getItem('foxpay_entity_type') || 'company';
+        let SESSION_LEDGER_ROWS = [];
 
         const BANK_MODULES_LIST = [
             { id: "01", title: "Instant Interbank Clearing", fee: "0.20%", sla: "0.001ms", desc: "Banklararo sof saldoni kun oxirini kutmasdan millisekundlarda yopish." },
@@ -763,6 +1034,23 @@
             updateLiveMath();
             pingBackendServer();
         });
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'border-emerald-500/60 bg-slate-900/95 text-emerald-300',
+                error: 'border-rose-500/60 bg-slate-900/95 text-rose-300',
+                info: 'border-cyan-500/60 bg-slate-900/95 text-cyan-300'
+            };
+            toast.className = `px-4 py-3 rounded-xl border shadow-2xl text-xs font-medium backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
 
         async function pingBackendServer() {
             const badge = document.getElementById('backendPingBadge');
@@ -843,7 +1131,291 @@
         function copyConsoleJson() {
             const text = document.getElementById('liveJsonConsole').innerText;
             navigator.clipboard.writeText(text);
+            showToast('JSON natija buferga nusxalandi!', 'success');
+        }
+
+        function clearConsoleJson() {
+            printToConsole({ status: "CLEARED", ready: true });
         }
 
         function updateLiveMath() {
-            const amount = parseFloat(document.
+            const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
+            const mode = document.getElementById('calcMode').value;
+            const taxRate = parseFloat(document.getElementById('calcTaxRate').value) || 0;
+            const rates = { ecommerce: 0.04, bankless_internal: 0.005, bank_clearing: 0.002 };
+
+            const feeRate = rates[mode] || 0.04;
+            const fee = amount * feeRate;
+            const tax = amount * taxRate;
+            const net = Math.max(0, amount - fee - tax);
+
+            document.getElementById('previewGross').innerText = '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2 });
+            document.getElementById('previewFee').innerText = '$' + fee.toLocaleString('en-US', { minimumFractionDigits: 2 });
+            document.getElementById('previewTax').innerText = '$' + tax.toLocaleString('en-US', { minimumFractionDigits: 2 });
+            document.getElementById('previewNet').innerText = '$' + net.toLocaleString('en-US', { minimumFractionDigits: 2 });
+
+            if (amount > 0) {
+                const netPct = ((net / amount) * 100).toFixed(1);
+                const taxPct = ((tax / amount) * 100).toFixed(1);
+                const feePct = ((fee / amount) * 100).toFixed(1);
+                document.getElementById('netMarginPercent').innerText = `${netPct}% Sof Foyda`;
+                document.getElementById('barNet').style.width = `${netPct}%`;
+                document.getElementById('barTax').style.width = `${taxPct}%`;
+                document.getElementById('barFee').style.width = `${feePct}%`;
+            }
+        }
+
+        function appendLedgerRow(txData) {
+            if (!txData || !txData.tx_id) return;
+            SESSION_LEDGER_ROWS.unshift(txData);
+            const tbody = document.getElementById('ledgerTableBody');
+            tbody.innerHTML = SESSION_LEDGER_ROWS.map(row => `
+                <tr class="hover:bg-slate-900/60 transition">
+                    <td class="py-3.5 px-5 text-cyan-400 font-bold">${row.tx_id}</td>
+                    <td class="py-3.5 px-5 text-slate-300">${row.mode}</td>
+                    <td class="py-3.5 px-5 text-white">$${row.double_entry.debit_gross.toFixed(2)}</td>
+                    <td class="py-3.5 px-5 text-cyan-300">$${row.double_entry.credit_platform_fee.toFixed(2)}</td>
+                    <td class="py-3.5 px-5 text-orange-400">$${row.double_entry.credit_tax_reserve.toFixed(2)}</td>
+                    <td class="py-3.5 px-5 text-emerald-400 font-bold">$${row.double_entry.credit_company_net.toFixed(2)}</td>
+                    <td class="py-3.5 px-5 text-slate-500">${row.audit_sha256.slice(0, 14)}...</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportLedgerCsv() {
+            if (SESSION_LEDGER_ROWS.length === 0) {
+                showToast('Eksport qilish uchun kamida 1 ta tranzaksiya bajaring.', 'error');
+                return;
+            }
+            const headers = ['TX_ID,Mode,Gross_USD,Fee_USD,Tax_USD,Net_USD,Audit_SHA256'];
+            const lines = SESSION_LEDGER_ROWS.map(r =>
+                `${r.tx_id},${r.mode},${r.double_entry.debit_gross},${r.double_entry.credit_platform_fee},${r.double_entry.credit_tax_reserve},${r.double_entry.credit_company_net},${r.audit_sha256}`
+            );
+            const blob = new Blob([headers.concat(lines).join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `foxpay_ledger_${Date.now()}.csv`;
+            link.click();
+            showToast('Buxgalteriya jurnali CSV formatida yuklandi!', 'success');
+        }
+
+        async function apiRegisterEntity(event) {
+            event.preventDefault();
+            const organization_name = document.getElementById('regOrgName').value;
+            const email = document.getElementById('regEmail').value;
+            const entity_type = document.getElementById('regEntityType').value;
+            const box = document.getElementById('regFeedbackBox');
+
+            try {
+                const res = await fetch('/api/v1/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ organization_name, email, entity_type, privacy_consent: true })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Roʻyxatdan oʻtishda xatolik');
+
+                FOXPAY_API_KEY = data.api_key;
+                FOXPAY_TENANT_ID = data.tenant_id;
+                FOXPAY_ENTITY_TYPE = data.entity_type;
+
+                localStorage.setItem('foxpay_api_key', FOXPAY_API_KEY);
+                localStorage.setItem('foxpay_tenant_id', FOXPAY_TENANT_ID);
+                localStorage.setItem('foxpay_entity_type', FOXPAY_ENTITY_TYPE);
+
+                refreshSessionHeader();
+                printToConsole(data);
+                showToast('Tashkilot muvaffaqiyatli roʻyxatdan oʻtdi!', 'success');
+
+                box.classList.remove('hidden');
+                box.innerHTML = `
+                    <div class="text-emerald-400 font-bold mb-1">Muvaffaqiyatli faollashtirildi!</div>
+                    <div>Tugun ID: <code class="text-white">${data.tenant_id}</code></div>
+                    <div class="mt-1 break-all">API Kalit: <code class="text-cyan-300">${data.api_key}</code></div>
+                `;
+            } catch (err) {
+                box.classList.remove('hidden');
+                box.innerHTML = `<span class="text-rose-400">Xatolik: ${err.message}</span>`;
+                showToast(err.message, 'error');
+            }
+        }
+
+        async function apiCalculateLedger() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
+            const mode = document.getElementById('calcMode').value;
+            const tax_rate = parseFloat(document.getElementById('calcTaxRate').value) || 0;
+            const description = document.getElementById('calcDesc').value;
+
+            const res = await fetch('/api/v1/accounting/calculate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-Key': FOXPAY_API_KEY },
+                body: JSON.stringify({ amount, currency: 'USD', mode, tax_rate, description })
+            });
+            const data = await res.json();
+            printToConsole(data);
+            if (data.transaction) {
+                appendLedgerRow(data.transaction);
+                showToast('Tranzaksiya Double-Entry bazaga yozildi!', 'success');
+            }
+        }
+
+        async function apiGetTaxDeclaration() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const res = await fetch('/api/v1/tax/declaration', {
+                headers: { 'X-API-Key': FOXPAY_API_KEY }
+            });
+            printToConsole(await res.json());
+            showToast('Soliq deklaratsiyasi shakllantirildi', 'info');
+        }
+
+        async function apiCreateInvoice() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const client_name = document.getElementById('invClientName').value;
+            const client_email = document.getElementById('invClientEmail').value;
+            const amount = parseFloat(document.getElementById('invAmount').value) || 0;
+            const due_days = parseInt(document.getElementById('invDueDays').value) || 7;
+
+            const res = await fetch('/api/v1/invoices/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-Key': FOXPAY_API_KEY },
+                body: JSON.stringify({ client_name, client_email, amount, currency: 'USD', due_days })
+            });
+            printToConsole(await res.json());
+            showToast('Yangi avto-invoys yaratildi!', 'success');
+        }
+
+        async function apiRunPayroll() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const employees = [
+                { name: document.getElementById('emp1Name').value, gross_salary: parseFloat(document.getElementById('emp1Salary').value) || 0 },
+                { name: document.getElementById('emp2Name').value, gross_salary: parseFloat(document.getElementById('emp2Salary').value) || 0 },
+                { name: document.getElementById('emp3Name').value, gross_salary: parseFloat(document.getElementById('emp3Salary').value) || 0 }
+            ];
+            const res = await fetch('/api/v1/payroll/run', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-Key': FOXPAY_API_KEY },
+                body: JSON.stringify({ employees, income_tax_rate: 0.12 })
+            });
+            printToConsole(await res.json());
+            showToast('Oylik maoshlar va soliqlar hisoblandi!', 'success');
+        }
+
+        async function apiConvertFx() {
+            const amount = parseFloat(document.getElementById('fxAmount').value) || 1000;
+            const from_curr = document.getElementById('fxFrom').value;
+            const to_curr = document.getElementById('fxTo').value;
+            const res = await fetch(`/api/v1/fx/convert?amount=${amount}&from_curr=${from_curr}&to_curr=${to_curr}`);
+            printToConsole(await res.json());
+            showToast(`${from_curr} -> ${to_curr} kursi hisoblandi`, 'info');
+        }
+
+        async function apiCreateEscrow() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const buyer_id = document.getElementById('escrowBuyer').value;
+            const seller_id = document.getElementById('escrowSeller').value;
+            const amount = parseFloat(document.getElementById('escrowAmount').value) || 0;
+            const milestone_desc = document.getElementById('escrowMilestone').value;
+
+            const res = await fetch('/api/v1/escrow/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-Key': FOXPAY_API_KEY },
+                body: JSON.stringify({ buyer_id, seller_id, amount, currency: 'USD', milestone_desc })
+            });
+            printToConsole(await res.json());
+            showToast('Smart Escrow shartnomasi yaratildi!', 'success');
+        }
+
+        async function apiCreateSubAccount() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const branch_name = encodeURIComponent(document.getElementById('branchName').value);
+            const monthly_limit = parseFloat(document.getElementById('branchLimit').value) || 0;
+
+            const res = await fetch(`/api/v1/sub-accounts/create?branch_name=${branch_name}&monthly_limit=${monthly_limit}`, {
+                method: 'POST',
+                headers: { 'X-API-Key': FOXPAY_API_KEY }
+            });
+            printToConsole(await res.json());
+            showToast('Filial Sub-Account ochildi!', 'success');
+        }
+
+        async function apiListSubAccounts() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const res = await fetch('/api/v1/sub-accounts', {
+                headers: { 'X-API-Key': FOXPAY_API_KEY }
+            });
+            printToConsole(await res.json());
+        }
+
+        function saveWebhookPreview() {
+            const url = document.getElementById('webhookUrlInput').value;
+            printToConsole({
+                status: "WEBHOOK_REGISTERED",
+                tenant_id: FOXPAY_TENANT_ID || "DEMO_TENANT",
+                callback_url: url,
+                signing_algorithm: "HMAC-SHA256",
+                events: ["ledger.settled", "invoice.paid", "escrow.released"]
+            });
+            showToast('Webhook manzili saqlandi!', 'success');
+        }
+
+        async function apiSubmitSupport() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const subject = document.getElementById('supSubject').value;
+            const message = document.getElementById('supMessage').value;
+
+            const res = await fetch('/api/v1/support/ticket', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-Key': FOXPAY_API_KEY },
+                body: JSON.stringify({ subject, message })
+            });
+            printToConsole(await res.json());
+            showToast('AI Support 5 soniya ichida javob qaytardi!', 'success');
+        }
+
+        async function apiGetCopilotReport() {
+            if (!FOXPAY_API_KEY) return openAuthModal('company');
+            const res = await fetch('/api/v1/copilot/report', {
+                headers: { 'X-API-Key': FOXPAY_API_KEY }
+            });
+            printToConsole(await res.json());
+            showToast('AI Buxgalter moliyaviy tahlili yuklandi', 'info');
+        }
+
+        async function apiExecuteBankModule(moduleId) {
+            if (!FOXPAY_API_KEY || FOXPAY_ENTITY_TYPE !== 'bank') {
+                openAuthModal('bank');
+                return;
+            }
+            const res = await fetch('/api/v1/bank/execute', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-Key': FOXPAY_API_KEY },
+                body: JSON.stringify({
+                    module_id: moduleId,
+                    user_consent_token: 'BANK_NODE_CONSENT_2026',
+                    payload: { amount: 100000, currency: 'USD' }
+                })
+            });
+            printToConsole(await res.json());
+            document.getElementById('command-center').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Bank Modul #${moduleId} muvaffaqiyatli bajarildi!`, 'success');
+        }
+
+        async function apiPurgeAllData() {
+            if (!FOXPAY_API_KEY) return;
+            if (!confirm("Barcha ma'lumotlar va API kalitlar tizimdan butunlay o'chiriladi. Tasdiqlaysizmi?")) return;
+            const res = await fetch('/api/v1/privacy/purge', {
+                method: 'DELETE',
+                headers: { 'X-API-Key': FOXPAY_API_KEY }
+            });
+            printToConsole(await res.json());
+            localStorage.clear();
+            FOXPAY_API_KEY = '';
+            FOXPAY_TENANT_ID = '';
+            SESSION_LEDGER_ROWS = [];
+            refreshSessionHeader();
+            showToast('Barcha maʼlumotlar egasining talabi bilan oʻchirildi.', 'error');
+        }
+    </script>
+</body>
+</html>
