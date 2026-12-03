@@ -98,7 +98,7 @@ class RegisterRequest(BaseModel):
     @classmethod
     def validate_email_format(cls, v: str) -> str:
         v = v.strip()
-        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+\$", v):
+        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", v):
             raise ValueError("Email manzil noto'g'ri formatda kiritilgan.")
         return v
 
@@ -184,7 +184,7 @@ def analyze_company_health(tenant: Dict[str, Any]) -> Dict[str, Any]:
         errors_detected.append({
             "severity": "KRITIK XATO",
             "location": "Umumiy Balans (P&L)",
-            "issue": f"Xarajatlar va soliqlar daromaddan \${abs(net_profit):,.2f} ga oshib ketgan. Kompaniya zarar bilan ishlamoqda.",
+            "issue": f"Xarajatlar va soliqlar daromaddan ${abs(net_profit):,.2f} ga oshib ketgan. Kompaniya zarar bilan ishlamoqda.",
             "fix": "Zararli xarajatlarni kamaytiring yoki mahsulot narxini kamida 15% ga qayta ko'rib chiqing."
         })
 
@@ -193,7 +193,7 @@ def analyze_company_health(tenant: Dict[str, Any]) -> Dict[str, Any]:
             errors_detected.append({
                 "severity": "XATO / MARJA PAST",
                 "location": f"Operatsiya #{r['id']} ({r['title']})",
-                "issue": f"Tannarx (\${r['cost_amount']:,.2f}) tushumning 75% idan oshib ketgan. Sof marja deyarli yo'q.",
+                "issue": f"Tannarx (${r['cost_amount']:,.2f}) tushumning 75% idan oshib ketgan. Sof marja deyarli yo'q.",
                 "fix": "Yetkazib beruvchi xarajatlarini pasaytiring yoki sotuv narxini oshiring."
             })
         if r["record_type"] == "revenue" and r["tax_rate"] == 0:
@@ -626,10 +626,10 @@ async def generate_report_file(file_type: str, tenant=Depends(get_current_tenant
             "====================================================================",
             "",
             "1. ASOSIY MOLIYAVIY KO'RSATKICHLAR (KPI):",
-            f"   - Umumiy Tushum (Revenue):      \${k['total_revenue']:,.2f}",
-            f"   - Umumiy Xarajat va Tannarx:    \${k['total_expense']:,.2f}",
-            f"   - Soliq Zaxirasi:               \${k['total_tax_reserved']:,.2f}",
-            f"   - Sof Foyda (Net Profit):       \${k['net_profit']:,.2f}",
+            f"   - Umumiy Tushum (Revenue):      ${k['total_revenue']:,.2f}",
+            f"   - Umumiy Xarajat va Tannarx:    ${k['total_expense']:,.2f}",
+            f"   - Soliq Zaxirasi:               ${k['total_tax_reserved']:,.2f}",
+            f"   - Sof Foyda (Net Profit):       ${k['net_profit']:,.2f}",
             f"   - Rentabellik (Profit Margin):  {k['profit_margin_pct']}%",
             f"   - Kompaniya O'sish Indeksi:     {k['growth_score']} / 100",
             "",
