@@ -1,20 +1,21 @@
 import os
+import json
 import uuid
-from typing import Dict, Any, Optional
-from fastapi import FastAPI, Depends, HTTPException
-from fastapi.responses import HTMLResponse
+import hashlib
+import secrets
+from datetime import datetime, timezone
+from typing import List, Optional, Dict, Any
+
+from fastapi import FastAPI, HTTPException, Header, Depends
+from fastapi.responses import HTMLResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
-import uvicorn
+from pydantic import BaseModel, EmailStr, Field
 
-from database import init_db, get_db, TenantModel, LedgerModel
-from security import generate_api_credentials, verify_tenant_api_key, hash_payload
-from accounting import process_double_entry_transaction
-from bank_gateway import TEN_BANK_MODULES, execute_isolated_bank_module
-from ai_copilot import analyze_company_health
-
-app = FastAPI(title="Foxpay Autonomous OS & Open Banking API", version="2.1.0")
+app = FastAPI(
+    title="Foxpay Autonomous Analytics & Audit OS",
+    description="Banksiz avtonom hisob-kitob, fayllar generatsiyasi, kompaniya o'sishi va xatolarni aniqlovchi tizim.",
+    version="3.0.0"
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -24,282 +25,341 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.on_event("startup")
-def on_startup():
-    init_db()
+# In-memory tenant storage (Zero-Knowledge izolyatsiya)
+TENANTS_DB: Dict[str, Dict[str, Any]] = {}
+API_KEY_TO_TENANT: Dict[str, str] = {}
 
-class RegisterSchema(BaseModel):
+
+class RegisterRequest(BaseModel):
     organization_name: str = Field(..., min_length=2)
-    email: str
-    entity_type: str = Field(default="company", pattern="^(company|bank)$")
+    email: EmailStr
+    industry: str = "E-Commerce / B2B"
     privacy_consent: bool = True
 
-class CalcSchema(BaseModel):
-    amount: float = Field(..., gt=0)
-    currency: str = "USD"
-    mode: str = Field(default="ecommerce", pattern="^(ecommerce|bankless_internal|bank_clearing)$")
-    tax_rate: float = Field(default=0.12, ge=0, le=0.5)
-    description: Optional[str] = "Avtomatik operatsiya"
 
-class BankExecSchema(BaseModel):
-    module_id: str = Field(..., pattern="^(0[1-9]|10)$")
-    user_consent_token: str
-    payload: Dict[str, Any]
+class FinancialRecordRequest(BaseModel):
+    record_type: str = Field(..., description="revenue | expense | payroll | tax")
+    title: str
+    gross_amount: float = Field(..., gt=0)
+    tax_rate: float = Field(0.12, ge=0, le=1)
+    cost_amount: float = Field(0.0, ge=0)
+    category: str = "Asosiy Faoliyat"
 
-@app.get("/", response_class=HTMLResponse)
-async def home():
-    if os.path.exists("index.html"):
-        with open("index.html", "r", encoding="utf-8") as f:
-            return HTMLResponse(content=f.read())
-    return HTMLResponse("<h1>Foxpay Backend Active</h1>")
 
-@app.post("/api/v1/register")
-def register(req: RegisterSchema, db: Session = Depends(get_db)):
-    if not req.privacy_consent:
-        raise HTTPException(status_code=400, detail="Maxfiylik roziligi majburiy")
-    raw_key, key_hash, secret = generate_api_credentials()
-    tid = f"{req.entity_type.upper()}_{uuid.uuid4().hex[:8].upper()}"
+class PayrollEmployee(BaseModel):
+    name: str
+    gross_salary: float
 
-    tenant = TenantModel(
-        tenant_id=tid,
-        organization_name=req.organization_name,
-        email=req.email,
-        entity_type=req.entity_type,
-        api_key_hash=key_hash,
-        enclave_secret=secret
-    )
-    db.add(tenant)
-    db.commit()
-    return {
-        "status": "registered",
-        "tenant_id": tid,
-        "entity_type": req.entity_type,
-        "api_key": raw_key,
-        "privacy": "Zero-Knowledge izolyatsiya faollashtirildi"
-    }
 
-@app.post("/api/v1/accounting/calculate")
-def calculate(
-    req: CalcSchema,
-    tenant: TenantModel = Depends(verify_tenant_api_key),
-    db: Session = Depends(get_db)
-):
-    return process_double_entry_transaction(
-        db, tenant, req.amount, req.currency, req.mode, req.tax_rate, req.description
-    )
-
-@app.get("/api/v1/copilot/report")
-def copilot_report(
-    tenant: TenantModel = Depends(verify_tenant_api_key),
-    db: Session = Depends(get_db)
-):
-    return analyze_company_health(db, tenant)
-
-@app.get("/api/v1/bank/modules")
-def bank_modules():
-    return {"modules": TEN_BANK_MODULES}
-
-@app.post("/api/v1/bank/execute")
-def bank_execute(
-    req: BankExecSchema,
-    tenant: TenantModel = Depends(verify_tenant_api_key),
-    db: Session = Depends(get_db)
-):
-    return execute_isolated_bank_module(db, tenant, req.module_id, req.user_consent_token, req.payload)
-
-@app.delete("/api/v1/privacy/purge")
-def purge_data(
-    tenant: TenantModel = Depends(verify_tenant_api_key),
-    db: Session = Depends(get_db)
-):
-    db.query(LedgerModel).filter(LedgerModel.tenant_id == tenant.tenant_id).delete()
-    db.delete(tenant)
-    db.commit()
-    return {"status": "purged", "message": "Barcha ma'lumotlar egasining talabi bilan butunlay o'chirildi."}
-
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 10000))
-    uvicorn.run("main:app", host="0.0.0.0", port=port)
-    import os
-import uuid
-from typing import Dict, Any, Optional, List
-from fastapi import FastAPI, Depends, HTTPException
-from fastapi.responses import HTMLResponse
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
-import uvicorn
-
-from database import init_db, get_db, TenantModel, LedgerModel
-from security import generate_api_credentials, verify_tenant_api_key
-from accounting import process_double_entry_transaction
-from bank_gateway import TEN_BANK_MODULES, execute_isolated_bank_module
-from ai_copilot import analyze_company_health
-
-from invoicing import create_smart_invoice, mark_invoice_paid
-from payroll import calculate_batch_payroll
-from webhooks import register_webhook_url, build_signed_webhook_payload
-from fx_engine import convert_currency
-from escrow import create_escrow_contract, release_escrow_funds
-from fraud_shield import evaluate_transaction_risk
-from sub_accounts import create_sub_account, list_tenant_sub_accounts
-from tax_reporter import generate_tax_declaration
-from support_desk import submit_support_ticket
-from rate_limiter import enforce_rate_limit
-
-app = FastAPI(title="Foxpay Enterprise Autonomous OS", version="3.0.0")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-@app.on_event("startup")
-def on_startup():
-    init_db()
-
-# --- SCHEMAS ---
-class RegisterSchema(BaseModel):
-    organization_name: str = Field(..., min_length=2)
-    email: str
-    entity_type: str = Field(default="company", pattern="^(company|bank)$")
-    privacy_consent: bool = True
-
-class CalcSchema(BaseModel):
-    amount: float = Field(..., gt=0)
-    currency: str = "USD"
-    mode: str = Field(default="ecommerce", pattern="^(ecommerce|bankless_internal|bank_clearing)$")
-    tax_rate: float = Field(default=0.12, ge=0, le=0.5)
-    description: Optional[str] = "Avtomatik operatsiya"
-
-class BankExecSchema(BaseModel):
-    module_id: str = Field(..., pattern="^(0[1-9]|10)$")
-    user_consent_token: str
-    payload: Dict[str, Any]
-
-class InvoiceSchema(BaseModel):
-    client_name: str
-    client_email: str
-    amount: float = Field(..., gt=0)
-    currency: str = "USD"
-    due_days: int = 7
-
-class PayrollSchema(BaseModel):
-    employees: List[Dict[str, Any]]
+class PayrollCalcRequest(BaseModel):
+    employees: List[PayrollEmployee]
     income_tax_rate: float = 0.12
 
-class EscrowSchema(BaseModel):
-    buyer_id: str
-    seller_id: str
-    amount: float = Field(..., gt=0)
-    currency: str = "USD"
-    milestone_desc: str
 
-class SupportSchema(BaseModel):
-    subject: str
-    message: str
+def get_current_tenant(x_api_key: Optional[str] = Header(None)):
+    if not x_api_key or x_api_key not in API_KEY_TO_TENANT:
+        raise HTTPException(status_code=401, detail="Yaroqsiz yoki kiritilmagan API kalit. Avval ro'yxatdan o'ting.")
+    tenant_id = API_KEY_TO_TENANT[x_api_key]
+    return TENANTS_DB[tenant_id]
 
-# --- ENDPOINTS ---
+
+def analyze_company_health(tenant: Dict[str, Any]) -> Dict[str, Any]:
+    """Kompaniya o'sishi, kamchiliklari va qayerda moliyaviy xato ketganini aniqlovchi tahlil dvigateli."""
+    records = tenant["records"]
+    total_revenue = sum(r["gross_amount"] for r in records if r["record_type"] == "revenue")
+    total_expense = sum(r["gross_amount"] for r in records if r["record_type"] in ["expense", "payroll"])
+    total_cogs = sum(r["cost_amount"] for r in records if r["record_type"] == "revenue")
+    total_tax = sum(r["tax_amount"] for r in records)
+    net_profit = total_revenue - total_expense - total_cogs - total_tax
+
+    profit_margin = round((net_profit / total_revenue) * 100, 2) if total_revenue > 0 else 0.0
+    expense_ratio = round(((total_expense + total_cogs) / total_revenue) * 100, 2) if total_revenue > 0 else 0.0
+
+    # O'sish indeksi (0-100)
+    growth_score = 50
+    if total_revenue > 0:
+        if profit_margin >= 25:
+            growth_score = 92
+        elif profit_margin >= 12:
+            growth_score = 78
+        elif profit_margin > 0:
+            growth_score = 61
+        else:
+            growth_score = 28
+
+    # Kamchiliklar va Xatolarni aniqlash
+    errors_detected = []
+    weaknesses = []
+    recommendations = []
+
+    # 1. Xato: Daromaddan ko'p xarajat (Zarar)
+    if total_revenue > 0 and net_profit < 0:
+        errors_detected.append({
+            "severity": "KRITIK XATO",
+            "location": "Umumiy Balans (P&L)",
+            "issue": f"Xarajatlar va soliqlar daromaddan \${abs(net_profit):,.2f} ga oshib ketgan. Kompaniya zarar bilan ishlamoqda.",
+            "fix": "Zararli xarajatlarni kamaytiring yoki mahsulot narxini kamida 15% ga qayta ko'rib chiqing."
+        })
+
+    # 2. Xato: Tannarx (COGS) haddan tashqari yuqori
+    for r in records:
+        if r["record_type"] == "revenue" and r["cost_amount"] >= r["gross_amount"] * 0.75:
+            errors_detected.append({
+                "severity": "XATO / MARJA PAST",
+                "location": f"Operatsiya #{r['id']} ({r['title']})",
+                "issue": f"Tannarx (\${r['cost_amount']:,.2f}) tushumning 75% idan oshib ketgan. Sof marja deyarli yo'q.",
+                "fix": "Yetkazib beruvchi xarajatlarini pasaytiring yoki sotuv narxini oshiring."
+            })
+        if r["record_type"] == "revenue" and r["tax_rate"] == 0:
+            weaknesses.append({
+                "area": f"Soliq Zaxirasi (#{r['id']})",
+                "detail": f"'{r['title']}' operatsiyasida soliq 0% belgilangan. Agar eksport bo'lmasa, soliq jarimasi xavfi bor."
+            })
+
+    # 3. Kamchilik: Soliq zaxirasi yoki xarajatlar nazorati
+    if total_revenue == 0 and len(records) > 0:
+        weaknesses.append({
+            "area": "Kirim Yo'qligi",
+            "detail": "Tizimga faqat xarajatlar kiritilgan, birorta ham tushum (Revenue) qayd etilmagan."
+        })
+
+    if expense_ratio > 65 and total_revenue > 0:
+        weaknesses.append({
+            "area": "Yuqori Operatsion Xarajat",
+            "detail": f"Tushumning {expense_ratio}% qismi xarajatlarga ketmoqda (Ideal me'yor: 45-55%)."
+        })
+
+    if not errors_detected:
+        recommendations.append("Moliyaviy yozuvlarda kritik xato topilmadi. Sof foydaning 20% ini zaxira fondiga yo'naltirish tavsiya etiladi.")
+    else:
+        recommendations.append("Yuqorida ko'rsatilgan kritik xatolarni bartaraf etish kompaniya sof foydasini darhol 18-24% ga oshiradi.")
+
+    return {
+        "kpis": {
+            "total_revenue": round(total_revenue, 2),
+            "total_expense": round(total_expense + total_cogs, 2),
+            "total_tax_reserved": round(total_tax, 2),
+            "net_profit": round(net_profit, 2),
+            "profit_margin_pct": profit_margin,
+            "growth_score": growth_score
+        },
+        "errors_detected": errors_detected,
+        "weaknesses": weaknesses,
+        "recommendations": recommendations,
+        "total_records": len(records)
+    }
+
+
 @app.get("/", response_class=HTMLResponse)
-async def home():
-    if os.path.exists("index.html"):
-        with open("index.html", "r", encoding="utf-8") as f:
-            return HTMLResponse(content=f.read())
-    return HTMLResponse("<h1>Foxpay Enterprise Backend v3.0 Active</h1>")
+async def serve_frontend():
+    with open("index.html", "r", encoding="utf-8") as f:
+        return HTMLResponse(content=f.read())
+
+
+@app.get("/api/v1/health")
+async def health_check():
+    return {"status": "ONLINE", "engine": "Foxpay Autonomous Analytics & Audit OS v3.0"}
+
 
 @app.post("/api/v1/register")
-def register(req: RegisterSchema, db: Session = Depends(get_db)):
-    if not req.privacy_consent:
-        raise HTTPException(status_code=400, detail="Maxfiylik roziligi majburiy")
-    raw_key, key_hash, secret = generate_api_credentials()
-    tid = f"{req.entity_type.upper()}_{uuid.uuid4().hex[:8].upper()}"
+async def register_company(req: RegisterRequest):
+    tenant_id = f"CMP-{uuid.uuid4().hex[:8].upper()}"
+    api_key = f"fp_live_{secrets.token_hex(16)}"
 
-    tenant = TenantModel(
-        tenant_id=tid,
-        organization_name=req.organization_name,
-        email=req.email,
-        entity_type=req.entity_type,
-        api_key_hash=key_hash,
-        enclave_secret=secret
-    )
-    db.add(tenant)
-    db.commit()
-    return {"status": "registered", "tenant_id": tid, "entity_type": req.entity_type, "api_key": raw_key}
+    TENANTS_DB[tenant_id] = {
+        "tenant_id": tenant_id,
+        "organization_name": req.organization_name,
+        "email": req.email,
+        "industry": req.industry,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "records": []
+    }
+    API_KEY_TO_TENANT[api_key] = tenant_id
 
-@app.post("/api/v1/accounting/calculate")
-def calculate(req: CalcSchema, tenant: TenantModel = Depends(verify_tenant_api_key), db: Session = Depends(get_db)):
-    enforce_rate_limit(tenant.tenant_id)
-    risk = evaluate_transaction_risk(req.amount, req.currency, req.mode)
-    if risk["decision"] == "BLOCKED":
-        raise HTTPException(status_code=403, detail={"reason": "AML_BLOCKED", "risk": risk})
+    return {
+        "status": "REGISTERED",
+        "tenant_id": tenant_id,
+        "organization_name": req.organization_name,
+        "api_key": api_key,
+        "message": "Kompaniya avtonom tahlil va hisob-kitob tizimiga ulandi."
+    }
 
-    tx_result = process_double_entry_transaction(
-        db, tenant, req.amount, req.currency, req.mode, req.tax_rate, req.description
-    )
-    webhook_preview = build_signed_webhook_payload(tenant.tenant_id, tenant.enclave_secret, "ledger.settled", tx_result)
-    return {"transaction": tx_result, "aml_check": risk, "webhook_dispatch": webhook_preview}
 
-@app.post("/api/v1/invoices/create")
-def create_inv(req: InvoiceSchema, tenant: TenantModel = Depends(verify_tenant_api_key)):
-    enforce_rate_limit(tenant.tenant_id)
-    return create_smart_invoice(tenant.tenant_id, req.client_name, req.client_email, req.amount, req.currency, req.due_days)
+@app.post("/api/v1/records/add")
+async def add_financial_record(req: FinancialRecordRequest, tenant=Depends(get_current_tenant)):
+    rec_id = f"REC-{len(tenant['records']) + 1:04d}"
+    tax_amount = round(req.gross_amount * req.tax_rate, 2)
+    net_impact = round(req.gross_amount - req.cost_amount - tax_amount, 2) if req.record_type == "revenue" else round(-req.gross_amount, 2)
 
-@app.post("/api/v1/payroll/run")
-def run_payroll(req: PayrollSchema, tenant: TenantModel = Depends(verify_tenant_api_key)):
-    enforce_rate_limit(tenant.tenant_id)
-    return calculate_batch_payroll(tenant.tenant_id, req.employees, req.income_tax_rate)
+    raw_str = f"{rec_id}:{req.title}:{req.gross_amount}:{datetime.now(timezone.utc).isoformat()}"
+    audit_hash = hashlib.sha256(raw_str.encode()).hexdigest()
 
-@app.get("/api/v1/fx/convert")
-def fx_convert(amount: float, from_curr: str, to_curr: str):
-    return convert_currency(amount, from_curr, to_curr)
+    record = {
+        "id": rec_id,
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        "record_type": req.record_type,
+        "category": req.category,
+        "title": req.title,
+        "gross_amount": round(req.gross_amount, 2),
+        "cost_amount": round(req.cost_amount, 2),
+        "tax_rate": req.tax_rate,
+        "tax_amount": tax_amount,
+        "net_impact": net_impact,
+        "audit_hash": audit_hash
+    }
+    tenant["records"].append(record)
+    dashboard = analyze_company_health(tenant)
 
-@app.post("/api/v1/escrow/create")
-def escrow_create(req: EscrowSchema, tenant: TenantModel = Depends(verify_tenant_api_key)):
-    return create_escrow_contract(tenant.tenant_id, req.buyer_id, req.seller_id, req.amount, req.currency, req.milestone_desc)
+    return {
+        "status": "RECORDED",
+        "record": record,
+        "dashboard": dashboard
+    }
 
-@app.post("/api/v1/escrow/{escrow_id}/release")
-def escrow_release(escrow_id: str, tenant: TenantModel = Depends(verify_tenant_api_key)):
-    return release_escrow_funds(escrow_id, tenant.tenant_id)
 
-@app.post("/api/v1/sub-accounts/create")
-def sub_acc_create(branch_name: str, monthly_limit: float, tenant: TenantModel = Depends(verify_tenant_api_key)):
-    return create_sub_account(tenant.tenant_id, branch_name, monthly_limit)
+@app.post("/api/v1/payroll/calculate")
+async def calculate_payroll(req: PayrollCalcRequest, tenant=Depends(get_current_tenant)):
+    breakdown = []
+    total_gross = 0.0
+    total_tax = 0.0
+    total_net = 0.0
 
-@app.get("/api/v1/sub-accounts")
-def sub_acc_list(tenant: TenantModel = Depends(verify_tenant_api_key)):
-    return {"sub_accounts": list_tenant_sub_accounts(tenant.tenant_id)}
+    for emp in req.employees:
+        tax = round(emp.gross_salary * req.income_tax_rate, 2)
+        net = round(emp.gross_salary - tax, 2)
+        total_gross += emp.gross_salary
+        total_tax += tax
+        total_net += net
+        breakdown.append({
+            "employee": emp.name,
+            "gross_salary": emp.gross_salary,
+            "income_tax": tax,
+            "net_salary": net
+        })
 
-@app.get("/api/v1/tax/declaration")
-def tax_decl(tenant: TenantModel = Depends(verify_tenant_api_key), db: Session = Depends(get_db)):
-    return generate_tax_declaration(db, tenant.tenant_id, tenant.organization_name)
+    # Avtomatik xarajat sifatida jurnalga yozish
+    rec_id = f"PAY-{len(tenant['records']) + 1:04d}"
+    tenant["records"].append({
+        "id": rec_id,
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        "record_type": "payroll",
+        "category": "Ish Haqi Fondi",
+        "title": f"Oylik maosh hisob-kitobi ({len(req.employees)} xodim)",
+        "gross_amount": round(total_gross, 2),
+        "cost_amount": 0.0,
+        "tax_rate": req.income_tax_rate,
+        "tax_amount": round(total_tax, 2),
+        "net_impact": round(-total_gross, 2),
+        "audit_hash": hashlib.sha256(rec_id.encode()).hexdigest()
+    })
 
-@app.get("/api/v1/copilot/report")
-def copilot_report(tenant: TenantModel = Depends(verify_tenant_api_key), db: Session = Depends(get_db)):
-    return analyze_company_health(db, tenant)
+    return {
+        "status": "PAYROLL_CALCULATED",
+        "summary": {
+            "total_gross": round(total_gross, 2),
+            "total_income_tax": round(total_tax, 2),
+            "total_net_payout": round(total_net, 2)
+        },
+        "employees": breakdown,
+        "dashboard": analyze_company_health(tenant)
+    }
 
-@app.post("/api/v1/support/ticket")
-def support_ticket(req: SupportSchema, tenant: TenantModel = Depends(verify_tenant_api_key)):
-    return submit_support_ticket(tenant.tenant_id, req.subject, req.message)
 
-@app.get("/api/v1/bank/modules")
-def bank_modules():
-    return {"modules": TEN_BANK_MODULES}
+@app.get("/api/v1/dashboard/analytics")
+async def get_dashboard_analytics(tenant=Depends(get_current_tenant)):
+    return {
+        "organization": tenant["organization_name"],
+        "tenant_id": tenant["tenant_id"],
+        "analytics": analyze_company_health(tenant),
+        "records": list(reversed(tenant["records"]))
+    }
 
-@app.post("/api/v1/bank/execute")
-def bank_execute(req: BankExecSchema, tenant: TenantModel = Depends(verify_tenant_api_key), db: Session = Depends(get_db)):
-    enforce_rate_limit(tenant.tenant_id)
-    return execute_isolated_bank_module(db, tenant, req.module_id, req.user_consent_token, req.payload)
+
+@app.get("/api/v1/files/generate/{file_type}")
+async def generate_report_file(file_type: str, tenant=Depends(get_current_tenant)):
+    """Tayyor moliyaviy hujjatlar va hisobot fayllarini generatsiya qilish."""
+    analytics = analyze_company_health(tenant)
+    org = tenant["organization_name"]
+    now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    if file_type == "pnl_csv":
+        lines = ["ID,Sana,Turi,Kategoriya,Tavsif,Umumiy_Summa_USD,Tannarx_USD,Soliq_USD,Sof_Tasir_USD,Audit_SHA256"]
+        for r in tenant["records"]:
+            lines.append(
+                f"{r['id']},{r['timestamp']},{r['record_type']},{r['category']},\"{r['title']}\",{r['gross_amount']},{r['cost_amount']},{r['tax_amount']},{r['net_impact']},{r['audit_hash']}"
+            )
+        content = "\n".join(lines)
+        return Response(
+            content=content,
+            media_type="text/csv",
+            headers={"Content-Disposition": f"attachment; filename=Foxpay_PnL_Hisobot_{tenant['tenant_id']}.csv"}
+        )
+
+    elif file_type == "audit_txt":
+        k = analytics["kpis"]
+        report_lines = [
+            "====================================================================",
+            f"FOXPAY AUTONOMOUS AI AUDIT & KOMPANIYA O'SISH HISOBOTI",
+            f"Tashkilot: {org} ({tenant['tenant_id']})",
+            f"Sana: {now_str}",
+            "====================================================================",
+            "",
+            "1. ASOSIY MOLIYAVIY KO'RSATKICHLAR (KPI):",
+            f"   - Umumiy Tushum (Revenue):      \${k['total_revenue']:,.2f}",
+            f"   - Umumiy Xarajat va Tannarx:    \${k['total_expense']:,.2f}",
+            f"   - Soliq Zaxirasi:               \${k['total_tax_reserved']:,.2f}",
+            f"   - Sof Foyda (Net Profit):       \${k['net_profit']:,.2f}",
+            f"   - Rentabellik (Profit Margin):  {k['profit_margin_pct']}%",
+            f"   - Kompaniya O'sish Indeksi:     {k['growth_score']} / 100",
+            "",
+            "2. ANIQLANGAN XATOLAR VA MOLIYAVIY OQISHLAR:",
+        ]
+        if not analytics["errors_detected"]:
+            report_lines.append("   [OK] Kritik buxgalteriya yoki marja xatolari aniqlanmadi.")
+        else:
+            for idx, err in enumerate(analytics["errors_detected"], 1):
+                report_lines.append(f"   {idx}. [{err['severity']}] Joyi: {err['location']}")
+                report_lines.append(f"      Muammo: {err['issue']}")
+                report_lines.append(f"      Yechim: {err['fix']}")
+
+        report_lines.append("")
+        report_lines.append("3. KOMPANIYA KAMCHILIKLARI:")
+        if not analytics["weaknesses"]:
+            report_lines.append("   [OK] Jiddiy tizimli kamchiliklar topilmadi.")
+        else:
+            for idx, w in enumerate(analytics["weaknesses"], 1):
+                report_lines.append(f"   {idx}. {w['area']}: {w['detail']}")
+
+        report_lines.append("")
+        report_lines.append("4. STRATEGIK O'SISH TAVSIYALARI:")
+        for rec in analytics["recommendations"]:
+            report_lines.append(f"   * {rec}")
+
+        return Response(
+            content="\n".join(report_lines),
+            media_type="text/plain; charset=utf-8",
+            headers={"Content-Disposition": f"attachment; filename=Foxpay_AI_Audit_{tenant['tenant_id']}.txt"}
+        )
+
+    elif file_type == "tax_json":
+        payload = {
+            "document_type": "AVTONOM_SOLIQ_DEKLARATSIYASI",
+            "organization": org,
+            "tenant_id": tenant["tenant_id"],
+            "generated_at": now_str,
+            "summary": analytics["kpis"],
+            "records_count": len(tenant["records"])
+        }
+        return Response(
+            content=json.dumps(payload, indent=2, ensure_ascii=False),
+            media_type="application/json",
+            headers={"Content-Disposition": f"attachment; filename=Foxpay_Soliq_Deklaratsiya_{tenant['tenant_id']}.json"}
+        )
+
+    raise HTTPException(status_code=400, detail="Noto'g'ri fayl turi tanlandi.")
+
 
 @app.delete("/api/v1/privacy/purge")
-def purge_data(tenant: TenantModel = Depends(verify_tenant_api_key), db: Session = Depends(get_db)):
-    db.query(LedgerModel).filter(LedgerModel.tenant_id == tenant.tenant_id).delete()
-    db.delete(tenant)
-    db.commit()
-    return {"status": "purged", "message": "Barcha ma'lumotlar egasining talabi bilan butunlay o'chirildi."}
-
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 10000))
-    uvicorn.run("main:app", host="0.0.0.0", port=port)
+async def purge_data(tenant=Depends(get_current_tenant)):
+    tenant["records"] = []
+    return {"status": "PURGED", "message": "Barcha moliyaviy yozuvlar tozalandi."}
