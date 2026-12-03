@@ -1,5 +1,7 @@
 import os
 import re
+import io
+import csv
 import json
 import uuid
 import sqlite3
@@ -10,10 +12,16 @@ from datetime import datetime, timezone
 from typing import List, Optional, Dict, Any
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, Header, Depends
+from fastapi import FastAPI, HTTPException, Header, Depends, UploadFile, File
 from fastapi.responses import HTMLResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
+
+try:
+    import openpyxl
+    HAS_OPENPYXL = True
+except ImportError:
+    HAS_OPENPYXL = False
 
 BASE_DIR = Path(__file__).resolve().parent
 INDEX_HTML_PATH = BASE_DIR / "index.html"
@@ -21,8 +29,8 @@ DB_PATH = BASE_DIR / "foxpay_autonomous.db"
 
 app = FastAPI(
     title="Foxpay Autonomous Analytics & Audit OS",
-    description="Banksiz avtonom hisob-kitob, fayllar generatsiyasi, kompaniya o'sishi va xatolarni aniqlovchi tizim.",
-    version="3.1.0"
+    description="CSV/Excel fayllarni avtomatik o'qish, hisob-kitob, kompaniya o'sishi va xatolarni aniqlovchi tizim.",
+    version="3.2.0"
 )
 
 app.add_middleware(
@@ -34,7 +42,7 @@ app.add_middleware(
 )
 
 
-# --- SQLITE MA'LUMOTLAR BAZASI (QO'SHIMCHA KUTUBXONASIZ) ---
+# --- SQLITE MA'LUMOTLAR BAZASI ---
 def get_db():
     conn = sqlite3.connect(str(DB_PATH), check_same_thread=False)
     conn.row_factory = sqlite3.Row
@@ -79,7 +87,7 @@ def init_db():
 init_db()
 
 
-# --- PYDANTIC MODELLAR (email-validator KUTUBXONASISIZ) ---
+# --- PYDANTIC MODELLAR ---
 class RegisterRequest(BaseModel):
     organization_name: str = Field(..., min_length=2, max_length=120)
     email: str = Field(..., min_length=5, max_length=120)
@@ -90,7 +98,7 @@ class RegisterRequest(BaseModel):
     @classmethod
     def validate_email_format(cls, v: str) -> str:
         v = v.strip()
-        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", v):
+        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+\$", v):
             raise ValueError("Email manzil noto'g'ri formatda kiritilgan.")
         return v
 
@@ -149,7 +157,7 @@ def get_current_tenant(x_api_key: Optional[str] = Header(None)) -> Dict[str, Any
 def analyze_company_health(tenant: Dict[str, Any]) -> Dict[str, Any]:
     records = tenant["records"]
     total_revenue = sum(r["gross_amount"] for r in records if r["record_type"] == "revenue")
-    total_expense = sum(r["gross_amount"] for r in records if r["record_type"] in ["expense", "payroll"])
+    total_expense = sum(r["gross_amount"] for r in records if r["record_type"] in ["expense", "payroll", "tax"])
     total_cogs = sum(r["cost_amount"] for r in records if r["record_type"] == "revenue")
     total_tax = sum(r["tax_amount"] for r in records)
     net_profit = total_revenue - total_expense - total_cogs - total_tax
@@ -176,7 +184,7 @@ def analyze_company_health(tenant: Dict[str, Any]) -> Dict[str, Any]:
         errors_detected.append({
             "severity": "KRITIK XATO",
             "location": "Umumiy Balans (P&L)",
-            "issue": f"Xarajatlar va soliqlar daromaddan ${abs(net_profit):,.2f} ga oshib ketgan. Kompaniya zarar bilan ishlamoqda.",
+            "issue": f"Xarajatlar va soliqlar daromaddan \${abs(net_profit):,.2f} ga oshib ketgan. Kompaniya zarar bilan ishlamoqda.",
             "fix": "Zararli xarajatlarni kamaytiring yoki mahsulot narxini kamida 15% ga qayta ko'rib chiqing."
         })
 
@@ -185,7 +193,7 @@ def analyze_company_health(tenant: Dict[str, Any]) -> Dict[str, Any]:
             errors_detected.append({
                 "severity": "XATO / MARJA PAST",
                 "location": f"Operatsiya #{r['id']} ({r['title']})",
-                "issue": f"Tannarx (${r['cost_amount']:,.2f}) tushumning 75% idan oshib ketgan. Sof marja deyarli yo'q.",
+                "issue": f"Tannarx (\${r['cost_amount']:,.2f}) tushumning 75% idan oshib ketgan. Sof marja deyarli yo'q.",
                 "fix": "Yetkazib beruvchi xarajatlarini pasaytiring yoki sotuv narxini oshiring."
             })
         if r["record_type"] == "revenue" and r["tax_rate"] == 0:
@@ -227,20 +235,55 @@ def analyze_company_health(tenant: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-# --- ENDPOINTLAR (RENDER HEALTH CHECK UCHUN HEAD VA GET) ---
+# --- AQLLI CSV / EXCEL PARSER YORDAMCHILARI ---
+def _parse_float(val: Any, default: float = 0.0) -> float:
+    if val is None:
+        return default
+    if isinstance(val, (int, float)):
+        return float(val)
+    cleaned = re.sub(r"[^\d.\-]", "", str(val).replace(",", "."))
+    try:
+        return float(cleaned) if cleaned else default
+    except ValueError:
+        return default
+
+
+def _normalize_record_type(raw_type: str, amount: float) -> str:
+    t = str(raw_type or "").strip().lower()
+    if any(k in t for k in ["rev", "income", "sale", "tushum", "daromad", "savdo", "kirim"]):
+        return "revenue"
+    if any(k in t for k in ["pay", "salary", "maosh", "ish haqi", "oylik"]):
+        return "payroll"
+    if any(k in t for k in ["tax", "soliq", "qqs"]):
+        return "tax"
+    if any(k in t for k in ["exp", "cost", "xarajat", "chiqim", "rasxod"]):
+        return "expense"
+    return "revenue" if amount >= 0 else "expense"
+
+
+def _find_col(headers: List[str], candidates: List[str]) -> Optional[int]:
+    for idx, h in enumerate(headers):
+        h_clean = h.strip().lower()
+        for c in candidates:
+            if c in h_clean:
+                return idx
+    return None
+
+
+# --- ENDPOINTLAR ---
 @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def serve_frontend():
     if INDEX_HTML_PATH.exists():
         return HTMLResponse(content=INDEX_HTML_PATH.read_text(encoding="utf-8"))
     return HTMLResponse(
-        content="<h1>Foxpay Autonomous OS API Ishlamoqda</h1><p>index.html fayli loyiha papkasida topilmadi.</p>",
+        content="<h1>Foxpay Autonomous OS API Ishlamoqda</h1><p>index.html fayli topilmadi.</p>",
         status_code=200
     )
 
 
 @app.api_route("/api/v1/health", methods=["GET", "HEAD"])
 async def health_check():
-    return {"status": "ONLINE", "engine": "Foxpay Autonomous Analytics & Audit OS v3.1"}
+    return {"status": "ONLINE", "engine": "Foxpay Autonomous Analytics & Audit OS v3.2", "excel_support": HAS_OPENPYXL}
 
 
 @app.post("/api/v1/register")
@@ -318,13 +361,160 @@ async def add_financial_record(req: FinancialRecordRequest, tenant=Depends(get_c
         conn.close()
 
     tenant["records"].append(record)
-    dashboard = analyze_company_health(tenant)
-
     return {
         "status": "RECORDED",
         "record": record,
-        "dashboard": dashboard
+        "dashboard": analyze_company_health(tenant)
     }
+
+
+# --- YANGI FUNKSIYA: TAYYOR EXCEL / CSV FAYLNI YUKLAB AVTOMATIK TAHLIL QILISH ---
+@app.post("/api/v1/files/upload-analyze")
+async def upload_and_analyze_file(file: UploadFile = File(...), tenant=Depends(get_current_tenant)):
+    filename = (file.filename or "").lower()
+    raw_bytes = await file.read()
+
+    if not raw_bytes:
+        raise HTTPException(status_code=400, detail="Yuklangan fayl bo'sh.")
+
+    rows: List[List[Any]] = []
+    if filename.endswith(".csv"):
+        try:
+            text = raw_bytes.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = raw_bytes.decode("latin-1")
+        sample = text[:2048]
+        delimiter = ";" if sample.count(";") > sample.count(",") else ","
+        reader = csv.reader(io.StringIO(text), delimiter=delimiter)
+        rows = [r for r in reader if any(cell.strip() for cell in r)]
+    elif filename.endswith(".xlsx") or filename.endswith(".xlsm"):
+        if not HAS_OPENPYXL:
+            raise HTTPException(status_code=500, detail="Serverda openpyxl o'rnatilmagan. CSV formatida yuklang.")
+        wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), data_only=True)
+        ws = wb.active
+        for r in ws.iter_rows(values_only=True):
+            if any(cell is not None and str(cell).strip() != "" for cell in r):
+                rows.append(list(r))
+    else:
+        raise HTTPException(status_code=400, detail="Faqat .CSV yoki .XLSX (Excel) fayllarni yuklash mumkin.")
+
+    if len(rows) < 2:
+        raise HTTPException(status_code=400, detail="Jadvalda kamida 1 ta sarlavha qatori va 1 ta ma'lumot qatori bo'lishi kerak.")
+
+    headers = [str(h or "") for h in rows[0]]
+    idx_type = _find_col(headers, ["turi", "type", "operatsiya", "yo'nalish", "yonalish"])
+    idx_title = _find_col(headers, ["tavsif", "nomi", "title", "description", "mahsulot", "item", "izoh"])
+    idx_cat = _find_col(headers, ["kategoriya", "category", "bo'lim", "bolim", "dept"])
+    idx_amount = _find_col(headers, ["summa", "amount", "tushum", "gross", "total", "miqdor", "narx"])
+    idx_cost = _find_col(headers, ["tannarx", "cost", "cogs", "xarajat"])
+    idx_tax = _find_col(headers, ["soliq", "tax", "qqs", "vat"])
+
+    # Agar ustun nomlari topilmasa, standart tartibni qo'llash
+    if idx_amount is None:
+        idx_amount = 2 if len(headers) > 2 else len(headers) - 1
+    if idx_title is None:
+        idx_title = 1 if len(headers) > 1 else 0
+
+    conn = get_db()
+    imported_count = 0
+    base_num = len(tenant["records"])
+
+    try:
+        for i, row in enumerate(rows[1:], start=1):
+            raw_amt = _parse_float(row[idx_amount] if idx_amount < len(row) else 0)
+            if raw_amt == 0:
+                continue
+
+            raw_type_val = str(row[idx_type]) if (idx_type is not None and idx_type < len(row)) else ""
+            rec_type = _normalize_record_type(raw_type_val, raw_amt)
+            gross_amount = abs(raw_amt)
+
+            title = str(row[idx_title]).strip() if (idx_title is not None and idx_title < len(row) and row[idx_title]) else f"Jadval qatori #{i}"
+            category = str(row[idx_cat]).strip() if (idx_cat is not None and idx_cat < len(row) and row[idx_cat]) else "Excel/CSV Import"
+            cost_amount = abs(_parse_float(row[idx_cost])) if (idx_cost is not None and idx_cost < len(row) and rec_type == "revenue") else 0.0
+
+            # Soliq foiz yoki summa ko'rinishida kiritilganini aniqlash
+            tax_rate = 0.12 if rec_type == "revenue" else 0.0
+            if idx_tax is not None and idx_tax < len(row) and row[idx_tax] is not None:
+                tax_val = abs(_parse_float(row[idx_tax]))
+                if 0 < tax_val <= 1:
+                    tax_rate = tax_val
+                elif 1 < tax_val <= 100 and tax_val < gross_amount * 0.5:
+                    tax_rate = round(tax_val / 100.0, 4)
+                elif tax_val == 0:
+                    tax_rate = 0.0
+
+            tax_amount = round(gross_amount * tax_rate, 2)
+            net_impact = (
+                round(gross_amount - cost_amount - tax_amount, 2)
+                if rec_type == "revenue"
+                else round(-gross_amount, 2)
+            )
+
+            rec_id = f"IMP-{base_num + imported_count + 1:04d}"
+            timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+            audit_hash = hashlib.sha256(f"{rec_id}:{title}:{gross_amount}:{timestamp}".encode()).hexdigest()
+
+            record = {
+                "id": rec_id,
+                "tenant_id": tenant["tenant_id"],
+                "timestamp": timestamp,
+                "record_type": rec_type,
+                "category": category,
+                "title": title,
+                "gross_amount": round(gross_amount, 2),
+                "cost_amount": round(cost_amount, 2),
+                "tax_rate": tax_rate,
+                "tax_amount": tax_amount,
+                "net_impact": net_impact,
+                "audit_hash": audit_hash
+            }
+
+            conn.execute(
+                """
+                INSERT INTO records (id, tenant_id, timestamp, record_type, category, title, gross_amount, cost_amount, tax_rate, tax_amount, net_impact, audit_hash)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    record["id"], record["tenant_id"], record["timestamp"], record["record_type"],
+                    record["category"], record["title"], record["gross_amount"], record["cost_amount"],
+                    record["tax_rate"], record["tax_amount"], record["net_impact"], record["audit_hash"]
+                )
+            )
+            tenant["records"].append(record)
+            imported_count += 1
+
+        conn.commit()
+    finally:
+        conn.close()
+
+    if imported_count == 0:
+        raise HTTPException(status_code=400, detail="Fayldan birorta ham yaroqli raqamli qator o'qilmadi.")
+
+    return {
+        "status": "IMPORTED_AND_ANALYZED",
+        "imported_rows": imported_count,
+        "filename": file.filename,
+        "dashboard": analyze_company_health(tenant)
+    }
+
+
+@app.get("/api/v1/files/sample-template")
+async def download_sample_csv_template():
+    """Foydalanuvchi o'z ma'lumotlarini to'ldirib yuklashi uchun tayyor namuna CSV shablon."""
+    sample_csv = (
+        "Turi,Kategoriya,Tavsif,Summa,Tannarx,Soliq_Foiz\n"
+        "revenue,Asosiy Savdo,Korporativ mijoz shartnomasi #01,25000,8000,12\n"
+        "revenue,E-Commerce,Onlayn do'kon haftalik savdosi,14000,11500,12\n"
+        "revenue,Eksport,Xalqaro dasturiy xizmat eksporti,18000,2000,0\n"
+        "expense,Marketing,Reklama va mijoz jalb qilish xarajati,4200,0,0\n"
+        "expense,Ofis va Server,Bulutli serverlar va ofis ijarasi,2800,0,0\n"
+    )
+    return Response(
+        content=sample_csv,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=Foxpay_Namuna_Jadval.csv"}
+    )
 
 
 @app.post("/api/v1/payroll/calculate")
@@ -420,9 +610,8 @@ async def generate_report_file(file_type: str, tenant=Depends(get_current_tenant
             lines.append(
                 f"{r['id']},{r['timestamp']},{r['record_type']},{r['category']},\"{safe_title}\",{r['gross_amount']},{r['cost_amount']},{r['tax_amount']},{r['net_impact']},{r['audit_hash']}"
             )
-        content = "\n".join(lines)
         return Response(
-            content=content,
+            content="\n".join(lines),
             media_type="text/csv; charset=utf-8",
             headers={"Content-Disposition": f"attachment; filename=Foxpay_PnL_Hisobot_{tenant['tenant_id']}.csv"}
         )
@@ -437,10 +626,10 @@ async def generate_report_file(file_type: str, tenant=Depends(get_current_tenant
             "====================================================================",
             "",
             "1. ASOSIY MOLIYAVIY KO'RSATKICHLAR (KPI):",
-            f"   - Umumiy Tushum (Revenue):      ${k['total_revenue']:,.2f}",
-            f"   - Umumiy Xarajat va Tannarx:    ${k['total_expense']:,.2f}",
-            f"   - Soliq Zaxirasi:               ${k['total_tax_reserved']:,.2f}",
-            f"   - Sof Foyda (Net Profit):       ${k['net_profit']:,.2f}",
+            f"   - Umumiy Tushum (Revenue):      \${k['total_revenue']:,.2f}",
+            f"   - Umumiy Xarajat va Tannarx:    \${k['total_expense']:,.2f}",
+            f"   - Soliq Zaxirasi:               \${k['total_tax_reserved']:,.2f}",
+            f"   - Sof Foyda (Net Profit):       \${k['net_profit']:,.2f}",
             f"   - Rentabellik (Profit Margin):  {k['profit_margin_pct']}%",
             f"   - Kompaniya O'sish Indeksi:     {k['growth_score']} / 100",
             "",
