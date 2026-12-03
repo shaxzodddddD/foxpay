@@ -3,111 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="Foxpay Autonomous Analytics OS — Enterprise Moliyaviy Tahlil, Excel/CSV Avto-Audit, O'sish Dashboardi va Xatolarni Aniqlash Tizimi.">
-    <title>Foxpay Enterprise OS — Avtonom Moliya, Excel/CSV Audit & Oʻsish Dashboardi</title>
+    <title>Foxpay Enterprise OS — Ultra, Max & Business AI Moliya va Audit Platformasi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-obsidian: #020617;
-            --bg-deep: #060D1F;
-            --bg-surface: rgba(15, 23, 42, 0.88);
-            --bg-card: rgba(15, 23, 42, 0.94);
+            --bg-surface: rgba(15, 23, 42, 0.9);
             --border-glass: rgba(51, 65, 85, 0.55);
-            --border-cyan: rgba(0, 242, 254, 0.45);
             --neon-cyan: #00F2FE;
-            --neon-blue: #38BDF8;
             --neon-emerald: #10B981;
-            --neon-amber: #F59E0B;
-            --neon-rose: #F43F5E;
-            --neon-purple: #A855F7;
+            --neon-gold: #F59E0B;
         }
-
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
+        * { box-sizing: border-box; scroll-behavior: smooth; }
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', sans-serif;
             background-color: var(--bg-obsidian);
             color: #F8FAFC;
             background-image:
-                radial-gradient(circle at 10% 8%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 15%, rgba(16, 185, 129, 0.07) 0%, transparent 40%),
-                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.05) 0%, transparent 45%);
+                radial-gradient(circle at 12% 10%, rgba(0, 242, 254, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.07) 0%, transparent 42%);
             min-height: 100vh;
             overflow-x: hidden;
         }
-
-        .font-mono-code {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #020617;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1E293B;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #00F2FE;
-        }
-
-        /* Glassmorphism Panels */
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
         .glass-panel {
             background: var(--bg-surface);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid var(--border-glass);
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .glass-panel:hover {
-            border-color: var(--border-cyan);
-            box-shadow: 0 12px 40px -12px rgba(0, 242, 254, 0.14);
-        }
-
-        .glass-card-static {
-            background: var(--bg-card);
             backdrop-filter: blur(20px);
             border: 1px solid var(--border-glass);
+            transition: all 0.25s ease;
         }
-
+        .glass-panel:hover {
+            border-color: rgba(0, 242, 254, 0.45);
+            box-shadow: 0 12px 40px -12px rgba(0, 242, 254, 0.14);
+        }
         .glass-input {
-            background: rgba(2, 6, 23, 0.96);
+            background: rgba(2, 6, 23, 0.95);
             border: 1px solid rgba(51, 65, 85, 0.85);
             color: #F8FAFC;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-
         .glass-input:focus {
             outline: none;
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.16);
+            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.15);
         }
-
-        .glass-input::placeholder {
-            color: #64748B;
-        }
-
-        /* Brand Gradients & Buttons */
         .text-gradient-fox {
             background: linear-gradient(135deg, #00F2FE 0%, #38BDF8 45%, #10B981 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
         .btn-cyan {
             background: linear-gradient(135deg, #00F2FE 0%, #3B82F6 100%);
             color: #020617;
@@ -116,43 +68,24 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .btn-cyan:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 0 36px rgba(0, 242, 254, 0.5);
-            filter: brightness(1.05);
-        }
-        .btn-cyan:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-            transform: none;
-        }
-
+        .btn-cyan:hover { transform: translateY(-1px); box-shadow: 0 0 35px rgba(0, 242, 254, 0.48); }
         .btn-emerald {
             background: linear-gradient(135deg, #10B981 0%, #059669 100%);
             color: #020617;
             font-weight: 800;
-            box-shadow: 0 0 22px rgba(16, 185, 129, 0.25);
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .btn-emerald:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 0 34px rgba(16, 185, 129, 0.45);
-        }
-
-        .btn-amber {
-            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+        .btn-emerald:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(16, 185, 129, 0.4); }
+        .btn-gold {
+            background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
             color: #020617;
-            font-weight: 800;
+            font-weight: 900;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.3);
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .btn-amber:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
-        }
-
-        /* Left Sidebar Navigation */
+        .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 0 38px rgba(245, 158, 11, 0.55); }
         .sidebar-nav-item {
             display: flex;
             align-items: center;
@@ -168,153 +101,70 @@
             transition: all 0.2s ease;
             cursor: pointer;
         }
-
-        .sidebar-nav-item:hover {
-            background: rgba(30, 41, 59, 0.75);
-            color: #FFFFFF;
-            border-color: rgba(51, 65, 85, 0.8);
-        }
-
+        .sidebar-nav-item:hover { background: rgba(30, 41, 59, 0.7); color: #FFFFFF; }
         .sidebar-nav-item.active {
             background: linear-gradient(90deg, rgba(0, 242, 254, 0.18) 0%, rgba(16, 185, 129, 0.08) 100%);
-            border-color: rgba(0, 242, 254, 0.65);
+            border-color: rgba(0, 242, 254, 0.6);
             color: #00F2FE;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.14);
         }
-
-        /* Cyber Background Grid */
-        .cyber-grid {
-            background-size: 46px 46px;
-            background-image:
-                linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
-        }
-
-        /* Status Pulse & Transitions */
         @keyframes pulseGlow {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(1.22); }
+            50% { opacity: 0.45; transform: scale(1.2); }
         }
-        .status-dot {
-            animation: pulseGlow 2s infinite;
-        }
-
-        @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-panel {
-            animation: fadeSlideIn 0.28s ease-out forwards;
-        }
-
-        /* Drag & Drop Active State */
-        .drop-active {
-            border-color: #00F2FE !important;
-            background: rgba(0, 242, 254, 0.08) !important;
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
-        }
-
-        /* Range Slider Custom Styling */
-        input[type=range] {
-            -webkit-appearance: none;
-            width: 100%;
-            background: transparent;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 6px;
-            background: #1E293B;
-            border-radius: 999px;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            height: 18px;
-            width: 18px;
-            border-radius: 50%;
-            background: #00F2FE;
-            cursor: pointer;
-            -webkit-appearance: none;
-            margin-top: -6px;
-            box-shadow: 0 0 12px rgba(0, 242, 254, 0.7);
-        }
+        .status-dot { animation: pulseGlow 2s infinite; }
     </style>
 </head>
 <body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
 
-    <!-- TOAST NOTIFICATIONS CONTAINER -->
-    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm"></div>
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-    <!-- MAIN APPLICATION SHELL -->
     <div class="flex min-h-screen">
 
-        <!-- ===================================================================== -->
-        <!-- LEFT SIDEBAR NAVIGATION (OPENS AUTOMATICALLY UPON COMPANY SIGN-UP)    -->
-        <!-- ===================================================================== -->
+        <!-- CHAP TOMONDAGI DOIMIY BOSHQARUV MENYUSI -->
         <aside id="leftSidebar" class="hidden w-76 shrink-0 bg-slate-950/98 border-r border-slate-800/90 flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40">
             <div>
-                <!-- Brand Header -->
-                <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-slate-900 border border-cyan-500/45 flex items-center justify-center p-1.5 shadow-lg shadow-cyan-500/10">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="w-full h-full">
-                                <g transform="translate(20, 15)">
-                                    <path fill="#00F2FE" d="M 160 125 A 90 90 0 0 1 290 125 L 315 95 A 130 130 0 0 0 135 95 Z" />
-                                    <path fill="#FF5A00" d="M 270 110 A 90 90 0 0 1 290 125 L 315 95 A 130 130 0 0 0 295 102 Z" />
-                                    <circle cx="225" cy="185" r="18" fill="#00F2FE" />
-                                    <path fill="#FF5A00" d="M 110 200 C 70 240 60 310 110 360 C 160 410 230 415 270 375 C 310 335 300 280 270 250 C 250 230 220 235 220 235 C 220 235 250 280 230 310 C 210 340 160 340 140 310 C 120 280 130 230 150 210 Z" />
-                                </g>
-                            </svg>
+                <div class="p-5 border-b border-slate-800/80 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 border border-cyan-500/40 flex items-center justify-center font-black text-cyan-400">
+                        FX
+                    </div>
+                    <div>
+                        <div class="text-lg font-black tracking-wider text-white leading-none">
+                            FOX<span class="text-cyan-400">PAY</span>
                         </div>
-                        <div>
-                            <div class="text-lg font-black tracking-wider text-white leading-none">
-                                FOX<span class="text-cyan-400">PAY</span>
-                            </div>
-                            <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest mt-1">
-                                ANALYTICS & AUDIT OS
-                            </div>
+                        <div class="text-[10px] font-bold text-amber-400 uppercase tracking-wider mt-1">
+                            ENTERPRISE AUDIT OS
                         </div>
                     </div>
-                    <button onclick="toggleMobileSidebar()" class="lg:hidden text-slate-400 hover:text-white text-xl">&times;</button>
                 </div>
 
-                <!-- Active Company Profile Card -->
-                <div class="p-4 mx-3 mt-4 rounded-2xl bg-slate-900/95 border border-slate-800 text-xs space-y-2">
-                    <div class="flex items-center justify-between">
+                <!-- Kompaniya va Joriy Tarif Kartasi -->
+                <div class="p-4 mx-3 mt-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 status-dot shrink-0"></span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot shrink-0"></span>
                             <span id="sidebarOrgName" class="font-bold text-white truncate">Kompaniya</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold">PRO</span>
+                        <span id="sidebarPlanBadge" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase">
+                            FREE
+                        </span>
                     </div>
-
-                    <div class="text-[11px] font-mono-code text-slate-400 flex justify-between pt-1 border-t border-slate-800/80">
-                        <span>Tugun ID:</span>
-                        <span id="sidebarTenantId" class="text-slate-200">---</span>
+                    <div class="text-[11px] font-mono-code text-slate-400 flex justify-between pt-1 border-t border-slate-800">
+                        <span>Limit:</span>
+                        <span id="sidebarQuotaText" class="text-slate-200">0 / 10</span>
                     </div>
-
                     <div class="text-[11px] font-mono-code text-slate-400 flex justify-between">
                         <span>Oʻsish Indeksi:</span>
                         <span id="sidebarGrowthBadge" class="text-emerald-400 font-bold">50 / 100</span>
                     </div>
-
-                    <div class="text-[11px] font-mono-code text-slate-400 flex justify-between">
-                        <span>Aniqlangan Xatolar:</span>
-                        <span id="sidebarErrorsBadge" class="text-rose-400 font-bold">0 ta</span>
-                    </div>
-
-                    <div class="pt-1 flex gap-1.5">
-                        <button onclick="copyApiKeyToClipboard()" class="flex-1 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-semibold text-cyan-400 hover:border-cyan-400 transition cursor-pointer">
-                            API Kalit
-                        </button>
-                        <button onclick="loadSampleScenarioData()" class="flex-1 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition cursor-pointer">
-                            Demo Yuklash
-                        </button>
-                    </div>
+                    <button onclick="switchWorkspaceTab('billing')" class="w-full py-1.5 mt-1 rounded-lg btn-gold text-[11px]">
+                        Tarifni Oshirish ($299 – $9,999)
+                    </button>
                 </div>
 
-                <!-- Left Navigation Menu (9 Comprehensive Modules) -->
+                <!-- Chap Tarafdagi Ishchi Bo'limlar -->
                 <div class="px-3 py-4 space-y-1">
                     <div class="px-3 pb-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
-                        Tahlil va Nazorat Boʻlimlari
+                        Asosiy Boshqaruv Boʻlimlari
                     </div>
 
                     <button id="nav-dashboard" onclick="switchWorkspaceTab('dashboard')" class="sidebar-nav-item active">
@@ -332,44 +182,29 @@
                         <span class="text-[10px] text-cyan-400">+</span>
                     </button>
 
-                    <button id="nav-simulator" onclick="switchWorkspaceTab('simulator')" class="sidebar-nav-item">
-                        <span>04. Oʻsish & Foyda Simulyatori</span>
-                        <span class="text-[10px] text-purple-400">360°</span>
-                    </button>
-
                     <button id="nav-payroll" onclick="switchWorkspaceTab('payroll')" class="sidebar-nav-item">
-                        <span>05. Xodimlar & Soliq Hisobi</span>
+                        <span>04. Xodimlar & Soliq Hisobi</span>
                         <span class="text-[10px] text-slate-400">&rarr;</span>
                     </button>
 
-                    <button id="nav-tax-planner" onclick="switchWorkspaceTab('tax-planner')" class="sidebar-nav-item">
-                        <span>06. Soliq Optimallashtirish</span>
-                        <span class="text-[10px] text-amber-400">QQS</span>
-                    </button>
-
-                    <div class="px-3 pt-3 pb-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
-                        Hujjatlar & Audit Jurnali
-                    </div>
-
                     <button id="nav-files" onclick="switchWorkspaceTab('files')" class="sidebar-nav-item">
-                        <span>07. Tayyor Fayllar Generatsiyasi</span>
+                        <span>05. Tayyor Fayllar Generatsiyasi</span>
                         <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">Export</span>
                     </button>
 
                     <button id="nav-audit-log" onclick="switchWorkspaceTab('audit-log')" class="sidebar-nav-item">
-                        <span>08. Toʻliq Audit Jurnali</span>
+                        <span>06. Toʻliq Audit Jurnali</span>
                         <span class="text-[10px] text-slate-400">&rarr;</span>
                     </button>
 
-                    <button id="nav-settings" onclick="switchWorkspaceTab('settings')" class="sidebar-nav-item">
-                        <span>09. Kompaniya Sozlamalari</span>
-                        <span class="text-[10px] text-slate-500">&#9881;</span>
+                    <button id="nav-billing" onclick="switchWorkspaceTab('billing')" class="sidebar-nav-item border-amber-500/30 text-amber-300">
+                        <span>07. Tariflar & Obuna ($299-$9,999)</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">VIP</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Sidebar Footer Controls -->
-            <div class="p-4 border-t border-slate-800/80 space-y-2 bg-slate-950">
+            <div class="p-4 border-t border-slate-800/80 space-y-2">
                 <button onclick="purgeTenantRecords()" class="w-full py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs font-bold text-amber-400 hover:bg-amber-500 hover:text-slate-950 transition cursor-pointer">
                     Yozuvlarni Tozalash
                 </button>
@@ -379,603 +214,281 @@
             </div>
         </aside>
 
-        <!-- ===================================================================== -->
-        <!-- RIGHT MAIN CONTENT WORKSPACE                                          -->
-        <!-- ===================================================================== -->
+        <!-- O'NG TOMONDAGI ASOSIY ISHCHI MAYDON -->
         <div class="flex-1 min-w-0 flex flex-col">
 
-            <!-- TOP TELEMETRY & NAVIGATION BAR -->
+            <!-- TOP HEADER -->
             <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <button id="mobileMenuBtn" onclick="toggleMobileSidebar()" class="hidden lg:hidden p-2 rounded-lg bg-slate-900 border border-slate-700 text-cyan-400">
-                            &#9776;
-                        </button>
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-lg font-black tracking-wider text-white">FOX<span class="text-cyan-400">PAY</span></span>
-                            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-semibold text-cyan-300">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot"></span>
-                                100% Banksiz • Excel/CSV Avto-Audit, Oʻsish va Xatolarni Aniqlash
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-3">
-                        <span id="serverStatusPill" class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono-code text-slate-400">
-                            Server: Tekshirilmoqda...
+                        <span class="text-lg font-black tracking-wider text-white">FOX<span class="text-cyan-400">PAY</span></span>
+                        <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-semibold text-cyan-300">
+                            Enterprise AI Financial Audit & Growth OS
                         </span>
-                        <div id="headerAuthActions">
-                            <button onclick="openAuthModal()" class="px-5 py-2 text-xs rounded-xl btn-cyan">
-                                Kompaniyani Ulash
-                            </button>
-                        </div>
+                    </div>
+                    <div id="headerAuthActions" class="flex items-center gap-3">
+                        <a href="#publicPricingSection" class="hidden sm:inline-block text-xs font-bold text-amber-400 hover:text-amber-300">
+                            Korporativ Tariflar ($299 – $9,999)
+                        </a>
+                        <button onclick="openAuthModal('free')" class="px-5 py-2 text-xs rounded-xl btn-cyan">
+                            Kompaniyani Ulash
+                        </button>
                     </div>
                 </div>
             </header>
 
-            <!-- ================================================================= -->
-            <!-- LANDING HERO SECTION (HIDDEN ONCE COMPANY REGISTERS)              -->
-            <!-- ================================================================= -->
-            <section id="landingHero" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 cyber-grid flex-1 flex flex-col justify-center">
-                <div class="max-w-5xl mx-auto text-center">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-xs font-bold text-emerald-300 mb-6">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
-                        Hech qanday Bank API talab etilmaydi • Tayyor Excel/CSV jadvalingizni yuklang
+            <!-- LANDING HERO + PUBLIC HIGH-TICKET PRICING SECTION -->
+            <div id="landingContainer">
+                <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/35 text-xs font-bold text-amber-300 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 status-dot"></span>
+                        Yirik Korxonalar, E-Commerce va Buxgalteriya Firmalari Uchun AI Audit Platformasi
                     </div>
-
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
-                        Kompaniya <span class="text-gradient-fox">Oʻsishi, Kamchiliklari va Xatolarini</span> Aniqlovchi AI Platforma
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                        Kompaniya <span class="text-gradient-fox">Oʻsishi, Kamchiliklari va Xatolarini</span> Aniqlovchi Tizim
                     </h1>
-
-                    <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed">
-                        Roʻyxatdan oʻtishingiz bilan ekranning <strong>chap tomonida barcha 9 ta boshqaruv boʻlimi</strong> ochiladi. Tayyor Excel yoki CSV faylingizni yuklang — tizim soniyalar ichida qayerda pul yoʻqotayotganingizni, xatolarni va oʻsish nuqtalarini koʻrsatib tayyor hisobot fayllarini yaratib beradi.
+                    <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed">
+                        Bank API ulamasdan tayyor Excel yoki CSV jadvallaringizni yuklang — sunʼiy intellekt soniyalar ichida qayerda zarar yoki xato borligini topadi, oʻsish indeksini hisoblaydi va tayyor hisobot fayllarini yaratib beradi.
                     </p>
-
-                    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <button onclick="openAuthModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-sm btn-cyan">
-                            Boshlash — Chap Menyuni Ochish
+                    <div class="mt-8 flex flex-wrap justify-center gap-4">
+                        <button onclick="openAuthModal('free')" class="px-8 py-4 rounded-2xl text-sm btn-cyan">
+                            Bepul Sinovdan Boshlash
                         </button>
-                        <a href="/api/v1/files/sample-template" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel text-sm font-bold text-slate-200 hover:border-cyan-400 transition">
-                            Namuna CSV Jadvalni Yuklab Olish
+                        <a href="#publicPricingSection" class="px-8 py-4 rounded-2xl text-sm btn-gold">
+                            Enterprise Tariflarni Koʻrish ($299 – $9,999)
                         </a>
                     </div>
+                </section>
 
-                    <!-- Feature Preview Cards -->
-                    <div class="mt-16 grid sm:grid-cols-3 gap-6 text-left">
-                        <div class="glass-panel p-6 rounded-3xl">
-                            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-black mb-4">01</div>
-                            <h3 class="text-base font-bold text-white">Excel & CSV Avto-Tahlil</h3>
-                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                                Savdo, xarajat va tannarx jadvallarini yuklang — tizim har bir qatorni avtomatik oʻqib, foyda va zarar balansini chiqaradi.
-                            </p>
-                        </div>
-
-                        <div class="glass-panel p-6 rounded-3xl">
-                            <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center font-black mb-4">02</div>
-                            <h3 class="text-base font-bold text-white">Xatolar va Kamchiliklar Auditi</h3>
-                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                                Qaysi mahsulot yoki shartnomada tannarx haddan tashqari yuqoriligini, soliq xavflarini va zarar nuqtalarini aniq koʻrsatadi.
-                            </p>
-                        </div>
-
-                        <div class="glass-panel p-6 rounded-3xl">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-black mb-4">03</div>
-                            <h3 class="text-base font-bold text-white">Tayyor Hujjatlar Generatsiyasi</h3>
-                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                                Bir tugma bosilganda Excel/CSV P&L jadvali, AI Audit xulosasi (.TXT) va Soliq deklaratsiyasi (.JSON) fayllari yuklanadi.
-                            </p>
-                        </div>
+                <!-- HIGH-TICKET PRICING GRID (PUBLIC LANDING) -->
+                <section id="publicPricingSection" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-900">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <h2 class="text-3xl sm:text-4xl font-black text-white">Korporativ va Biznes Tariflar</h2>
+                        <p class="text-sm text-slate-400 mt-2">Kompaniyangiz aylanmasi va maʼlumotlar hajmiga mos rejani tanlang</p>
                     </div>
-                </div>
-            </section>
+                    <div id="publicPricingGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </section>
+            </div>
 
-            <!-- ================================================================= -->
-            <!-- ACTIVE WORKSPACE MAIN AREA (VISIBLE AFTER REGISTRATION)           -->
-            <!-- ================================================================= -->
+            <!-- WORKSPACE CONTENT (RO'YXATDAN O'TGACH OCHILADI) -->
             <main id="workspaceMain" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
-                <!-- ============================================================= -->
-                <!-- MODULE 01: O'SISH, KAMCHILIKLAR VA XATOLAR DASHBOARDI         -->
-                <!-- ============================================================= -->
-                <section id="panel-dashboard" class="workspace-panel animate-panel space-y-6">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- 01. O'SISH, KAMCHILIKLAR VA XATOLAR DASHBOARDI -->
+                <section id="panel-dashboard" class="workspace-panel space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">JONLI ANALITIKA</span>
-                                <span id="dashboardRecordCount" class="text-xs text-slate-400 font-mono-code">0 ta operatsiya tahlil qilindi</span>
-                            </div>
-                            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">
-                                Kompaniya Oʻsishi, Kamchiliklar va Xatolar Dashboardi
-                            </h2>
+                            <h2 class="text-2xl font-black text-white">Kompaniya Oʻsishi, Kamchiliklar va Xatolar Dashboardi</h2>
+                            <p class="text-xs text-slate-400 mt-1">Real vaqtdagi moliyaviy holat, rentabellik va aniqlangan xatolar tahlili</p>
                         </div>
-                        <div class="flex flex-wrap gap-2.5">
+                        <div class="flex gap-2">
                             <button onclick="switchWorkspaceTab('upload')" class="px-4 py-2.5 rounded-xl btn-emerald text-xs">
                                 Excel / CSV Yuklash
                             </button>
                             <button onclick="switchWorkspaceTab('calculator')" class="px-4 py-2.5 rounded-xl btn-cyan text-xs">
-                                + Qoʻlda Hisob-Kitob
-                            </button>
-                            <button onclick="downloadGeneratedFile('audit_txt')" class="px-4 py-2.5 rounded-xl glass-panel text-xs font-bold text-slate-200 hover:border-cyan-400">
-                                Audit Hisobotini Yuklash
+                                + Qoʻlda Qoʻshish
                             </button>
                         </div>
                     </div>
 
-                    <!-- 5 EXECUTIVE KPI CARDS -->
+                    <!-- KPI CARDS -->
                     <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
                         <div class="glass-panel p-5 rounded-2xl">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs text-slate-400">Umumiy Tushum</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 font-bold">REVENUE</span>
-                            </div>
-                            <div id="kpiRevenue" class="text-2xl font-black text-white mt-2">$0.00</div>
-                            <div class="text-[11px] text-slate-500 mt-1">Barcha kirimlar yigʻindisi</div>
+                            <div class="text-xs text-slate-400">Umumiy Tushum</div>
+                            <div id="kpiRevenue" class="text-2xl font-black text-white mt-1">$0.00</div>
                         </div>
-
                         <div class="glass-panel p-5 rounded-2xl">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs text-slate-400">Xarajat & Tannarx</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 font-bold">COGS+EXP</span>
-                            </div>
-                            <div id="kpiExpense" class="text-2xl font-black text-rose-400 mt-2">$0.00</div>
-                            <div id="kpiExpenseRatio" class="text-[11px] text-slate-500 mt-1">Tushumning 0% qismi</div>
+                            <div class="text-xs text-slate-400">Xarajat & Tannarx</div>
+                            <div id="kpiExpense" class="text-2xl font-black text-rose-400 mt-1">$0.00</div>
                         </div>
-
                         <div class="glass-panel p-5 rounded-2xl">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs text-slate-400">Soliq Zaxirasi</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-bold">TAX</span>
-                            </div>
-                            <div id="kpiTax" class="text-2xl font-black text-amber-400 mt-2">$0.00</div>
-                            <div class="text-[11px] text-slate-500 mt-1">Avtomatik hisoblangan soliq</div>
+                            <div class="text-xs text-slate-400">Soliq Zaxirasi</div>
+                            <div id="kpiTax" class="text-2xl font-black text-amber-400 mt-1">$0.00</div>
                         </div>
-
                         <div class="glass-panel p-5 rounded-2xl">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs text-slate-400">Sof Foyda (Net)</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">NET</span>
-                            </div>
-                            <div id="kpiProfit" class="text-2xl font-black text-emerald-400 mt-2">$0.00</div>
-                            <div id="kpiMarginText" class="text-[11px] text-slate-500 mt-1">Rentabellik: 0.0%</div>
+                            <div class="text-xs text-slate-400">Sof Foyda (Net)</div>
+                            <div id="kpiProfit" class="text-2xl font-black text-emerald-400 mt-1">$0.00</div>
                         </div>
-
-                        <div class="glass-panel p-5 rounded-2xl border-cyan-500/45 bg-gradient-to-br from-slate-900 to-cyan-950/30">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs text-cyan-300 font-bold">Oʻsish Indeksi</span>
-                                <span id="growthStatusLabel" class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">BARQAROR</span>
-                            </div>
-                            <div class="flex items-baseline gap-2 mt-2">
-                                <span id="kpiGrowthScore" class="text-3xl font-black text-cyan-400">50</span>
-                                <span class="text-xs text-slate-400">/ 100 ball</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
-                                <div id="growthProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 50%"></div>
+                        <div class="glass-panel p-5 rounded-2xl border-cyan-500/40">
+                            <div class="text-xs text-cyan-300 font-bold">Oʻsish Indeksi</div>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <span id="kpiGrowthScore" class="text-2xl font-black text-cyan-400">50</span>
+                                <span class="text-xs text-slate-400">/ 100 (<span id="kpiMargin">0%</span>)</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- VISUAL CHARTS ROW (CHART.JS) -->
+                    <!-- CHART.JS GRAFIKLAR -->
                     <div class="grid lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-8 glass-panel p-6 rounded-3xl">
-                            <div class="flex items-center justify-between mb-4">
-                                <div>
-                                    <h3 class="text-base font-bold text-white">Moliyaviy Dinamika va Operatsiyalar Grafigi</h3>
-                                    <p class="text-xs text-slate-400">Har bir kiritilgan operatsiya boʻyicha tushum, xarajat va sof taʼsir</p>
-                                </div>
-                                <span class="text-[11px] font-mono-code text-cyan-400">Real-Time Chart</span>
-                            </div>
-                            <div class="h-64 w-full">
-                                <canvas id="financialTrendChart"></canvas>
-                            </div>
+                            <h3 class="text-base font-bold text-white mb-3">Operatsiyalar Dinamikasi va Sof Foyda Grafigi</h3>
+                            <div class="h-60 w-full"><canvas id="financialTrendChart"></canvas></div>
                         </div>
-
-                        <div class="lg:col-span-4 glass-panel p-6 rounded-3xl flex flex-col justify-between">
-                            <div>
-                                <h3 class="text-base font-bold text-white">Kapital Taqsimoti</h3>
-                                <p class="text-xs text-slate-400">Sof foyda, xarajatlar va soliq ulushi</p>
-                            </div>
-                            <div class="h-52 w-full flex items-center justify-center my-2">
-                                <canvas id="capitalBreakdownChart"></canvas>
-                            </div>
-                            <div class="text-[11px] text-center text-slate-400">
-                                Ideal koʻrsatkich: Sof foyda &ge; 25%
-                            </div>
+                        <div class="lg:col-span-4 glass-panel p-6 rounded-3xl">
+                            <h3 class="text-base font-bold text-white mb-3">Kapital Taqsimoti</h3>
+                            <div class="h-60 w-full"><canvas id="capitalBreakdownChart"></canvas></div>
                         </div>
                     </div>
 
-                    <!-- ERRORS & WEAKNESSES AUDIT DIAGNOSTIC GRID -->
+                    <!-- XATOLAR VA KAMCHILIKLAR BLOKI -->
                     <div class="grid lg:grid-cols-2 gap-6">
-                        <!-- Qayerda Xato Bo'lganini Ko'rsatuvchi Oyna -->
-                        <div class="glass-panel p-6 rounded-3xl border-rose-500/35">
-                            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
-                                <div>
-                                    <h3 class="text-base font-black text-rose-400">Qayerda Xato Boʻlgan? (AI Xatolar Auditi)</h3>
-                                    <p class="text-[11px] text-slate-400 mt-0.5">Zararli shartnomalar, haddan tashqari yuqori tannarx va balans xatolari</p>
-                                </div>
-                                <span id="errorCountBadge" class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">
-                                    0 ta xato
-                                </span>
+                        <div class="glass-panel p-6 rounded-3xl border-rose-500/30">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                                <h3 class="text-base font-black text-rose-400">Qayerda Xato Boʻlgan? (AI Audit)</h3>
+                                <span id="errorCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 text-xs font-bold">0 ta xato</span>
                             </div>
-                            <div id="errorsListContainer" class="space-y-3 text-xs max-h-80 overflow-y-auto pr-1">
-                                <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 text-slate-400">
-                                    Hozircha kritik xatolar aniqlanmadi. Chap menyudan <strong>"02. Excel / CSV Fayl Yuklash"</strong> orqali jadval yuklang yoki <strong>"Demo Yuklash"</strong> tugmasini bosib tahlilni sinab koʻring.
-                                </div>
-                            </div>
+                            <div id="errorsListContainer" class="space-y-3 text-xs"></div>
                         </div>
 
-                        <!-- Kompaniya Kamchiliklari va Strategik Yechimlar -->
-                        <div class="glass-panel p-6 rounded-3xl border-amber-500/35">
-                            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
-                                <div>
-                                    <h3 class="text-base font-black text-amber-400">Kompaniya Kamchiliklari va Oʻsish Tavsiyalari</h3>
-                                    <p class="text-[11px] text-slate-400 mt-0.5">Xarajatlar nisbati, soliq xavflari va foydani oshirish yoʻllari</p>
-                                </div>
-                                <span id="weaknessCountBadge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-                                    0 ta kamchilik
-                                </span>
+                        <div class="glass-panel p-6 rounded-3xl border-amber-500/30">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                                <h3 class="text-base font-black text-amber-400">Kompaniya Kamchiliklari va Yechimlar</h3>
+                                <span id="weaknessCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold">0 ta kamchilik</span>
                             </div>
-                            <div id="weaknessesListContainer" class="space-y-3 text-xs max-h-80 overflow-y-auto pr-1">
-                                <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 text-slate-400">
-                                    Maʼlumotlar kiritilgach, operatsion xarajatlar meʼyori, soliq zaxirasi va oʻsish tavsiyalari shu yerda shakllanadi.
-                                </div>
-                            </div>
+                            <div id="weaknessesListContainer" class="space-y-3 text-xs"></div>
                         </div>
                     </div>
                 </section>
 
-                <!-- ============================================================= -->
-                <!-- MODULE 02: EXCEL / CSV FAYL YUKLASH VA AVTO-TAHLIL            -->
-                <!-- ============================================================= -->
-                <section id="panel-upload" class="workspace-panel hidden animate-panel space-y-6">
+                <!-- 02. EXCEL / CSV FAYL YUKLASH -->
+                <section id="panel-upload" class="workspace-panel hidden space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-2xl font-black text-white">02. Tayyor Excel / CSV Jadvalni Yuklash va Avto-Tahlil</h2>
-                            <p class="text-xs text-slate-400 mt-1">Kompaniyangizning savdo yoki xarajat faylini yuklang — AI darhol xatolar va oʻsish dashboardini yaratadi.</p>
+                            <h2 class="text-2xl font-black text-white">02. Tayyor Excel / CSV Jadvalni Yuklash</h2>
+                            <p class="text-xs text-slate-400 mt-1">Jadvalni yuklang — AI darhol xatolar va oʻsish koʻrsatkichlarini hisoblaydi.</p>
                         </div>
-                        <a href="/api/v1/files/sample-template" class="px-4 py-2.5 rounded-xl glass-panel text-xs font-bold text-cyan-400 hover:border-cyan-400 transition">
+                        <a href="/api/v1/files/sample-template" class="px-4 py-2.5 rounded-xl glass-panel text-xs font-bold text-cyan-400">
                             Namuna CSV Shablonni Yuklab Olish
                         </a>
                     </div>
 
-                    <div class="grid lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl space-y-6">
-                            <div id="dropZone"
-                                 onclick="document.getElementById('excelCsvFileInput').click()"
-                                 ondragover="handleDragOver(event)"
-                                 ondragleave="handleDragLeave(event)"
-                                 ondrop="handleFileDrop(event)"
-                                 class="border-2 border-dashed border-cyan-500/45 hover:border-cyan-400 rounded-2xl p-10 text-center cursor-pointer bg-slate-950/75 transition">
-                                <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mx-auto mb-4 text-2xl font-black">
-                                    &#8679;
-                                </div>
-                                <div class="text-cyan-400 font-black text-lg">
-                                    Excel (.XLSX) yoki CSV (.CSV) faylni bu yerga tashlang yoki tanlang
-                                </div>
-                                <p class="text-xs text-slate-400 mt-2 max-w-md mx-auto">
-                                    Tizim ustunlarni avtomatik taniydi: <strong>Turi, Kategoriya, Tavsif, Summa, Tannarx, Soliq_Foiz</strong>
-                                </p>
-                                <div id="selectedFileName" class="mt-5 inline-block px-4 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono-code text-emerald-400">
-                                    Hozircha fayl tanlanmagan
-                                </div>
-                                <input type="file" id="excelCsvFileInput" accept=".csv,.xlsx,.xlsm" class="hidden" onchange="handleFileSelected(this)">
+                    <div class="glass-panel p-8 rounded-3xl max-w-3xl space-y-6">
+                        <div onclick="document.getElementById('excelCsvFileInput').click()" class="border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-10 text-center cursor-pointer bg-slate-950/70 transition">
+                            <div class="text-cyan-400 font-black text-lg">Excel (.XLSX) yoki CSV (.CSV) faylni tanlang</div>
+                            <p class="text-xs text-slate-400 mt-2">Ustunlar: Turi, Kategoriya, Tavsif, Summa, Tannarx, Soliq_Foiz</p>
+                            <div id="selectedFileName" class="mt-4 inline-block px-4 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono-code text-emerald-400">
+                                Fayl tanlanmagan
                             </div>
-
-                            <button id="uploadAnalyzeBtn" onclick="uploadAndAnalyzeExcelCsv()" class="w-full py-4 rounded-2xl text-sm btn-cyan">
-                                Faylni Yuklash va AI Tahlilni Ishga Tushirish
-                            </button>
+                            <input type="file" id="excelCsvFileInput" accept=".csv,.xlsx,.xlsm" class="hidden" onchange="handleFileSelected(this)">
                         </div>
-
-                        <div class="lg:col-span-5 glass-panel p-6 rounded-3xl space-y-4">
-                            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3">Jadval Ustunlari Qoʻllanmasi</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                Yuklanadigan Excel yoki CSV faylingiz quyidagi ustunlarni oʻz ichiga olsa, tahlil 100% aniqlikda ishlaydi:
-                            </p>
-                            <div class="space-y-2.5 text-xs font-mono-code">
-                                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                    <span class="text-cyan-400 font-bold">Turi:</span> <span class="text-slate-300">revenue (tushum) yoki expense (xarajat)</span>
-                                </div>
-                                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                    <span class="text-cyan-400 font-bold">Tavsif:</span> <span class="text-slate-300">Shartnoma yoki mahsulot nomi</span>
-                                </div>
-                                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                    <span class="text-cyan-400 font-bold">Summa:</span> <span class="text-slate-300">Umumiy pul miqdori (masalan: 15000)</span>
-                                </div>
-                                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                    <span class="text-cyan-400 font-bold">Tannarx:</span> <span class="text-slate-300">Mahsulot tannarxi (COGS)</span>
-                                </div>
-                                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                    <span class="text-cyan-400 font-bold">Soliq_Foiz:</span> <span class="text-slate-300">Masalan: 12 yoki 0</span>
-                                </div>
-                            </div>
-                        </div>
+                        <button id="uploadAnalyzeBtn" onclick="uploadAndAnalyzeExcelCsv()" class="w-full py-4 rounded-2xl text-sm btn-cyan">
+                            Faylni Yuklash va AI Tahlilni Ishga Tushirish
+                        </button>
                     </div>
                 </section>
 
-                <!-- ============================================================= -->
-                <!-- MODULE 03: CHUQUR HISOB-KITOB (QO'LDA P&L KIRITISH)           -->
-                <!-- ============================================================= -->
-                <section id="panel-calculator" class="workspace-panel hidden animate-panel space-y-6">
-                    <div>
-                        <h2 class="text-2xl font-black text-white">03. Chuqur Moliyaviy Hisob-Kitob (P&L) Moduli</h2>
-                        <p class="text-xs text-slate-400 mt-1">Alohida tushum yoki xarajatni kiriting — jonli kalkulyator sof foydani va xato ehtimolini darhol koʻrsatadi.</p>
-                    </div>
-
-                    <div class="grid lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl space-y-5">
-                            <div class="grid sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Operatsiya Turi</label>
-                                    <select id="recType" onchange="onCalcFormChange()" class="w-full px-4 py-3 rounded-xl glass-input text-sm font-semibold">
-                                        <option value="revenue">Tushum / Savdo (Revenue)</option>
-                                        <option value="expense">Operatsion Xarajat (Expense)</option>
-                                        <option value="tax">Soliq Toʻlovi (Tax)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Boʻlim / Kategoriya</label>
-                                    <input type="text" id="recCategory" value="Asosiy Savdo" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
-                                </div>
-                            </div>
-
+                <!-- 03. QO'LDA HISOB-KITOB -->
+                <section id="panel-calculator" class="workspace-panel hidden space-y-6">
+                    <h2 class="text-2xl font-black text-white">03. Chuqur Moliyaviy Hisob-Kitob Moduli</h2>
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl max-w-3xl space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Operatsiya Nomi / Shartnoma</label>
-                                <input type="text" id="recTitle" value="Korporativ B2B Shartnoma #205" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Operatsiya Turi</label>
+                                <select id="recType" onchange="toggleCostField()" class="w-full px-4 py-3 rounded-xl glass-input text-sm font-semibold">
+                                    <option value="revenue">Tushum / Savdo (Revenue)</option>
+                                    <option value="expense">Operatsion Xarajat (Expense)</option>
+                                    <option value="tax">Soliq Toʻlovi (Tax)</option>
+                                </select>
                             </div>
-
-                            <div class="grid sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Umumiy Summa (USD)</label>
-                                    <input type="number" id="recGross" value="15000" min="1" oninput="updateLiveCalcPreview()" class="w-full px-4 py-3 rounded-xl glass-input text-base font-black">
-                                </div>
-                                <div id="costInputWrapper">
-                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Tannarx / COGS (USD)</label>
-                                    <input type="number" id="recCost" value="5000" min="0" oninput="updateLiveCalcPreview()" class="w-full px-4 py-3 rounded-xl glass-input text-base font-bold">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Soliq Stavkasi</label>
-                                    <select id="recTaxRate" onchange="updateLiveCalcPreview()" class="w-full px-4 py-3 rounded-xl glass-input text-sm font-semibold">
-                                        <option value="0.12">12% QQS</option>
-                                        <option value="0.04">4% Aylanma Soliq</option>
-                                        <option value="0.15">15% Foyda Soligʻi</option>
-                                        <option value="0.00">0% Soliqsiz</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <button onclick="submitFinancialRecord()" class="w-full py-4 rounded-2xl text-sm btn-cyan">
-                                Hisoblash va Dashboardga Qoʻshish
-                            </button>
-                        </div>
-
-                        <!-- Live Pre-Check Box -->
-                        <div class="lg:col-span-5 glass-panel p-6 rounded-3xl flex flex-col justify-between space-y-4">
                             <div>
-                                <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3">Oldindan AI Tekshiruv (Pre-Audit)</h3>
-                                <div class="mt-4 space-y-3 text-xs">
-                                    <div class="flex justify-between p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                        <span class="text-slate-400">Kiritilayotgan Summa:</span>
-                                        <span id="prevGross" class="font-bold text-white">$15,000.00</span>
-                                    </div>
-                                    <div class="flex justify-between p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                        <span class="text-slate-400">Tannarx (COGS):</span>
-                                        <span id="prevCost" class="font-bold text-rose-400">$5,000.00</span>
-                                    </div>
-                                    <div class="flex justify-between p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                        <span class="text-slate-400">Soliq Zaxirasi:</span>
-                                        <span id="prevTax" class="font-bold text-amber-400">$1,800.00</span>
-                                    </div>
-                                    <div class="flex justify-between p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35">
-                                        <span class="text-emerald-300 font-bold">Kutilayotgan Sof Foyda:</span>
-                                        <span id="prevNet" class="font-black text-emerald-400 text-sm">$8,200.00</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div id="preAuditWarningBox" class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-200">
-                                Marja meʼyorda (54.7%). Ushbu operatsiya kompaniya oʻsish indeksini oshiradi.
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Boʻlim / Kategoriya</label>
+                                <input type="text" id="recCategory" value="Asosiy Savdo" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
                             </div>
                         </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Operatsiya Nomi / Shartnoma</label>
+                            <input type="text" id="recTitle" value="Korporativ Shartnoma #301" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Umumiy Summa (USD)</label>
+                                <input type="number" id="recGross" value="25000" min="1" class="w-full px-4 py-3 rounded-xl glass-input text-base font-black">
+                            </div>
+                            <div id="costInputWrapper">
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Tannarx / COGS (USD)</label>
+                                <input type="number" id="recCost" value="7500" min="0" class="w-full px-4 py-3 rounded-xl glass-input text-base font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Soliq Stavkasi</label>
+                                <select id="recTaxRate" class="w-full px-4 py-3 rounded-xl glass-input text-sm font-semibold">
+                                    <option value="0.12">12% QQS</option>
+                                    <option value="0.04">4% Aylanma Soliq</option>
+                                    <option value="0.15">15% Foyda Soligʻi</option>
+                                    <option value="0.00">0% Soliqsiz</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="submitFinancialRecord()" class="w-full py-4 rounded-2xl text-sm btn-cyan">
+                            Hisoblash va Dashboardga Qoʻshish
+                        </button>
                     </div>
                 </section>
 
-                <!-- ============================================================= -->
-                <!-- MODULE 04: O'SISH & FOYDA SIMULYATORI (WHAT-IF ENGINE)        -->
-                <!-- ============================================================= -->
-                <section id="panel-simulator" class="workspace-panel hidden animate-panel space-y-6">
-                    <div>
-                        <h2 class="text-2xl font-black text-white">04. Oʻsish va Sof Foyda Simulyatori (What-If Tahlil)</h2>
-                        <p class="text-xs text-slate-400 mt-1">Narxni oshirish yoki xarajatlarni qisqartirish kompaniyangizning yillik foydasiga qanday taʼsir qilishini sinab koʻring.</p>
-                    </div>
-
-                    <div class="grid lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-6 glass-panel p-6 sm:p-8 rounded-3xl space-y-6">
-                            <div>
-                                <div class="flex justify-between text-xs font-bold mb-2">
-                                    <span class="text-slate-300">Sotuv Hajmini Oshirish (%)</span>
-                                    <span id="simRevVal" class="text-cyan-400">+20%</span>
-                                </div>
-                                <input type="range" id="simRevSlider" min="-30" max="150" value="20" oninput="runGrowthSimulation()">
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between text-xs font-bold mb-2">
-                                    <span class="text-slate-300">Tannarx va Xarajatlarni Qisqartirish (%)</span>
-                                    <span id="simCostVal" class="text-emerald-400">-10%</span>
-                                </div>
-                                <input type="range" id="simCostSlider" min="-30" max="50" value="10" oninput="runGrowthSimulation()">
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between text-xs font-bold mb-2">
-                                    <span class="text-slate-300">Soliq Rejimi Stavkasi (%)</span>
-                                    <span id="simTaxVal" class="text-amber-400">12%</span>
-                                </div>
-                                <input type="range" id="simTaxSlider" min="0" max="20" value="12" oninput="runGrowthSimulation()">
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-6 glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-4">
-                            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3">Simulyatsiya Natijasi (12 Oylik Prognoz)</h3>
-                            <div class="grid grid-cols-2 gap-4">
-                                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                                    <div class="text-xs text-slate-400">Prognoz Tushum</div>
-                                    <div id="simProjRev" class="text-xl font-black text-white mt-1">$0.00</div>
-                                </div>
-                                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                                    <div class="text-xs text-slate-400">Prognoz Xarajat</div>
-                                    <div id="simProjExp" class="text-xl font-black text-rose-400 mt-1">$0.00</div>
-                                </div>
-                                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 col-span-2">
-                                    <div class="text-xs text-emerald-300 font-bold">Kutilayotgan Yangi Sof Foyda</div>
-                                    <div id="simProjNet" class="text-3xl font-black text-emerald-400 mt-1">$0.00</div>
-                                    <div id="simProjDelta" class="text-xs text-slate-300 mt-1">Hozirgi holatga nisbatan oʻzgarish: +$0.00</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ============================================================= -->
-                <!-- MODULE 05: XODIMLAR MAOSHI VA SOLIQ HISOBI                    -->
-                <!-- ============================================================= -->
-                <section id="panel-payroll" class="workspace-panel hidden animate-panel space-y-6">
-                    <div>
-                        <h2 class="text-2xl font-black text-white">05. Xodimlar Ish Haqi va Soliq Hisob-Kitobi</h2>
-                        <p class="text-xs text-slate-400 mt-1">Xodimlar maoshidan 12% daromad soligʻini avtomatik ajratish va xarajatlar balansiga kiritish.</p>
-                    </div>
-
+                <!-- 04. XODIMLAR MAOSHI VA SOLIQ -->
+                <section id="panel-payroll" class="workspace-panel hidden space-y-6">
+                    <h2 class="text-2xl font-black text-white">04. Xodimlar Ish Haqi va Soliq Hisobi</h2>
                     <div class="glass-panel p-6 sm:p-8 rounded-3xl max-w-3xl space-y-4">
                         <div class="grid grid-cols-2 gap-3">
-                            <input type="text" id="emp1Name" value="Sardor Alimov (Texnik Direktor)" class="px-4 py-3 rounded-xl glass-input text-xs">
-                            <input type="number" id="emp1Sal" value="3500" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
+                            <input type="text" id="emp1Name" value="Sardor Alimov (CTO)" class="px-4 py-3 rounded-xl glass-input text-xs">
+                            <input type="number" id="emp1Sal" value="4500" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
-                            <input type="text" id="emp2Name" value="Madina Karimova (Bosh Hisobchi)" class="px-4 py-3 rounded-xl glass-input text-xs">
-                            <input type="number" id="emp2Sal" value="2800" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
+                            <input type="text" id="emp2Name" value="Madina Karimova (CFO)" class="px-4 py-3 rounded-xl glass-input text-xs">
+                            <input type="number" id="emp2Sal" value="3800" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
                         </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <input type="text" id="emp3Name" value="Jasur Tursunov (Sotuv Menejeri)" class="px-4 py-3 rounded-xl glass-input text-xs">
-                            <input type="number" id="emp3Sal" value="2200" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <input type="text" id="emp4Name" value="Dilshod Rahimov (Logistika)" class="px-4 py-3 rounded-xl glass-input text-xs">
-                            <input type="number" id="emp4Sal" value="1800" class="px-4 py-3 rounded-xl glass-input text-xs font-bold">
-                        </div>
-
                         <button onclick="submitPayrollCalc()" class="w-full py-4 rounded-2xl text-sm btn-cyan">
                             Maoshlarni Hisoblash va Balansga Yozish
                         </button>
-
                         <pre id="payrollResultBox" class="hidden p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-mono-code text-emerald-300 overflow-x-auto"></pre>
                     </div>
                 </section>
 
-                <!-- ============================================================= -->
-                <!-- MODULE 06: SOLIQ OPTIMALLASHTIRISH VA REJALASHTIRISH          -->
-                <!-- ============================================================= -->
-                <section id="panel-tax-planner" class="workspace-panel hidden animate-panel space-y-6">
-                    <div>
-                        <h2 class="text-2xl font-black text-white">06. Soliq Rejalashtirish va Optimallashtirish Tahlili</h2>
-                        <p class="text-xs text-slate-400 mt-1">Turli soliq rejimlari (4% Aylanma, 12% QQS, 15% Foyda soligʻi) boʻyicha kompaniya yuklamasini taqqoslash.</p>
-                    </div>
-
-                    <div class="grid md:grid-cols-3 gap-6">
-                        <div class="glass-panel p-6 rounded-3xl space-y-3">
-                            <span class="px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-400 text-xs font-bold">4% AYLANMA SOLIGʻI</span>
-                            <div id="taxCompareTurnover" class="text-2xl font-black text-white pt-2">$0.00</div>
-                            <p class="text-xs text-slate-400">Kichik va oʻrta biznes uchun umumiy tushumdan 4% hisoblanadigan soddalashtirilgan rejim.</p>
-                        </div>
-
-                        <div class="glass-panel p-6 rounded-3xl space-y-3 border-amber-500/40">
-                            <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-400 text-xs font-bold">12% QQS (STANDART)</span>
-                            <div id="taxCompareVat" class="text-2xl font-black text-amber-400 pt-2">$0.00</div>
-                            <p class="text-xs text-slate-400">Yirik aylanmali korxonalar va B2B shartnomalar uchun standart qoʻshilgan qiymat soligʻi.</p>
-                        </div>
-
-                        <div class="glass-panel p-6 rounded-3xl space-y-3 border-emerald-500/40">
-                            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 text-xs font-bold">0% IT-PARK / EKSPORT</span>
-                            <div class="text-2xl font-black text-emerald-400 pt-2">$0.00</div>
-                            <p class="text-xs text-slate-400">Eksport xizmatlari va IT-rezidentlar uchun imtiyozli soliq stavkasi.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ============================================================= -->
-                <!-- MODULE 07: TAYYOR FAYLLAR GENERATSIYASI                       -->
-                <!-- ============================================================= -->
-                <section id="panel-files" class="workspace-panel hidden animate-panel space-y-6">
-                    <div>
-                        <h2 class="text-2xl font-black text-white">07. Tayyor Moliyaviy Fayllar va Hujjatlar Generatsiyasi</h2>
-                        <p class="text-xs text-slate-400 mt-1">Barcha hisob-kitoblar va Excel/CSV tahlillaringiz asosida bir tugma bilan tayyor hujjatlarni yuklab oling.</p>
-                    </div>
-
+                <!-- 05. TAYYOR FAYLLAR GENERATSIYASI -->
+                <section id="panel-files" class="workspace-panel hidden space-y-6">
+                    <h2 class="text-2xl font-black text-white">05. Tayyor Moliyaviy Fayllar Generatsiyasi</h2>
                     <div class="grid md:grid-cols-3 gap-6">
                         <div class="glass-panel p-6 rounded-3xl flex flex-col justify-between space-y-5">
                             <div>
                                 <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold">EXCEL / CSV</span>
                                 <h3 class="text-lg font-bold text-white mt-3">Foyda va Zarar (P&L) Jadvali</h3>
-                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                                    Barcha kirim, tannarx, soliq va sof foyda yozuvlari SHA-256 kriptografik audit kodi bilan tayyor Excel/CSV jadvalda.
-                                </p>
+                                <p class="text-xs text-slate-400 mt-2">Barcha yozuvlar SHA-256 audit kodi bilan tayyor CSV faylda.</p>
                             </div>
                             <button onclick="downloadGeneratedFile('pnl_csv')" class="w-full py-3.5 rounded-xl text-xs btn-emerald">
                                 P&L Jadvalini Yuklash (.CSV)
                             </button>
                         </div>
-
                         <div class="glass-panel p-6 rounded-3xl flex flex-col justify-between space-y-5">
                             <div>
                                 <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-bold">AI AUDIT XULOSASI</span>
                                 <h3 class="text-lg font-bold text-white mt-3">Xatolar va Oʻsish Hujjati</h3>
-                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                                    Kompaniyadagi xatolar, kamchiliklar, oʻsish indeksi va strategik tavsiyalar yozilgan rasmiy tahliliy xulosa.
-                                </p>
+                                <p class="text-xs text-slate-400 mt-2">Xatolar, kamchiliklar va oʻsish koʻrsatkichlari yozilgan tahliliy xulosa.</p>
                             </div>
                             <button onclick="downloadGeneratedFile('audit_txt')" class="w-full py-3.5 rounded-xl text-xs btn-cyan">
                                 AI Audit Hisobotini Yuklash (.TXT)
                             </button>
                         </div>
-
                         <div class="glass-panel p-6 rounded-3xl flex flex-col justify-between space-y-5">
                             <div>
                                 <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-bold">SOLIQ DEKLARATSIYASI</span>
                                 <h3 class="text-lg font-bold text-white mt-3">Soliq Hisoboti Fayli</h3>
-                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                                    1C, ERP va elektron soliq tizimlariga integratsiya qilish uchun tayyor tuzilgan JSON hisobot fayli.
-                                </p>
+                                <p class="text-xs text-slate-400 mt-2">ERP va 1C tizimlariga yuklash uchun tayyor JSON fayl.</p>
                             </div>
-                            <button onclick="downloadGeneratedFile('tax_json')" class="w-full py-3.5 rounded-xl text-xs btn-amber">
+                            <button onclick="downloadGeneratedFile('tax_json')" class="w-full py-3.5 rounded-xl text-xs btn-gold">
                                 Soliq Faylini Yuklash (.JSON)
                             </button>
                         </div>
                     </div>
                 </section>
 
-                <!-- ============================================================= -->
-                <!-- MODULE 08: TO'LIQ AUDIT JURNALI VA QIDIRUV                    -->
-                <!-- ============================================================= -->
-                <section id="panel-audit-log" class="workspace-panel hidden animate-panel space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <h2 class="text-2xl font-black text-white">08. Barcha Operatsiyalar Audit Jurnali</h2>
-                            <p class="text-xs text-slate-400 mt-1">Excel/CSV dan yuklangan va qoʻlda kiritilgan barcha moliyaviy yozuvlar</p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <input type="text" id="auditSearchInput" onkeyup="filterAuditTable()" placeholder="Operatsiya nomi boʻyicha qidirish..." class="px-4 py-2 rounded-xl glass-input text-xs w-64">
-                            <button onclick="downloadGeneratedFile('pnl_csv')" class="px-4 py-2 rounded-xl glass-panel text-xs font-bold text-cyan-400 cursor-pointer">
-                                CSV Yuklash
-                            </button>
-                        </div>
-                    </div>
-
+                <!-- 06. TO'LIQ AUDIT JURNALI -->
+                <section id="panel-audit-log" class="workspace-panel hidden space-y-6">
+                    <h2 class="text-2xl font-black text-white">06. Barcha Operatsiyalar Audit Jurnali</h2>
                     <div class="glass-panel rounded-3xl overflow-hidden border border-slate-800">
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="border-b border-slate-800 bg-slate-950/90 text-[11px] uppercase tracking-wider text-slate-400">
+                                    <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] uppercase text-slate-400">
                                         <th class="py-3.5 px-4">ID</th>
                                         <th class="py-3.5 px-4">Turi</th>
-                                        <th class="py-3.5 px-4">Kategoriya</th>
                                         <th class="py-3.5 px-4">Tavsif</th>
                                         <th class="py-3.5 px-4">Summa</th>
                                         <th class="py-3.5 px-4">Tannarx</th>
@@ -983,70 +496,37 @@
                                         <th class="py-3.5 px-4">Sof Taʼsir</th>
                                     </tr>
                                 </thead>
-                                <tbody id="auditTableBody" class="divide-y divide-slate-800/70 text-xs font-mono-code">
-                                    <tr>
-                                        <td colspan="8" class="py-8 text-center text-slate-500 font-sans">Hozircha yozuvlar yoʻq.</td>
-                                    </tr>
-                                </tbody>
+                                <tbody id="auditTableBody" class="divide-y divide-slate-800/70 text-xs font-mono-code"></tbody>
                             </table>
                         </div>
                     </div>
                 </section>
 
-                <!-- ============================================================= -->
-                <!-- MODULE 09: KOMPANIYA SOZLAMALARI VA API KALIT                 -->
-                <!-- ============================================================= -->
-                <section id="panel-settings" class="workspace-panel hidden animate-panel space-y-6">
+                <!-- 07. KORPORATIV TARIFLAR VA OBUNA BOSHQARUVI -->
+                <section id="panel-billing" class="workspace-panel hidden space-y-6">
                     <div>
-                        <h2 class="text-2xl font-black text-white">09. Kompaniya Profili va Zero-Knowledge Xavfsizlik</h2>
-                        <p class="text-xs text-slate-400 mt-1">Tashkilot identifikatori, maxfiy API kaliti va maʼlumotlar ustidan toʻliq nazorat</p>
+                        <h2 class="text-2xl font-black text-white">07. Korporativ Tariflar va Obuna Boshqaruvi</h2>
+                        <p class="text-xs text-slate-400 mt-1">Kompaniyangiz ehtiyojiga mos tarifni tanlang va limitlarni darhol kengaytiring</p>
                     </div>
-
-                    <div class="glass-panel p-6 sm:p-8 rounded-3xl max-w-2xl space-y-5">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Kompaniya Nomi</label>
-                            <div id="setOrgName" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm font-bold text-white">---</div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Tenant ID</label>
-                            <div id="setTenantId" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono-code text-cyan-400">---</div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Maxfiy API Kalit (X-API-Key)</label>
-                            <div class="flex gap-2">
-                                <input type="text" id="setApiKeyInput" readonly class="flex-1 px-4 py-3 rounded-xl glass-input text-xs font-mono-code text-emerald-400">
-                                <button onclick="copyApiKeyToClipboard()" class="px-4 py-3 rounded-xl btn-cyan text-xs">Nusxalash</button>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="workspacePricingGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
                 </section>
 
             </main>
-
-            <!-- FOOTER -->
-            <footer class="py-6 px-4 sm:px-6 lg:px-8 border-t border-slate-900 text-xs text-slate-500 mt-auto">
-                <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="font-bold text-slate-300">FOXPAY AUTONOMOUS ANALYTICS & AUDIT OS &copy; 2026</div>
-                    <div>100% Banksiz • Excel/CSV Avto-Audit • Oʻsish va Xatolarni Aniqlash Tizimi</div>
-                </div>
-            </footer>
-
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- REGISTRATION MODAL                                                    -->
-    <!-- ===================================================================== -->
+    <!-- RO'YXATDAN O'TISH MODALI -->
     <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="glass-panel max-w-md w-full p-7 rounded-3xl border border-slate-700 relative">
             <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
             <h3 class="text-xl font-black text-white">Kompaniya Kabinetini Ochish</h3>
-            <p class="text-xs text-slate-400 mt-1">Roʻyxatdan oʻtganingizdan soʻng chap tomonda barcha 9 ta boshqaruv boʻlimi ochiladi.</p>
+            <p class="text-xs text-slate-400 mt-1">Tanlangan tarif: <span id="modalSelectedPlanLabel" class="text-amber-400 font-bold uppercase">FREE</span></p>
 
             <form onsubmit="registerCompany(event)" class="mt-6 space-y-4">
+                <input type="hidden" id="regPlanCode" value="free">
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1">Kompaniya Nomi</label>
-                    <input type="text" id="regOrgName" required placeholder="Masalan: Ercors Global LLC" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
+                    <input type="text" id="regOrgName" required placeholder="Masalan: Ercors Holding LLC" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1">Korporativ Email</label>
@@ -1057,80 +537,184 @@
                     <select id="regIndustry" class="w-full px-4 py-3 rounded-xl glass-input text-sm">
                         <option value="E-Commerce & Savdo">E-Commerce & Savdo</option>
                         <option value="IT & SaaS Platforma">IT & SaaS Platforma</option>
+                        <option value="Buxgalteriya & Konsalting">Buxgalteriya & Konsalting</option>
                         <option value="Ishlab Chiqarish & Logistika">Ishlab Chiqarish & Logistika</option>
-                        <option value="Xizmat Ko'rsatish & Konsalting">Xizmat Koʻrsatish & Konsalting</option>
                     </select>
                 </div>
-                <button id="regSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl text-sm btn-cyan">
-                    Roʻyxatdan Oʻtish va Chap Menyuni Ochish
+                <button type="submit" class="w-full py-3.5 rounded-xl text-sm btn-cyan">
+                    Roʻyxatdan Oʻtish va Kabinetni Ochish
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- ENTERPRISE JAVASCRIPT CONTROLLER & CHART.JS ENGINE                    -->
-    <!-- ===================================================================== -->
-    <script>
-        let API_KEY = localStorage.getItem('fp_v3_api_key') || '';
-        let TENANT_ID = localStorage.getItem('fp_v3_tenant_id') || '';
-        let ORG_NAME = localStorage.getItem('fp_v3_org_name') || '';
+    <!-- TO'LOV VA TARIFNI FAOLLASHTIRISH MODALI -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full p-7 rounded-3xl border border-amber-500/40 relative space-y-5">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+            <div>
+                <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase">KORPORATIV OBUNA</span>
+                <h3 id="checkoutPlanTitle" class="text-2xl font-black text-white mt-2">Business Ultra</h3>
+                <div id="checkoutPlanPrice" class="text-3xl font-black text-gradient-gold mt-1">$4,999 / oy</div>
+            </div>
 
-        let CACHED_RECORDS = [];
-        let CACHED_KPIS = {
-            total_revenue: 0,
-            total_expense: 0,
-            total_tax_reserved: 0,
-            net_profit: 0,
-            profit_margin_pct: 0,
-            growth_score: 50
-        };
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs space-y-2 text-slate-300">
+                <div class="flex justify-between">
+                    <span>Kompaniya:</span>
+                    <span id="checkoutOrgName" class="font-bold text-white">---</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Toʻlov usuli:</span>
+                    <span class="text-cyan-400 font-semibold">Korporativ Invoys / Karta / USDT</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Toʻlov Tranzaksiya / Invoys Raqami</label>
+                <input type="text" id="checkoutRefInput" value="WIRE-2026-VIP" class="w-full px-4 py-3 rounded-xl glass-input text-xs font-mono-code">
+            </div>
+
+            <button onclick="confirmPlanUpgrade()" class="w-full py-4 rounded-2xl text-sm btn-gold">
+                Tarifni Faollashtirish va Limitlarni Ochish
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const PLANS_CATALOG = [
+            {
+                code: "free",
+                name: "Free (Sinov)",
+                price_usd: 0,
+                max_records: "10 ta yozuv",
+                badge: "Boshlang'ich",
+                highlight: false,
+                features: ["10 tagacha operatsiya tahlili", "Asosiy O'sish Dashboardi", "1 ta CSV eksport"]
+            },
+            {
+                code: "ultra",
+                name: "Ultra",
+                price_usd: 299,
+                max_records: "10,000 ta yozuv",
+                badge: "Pro Growth",
+                highlight: false,
+                features: ["10,000 tagacha Excel/CSV qatorlar", "To'liq AI Xatolar va Kamchiliklar Auditi", "Cheksiz P&L va Soliq fayllari"]
+            },
+            {
+                code: "max",
+                name: "Max",
+                price_usd: 999,
+                max_records: "100,000 ta yozuv",
+                badge: "Scale-Up",
+                highlight: false,
+                features: ["100,000 tagacha operatsiya", "What-If 360° Foyda Simulyatori", "Xodimlar maosh va soliq nazorati"]
+            },
+            {
+                code: "business",
+                name: "Business",
+                price_usd: 2999,
+                max_records: "500,000 ta yozuv",
+                badge: "Corporate",
+                highlight: true,
+                features: ["500,000 tagacha operatsiya", "To'liq REST API integratsiya", "Ko'p bo'limli moliyaviy konsolidatsiya"]
+            },
+            {
+                code: "business_ultra",
+                name: "Business Ultra",
+                price_usd: 4999,
+                max_records: "2,000,000 ta yozuv",
+                badge: "Enterprise",
+                highlight: true,
+                features: ["2,000,000 tagacha operatsiya", "1C / ERP to'g'ridan-to'g'ri eksport", "Shaxsiy AI audit qoidalari va 99.9% SLA"]
+            },
+            {
+                code: "business_max",
+                name: "Business Max",
+                price_usd: 9999,
+                max_records: "Cheksiz (Unlimited)",
+                badge: "VIP Institutional",
+                highlight: true,
+                features: ["Cheksiz operatsiyalar", "White-Label brending huquqi", "Alohida izolyatsiyalangan server va 24/7 muhandis"]
+            }
+        ];
+
+        let API_KEY = localStorage.getItem('fp_v4_api_key') || '';
+        let TENANT_ID = localStorage.getItem('fp_v4_tenant_id') || '';
+        let ORG_NAME = localStorage.getItem('fp_v4_org_name') || '';
+        let CURRENT_PLAN_CODE = localStorage.getItem('fp_v4_plan_code') || 'free';
+        let PENDING_UPGRADE_PLAN = null;
 
         let trendChartInstance = null;
         let breakdownChartInstance = null;
 
         document.addEventListener('DOMContentLoaded', () => {
-            checkServerHealth();
+            renderPricingCards();
             syncAuthUI();
-            updateLiveCalcPreview();
-            if (API_KEY) {
-                loadDashboardData();
-            }
+            if (API_KEY) loadDashboardData();
         });
 
         function showToast(msg, type = 'info') {
-            const container = document.getElementById('toastContainer');
+            const c = document.getElementById('toastContainer');
             const el = document.createElement('div');
             const styles = {
-                success: 'border-emerald-500/60 bg-slate-900/95 text-emerald-300',
-                error: 'border-rose-500/60 bg-slate-900/95 text-rose-300',
-                info: 'border-cyan-500/60 bg-slate-900/95 text-cyan-300'
+                success: 'border-emerald-500/60 bg-slate-900 text-emerald-300',
+                error: 'border-rose-500/60 bg-slate-900 text-rose-300',
+                info: 'border-cyan-500/60 bg-slate-900 text-cyan-300'
             };
-            el.className = `px-4 py-3 rounded-xl border text-xs font-semibold shadow-2xl backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
+            el.className = `px-4 py-3 rounded-xl border text-xs font-semibold shadow-xl ${styles[type] || styles.info}`;
             el.innerText = msg;
-            container.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 300);
-            }, 3500);
+            c.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
         }
 
-        async function checkServerHealth() {
-            const pill = document.getElementById('serverStatusPill');
-            try {
-                const start = performance.now();
-                const res = await fetch('/api/v1/health');
-                const ms = Math.round(performance.now() - start);
-                if (res.ok) {
-                    pill.innerText = `Server: ONLINE (${ms}ms)`;
-                    pill.className = 'hidden sm:inline-block px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/35 text-[11px] font-mono-code text-emerald-400';
-                }
-            } catch (e) {
-                pill.innerText = 'Server: OFFLINE';
-            }
+        function renderPricingCards() {
+            const buildHtml = (isWorkspace) => PLANS_CATALOG.map(p => {
+                const isCurrent = isWorkspace && CURRENT_PLAN_CODE === p.code;
+                const borderStyle = p.highlight ? 'border-amber-500/50 bg-gradient-to-b from-slate-900 to-amber-950/15' : 'border-slate-800';
+                const btnClass = p.price_usd >= 2999 ? 'btn-gold' : (p.price_usd > 0 ? 'btn-cyan' : 'glass-panel text-slate-200');
+                const btnLabel = isCurrent
+                    ? 'Joriy Faol Tarif'
+                    : (isWorkspace ? `${p.name} Tarifiga Oʻtish` : (p.price_usd === 0 ? 'Bepul Boshlash' : `${p.name} Bilan Boshlash`));
+
+                const actionAttr = isWorkspace
+                    ? (isCurrent ? 'disabled' : `onclick="openCheckoutModal('${p.code}')"`)
+                    : `onclick="openAuthModal('${p.code}')"`;
+
+                return `
+                    <div class="glass-panel p-6 rounded-3xl flex flex-col justify-between ${borderStyle}">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${p.highlight ? 'bg-amber-500/20 text-amber-300' : 'bg-cyan-500/15 text-cyan-300'}">
+                                    ${p.badge}
+                                </span>
+                                <span class="text-[11px] font-mono-code text-slate-400">${p.max_records}</span>
+                            </div>
+                            <h3 class="text-xl font-black text-white mt-4">${p.name}</h3>
+                            <div class="mt-2 flex items-baseline gap-1">
+                                <span class="text-3xl font-black ${p.highlight ? 'text-gradient-gold' : 'text-white'}">$${p.price_usd.toLocaleString()}</span>
+                                <span class="text-xs text-slate-400">/ oy</span>
+                            </div>
+                            <ul class="mt-5 space-y-2.5 text-xs text-slate-300 border-t border-slate-800/80 pt-4">
+                                ${p.features.map(f => `<li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">&#10003;</span> ${f}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <button ${actionAttr} class="w-full py-3.5 mt-6 rounded-xl text-xs font-extrabold ${btnClass} ${isCurrent ? 'opacity-60 cursor-default' : ''}">
+                            ${btnLabel}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const pubGrid = document.getElementById('publicPricingGrid');
+            const wsGrid = document.getElementById('workspacePricingGrid');
+            if (pubGrid) pubGrid.innerHTML = buildHtml(false);
+            if (wsGrid) wsGrid.innerHTML = buildHtml(true);
         }
 
-        function openAuthModal() {
+        function openAuthModal(planCode = 'free') {
+            document.getElementById('regPlanCode').value = planCode;
+            const plan = PLANS_CATALOG.find(p => p.code === planCode) || PLANS_CATALOG[0];
+            document.getElementById('modalSelectedPlanLabel').innerText = `${plan.name} ($${plan.price_usd.toLocaleString()}/oy)`;
             document.getElementById('authModal').classList.remove('hidden');
         }
 
@@ -1138,52 +722,58 @@
             document.getElementById('authModal').classList.add('hidden');
         }
 
-        function toggleMobileSidebar() {
-            const sb = document.getElementById('leftSidebar');
-            sb.classList.toggle('hidden');
-            sb.classList.toggle('fixed');
-            sb.classList.toggle('inset-y-0');
-            sb.classList.toggle('left-0');
+        function openCheckoutModal(planCode) {
+            const plan = PLANS_CATALOG.find(p => p.code === planCode);
+            if (!plan) return;
+            PENDING_UPGRADE_PLAN = plan;
+            document.getElementById('checkoutPlanTitle').innerText = plan.name;
+            document.getElementById('checkoutPlanPrice').innerText = `$${plan.price_usd.toLocaleString()} / oy`;
+            document.getElementById('checkoutOrgName').innerText = ORG_NAME;
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        async function confirmPlanUpgrade() {
+            if (!PENDING_UPGRADE_PLAN || !API_KEY) return;
+            const ref = document.getElementById('checkoutRefInput').value;
+            const res = await fetch('/api/v1/plans/upgrade', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-Key': API_KEY },
+                body: JSON.stringify({ plan_code: PENDING_UPGRADE_PLAN.code, payment_reference: ref })
+            });
+            const data = await res.json();
+            if (!res.ok) return showToast(data.detail || 'Xatolik', 'error');
+
+            CURRENT_PLAN_CODE = data.plan.code;
+            localStorage.setItem('fp_v4_plan_code', CURRENT_PLAN_CODE);
+            closeCheckoutModal();
+            renderPricingCards();
+            await loadDashboardData();
+            showToast(data.message, 'success');
         }
 
         function syncAuthUI() {
             const sidebar = document.getElementById('leftSidebar');
-            const hero = document.getElementById('landingHero');
+            const landing = document.getElementById('landingContainer');
             const main = document.getElementById('workspaceMain');
             const headerActions = document.getElementById('headerAuthActions');
-            const mobileBtn = document.getElementById('mobileMenuBtn');
 
             if (API_KEY) {
                 sidebar.classList.remove('hidden');
-                sidebar.classList.add('lg:flex');
-                mobileBtn.classList.remove('hidden');
-                hero.classList.add('hidden');
+                sidebar.classList.add('flex');
+                landing.classList.add('hidden');
                 main.classList.remove('hidden');
 
                 document.getElementById('sidebarOrgName').innerText = ORG_NAME;
-                document.getElementById('sidebarTenantId').innerText = TENANT_ID;
-                document.getElementById('setOrgName').innerText = ORG_NAME;
-                document.getElementById('setTenantId').innerText = TENANT_ID;
-                document.getElementById('setApiKeyInput').value = API_KEY;
-
-                headerActions.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono-code text-emerald-400 font-bold">
-                            ${ORG_NAME}
-                        </span>
-                    </div>
-                `;
+                headerActions.innerHTML = `<span class="text-xs font-mono-code text-emerald-400 font-bold">Faol: ${ORG_NAME}</span>`;
             } else {
                 sidebar.classList.add('hidden');
-                sidebar.classList.remove('lg:flex');
-                mobileBtn.classList.add('hidden');
-                hero.classList.remove('hidden');
+                sidebar.classList.remove('flex');
+                landing.classList.remove('hidden');
                 main.classList.add('hidden');
-                headerActions.innerHTML = `
-                    <button onclick="openAuthModal()" class="px-5 py-2 text-xs rounded-xl btn-cyan">
-                        Kompaniyani Ulash
-                    </button>
-                `;
             }
         }
 
@@ -1195,87 +785,17 @@
             document.querySelectorAll('.workspace-panel').forEach(p => p.classList.add('hidden'));
             const panel = document.getElementById(`panel-${tabName}`);
             if (panel) panel.classList.remove('hidden');
-
-            if (tabName === 'simulator') runGrowthSimulation();
         }
 
-        function copyApiKeyToClipboard() {
-            if (!API_KEY) return;
-            navigator.clipboard.writeText(API_KEY);
-            showToast('Maxfiy API kalit nusxalandi!', 'success');
-        }
-
-        // --- REGISTRATION ---
-        async function registerCompany(e) {
-            e.preventDefault();
-            const btn = document.getElementById('regSubmitBtn');
-            btn.disabled = true;
-            btn.innerText = 'Ulanmoqda...';
-
-            try {
-                const organization_name = document.getElementById('regOrgName').value;
-                const email = document.getElementById('regEmail').value;
-                const industry = document.getElementById('regIndustry').value;
-
-                const res = await fetch('/api/v1/register', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ organization_name, email, industry })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.detail || 'Roʻyxatdan oʻtishda xatolik');
-
-                API_KEY = data.api_key;
-                TENANT_ID = data.tenant_id;
-                ORG_NAME = data.organization_name;
-
-                localStorage.setItem('fp_v3_api_key', API_KEY);
-                localStorage.setItem('fp_v3_tenant_id', TENANT_ID);
-                localStorage.setItem('fp_v3_org_name', ORG_NAME);
-
-                closeAuthModal();
-                syncAuthUI();
-                switchWorkspaceTab('dashboard');
-                await loadDashboardData();
-                showToast(`${ORG_NAME} ulandi! Chap tomonda barcha 9 ta boʻlim ochildi.`, 'success');
-            } catch (err) {
-                showToast(err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerText = 'Roʻyxatdan Oʻtish va Chap Menyuni Ochish';
-            }
-        }
-
-        // --- EXCEL / CSV UPLOAD & DRAG-DROP ---
-        function handleDragOver(e) {
-            e.preventDefault();
-            document.getElementById('dropZone').classList.add('drop-active');
-        }
-
-        function handleDragLeave(e) {
-            e.preventDefault();
-            document.getElementById('dropZone').classList.remove('drop-active');
-        }
-
-        function handleFileDrop(e) {
-            e.preventDefault();
-            document.getElementById('dropZone').classList.remove('drop-active');
-            const files = e.dataTransfer.files;
-            if (files && files.length > 0) {
-                const input = document.getElementById('excelCsvFileInput');
-                input.files = files;
-                handleFileSelected(input);
-            }
+        function toggleCostField() {
+            const type = document.getElementById('recType').value;
+            document.getElementById('costInputWrapper').style.display = type === 'revenue' ? 'block' : 'none';
         }
 
         function handleFileSelected(input) {
             const label = document.getElementById('selectedFileName');
             if (input.files && input.files.length > 0) {
-                const file = input.files[0];
-                const sizeKb = (file.size / 1024).toFixed(1);
-                label.innerText = `Tanlandi: ${file.name} (${sizeKb} KB)`;
-            } else {
-                label.innerText = 'Hozircha fayl tanlanmagan';
+                label.innerText = `Tanlandi: ${input.files[0].name}`;
             }
         }
 
@@ -1284,93 +804,55 @@
             if (!input.files || input.files.length === 0) {
                 return showToast('Avval .CSV yoki .XLSX faylni tanlang!', 'error');
             }
+            const formData = new FormData();
+            formData.append('file', input.files[0]);
 
-            const btn = document.getElementById('uploadAnalyzeBtn');
-            btn.disabled = true;
-            btn.innerText = 'Fayl oʻqilmoqda va AI tahlil qilinmoqda...';
-
-            try {
-                const formData = new FormData();
-                formData.append('file', input.files[0]);
-
-                const res = await fetch('/api/v1/files/upload-analyze', {
-                    method: 'POST',
-                    headers: { 'X-API-Key': API_KEY },
-                    body: formData
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.detail || 'Faylni oʻqishda xatolik');
-
-                await loadDashboardData();
-                switchWorkspaceTab('dashboard');
-                showToast(`${data.imported_rows} ta qator tahlil qilindi va xatolar tekshirildi!`, 'success');
-            } catch (err) {
-                showToast(err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerText = 'Faylni Yuklash va AI Tahlilni Ishga Tushirish';
-            }
-        }
-
-        // --- ONE-CLICK DEMO DATA LOADER ---
-        async function loadSampleScenarioData() {
-            if (!API_KEY) return;
-            showToast('Namuna kompaniya maʼlumotlari yuklanmoqda...', 'info');
-            const demoRows = [
-                { record_type: 'revenue', category: 'B2B Shartnomalar', title: 'Korporativ Dasturiy Taʼminot #101', gross_amount: 32000, cost_amount: 7500, tax_rate: 0.12 },
-                { record_type: 'revenue', category: 'E-Commerce', title: 'Elektronika Savdo Partiyasi (Past marjali)', gross_amount: 18000, cost_amount: 15200, tax_rate: 0.12 },
-                { record_type: 'revenue', category: 'Eksport', title: 'Xalqaro Konsalting Xizmati', gross_amount: 14500, cost_amount: 2000, tax_rate: 0.0 },
-                { record_type: 'expense', category: 'Marketing', title: 'Target Reklama va SMM Byudjeti', gross_amount: 6400, cost_amount: 0, tax_rate: 0.0 },
-                { record_type: 'expense', category: 'Ofis & Infratuzilma', title: 'Bulutli Serverlar va Ofis Ijarasi', gross_amount: 3900, cost_amount: 0, tax_rate: 0.0 }
-            ];
-
-            for (const item of demoRows) {
-                await fetch('/api/v1/records/add', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-API-Key': API_KEY },
-                    body: JSON.stringify(item)
-                });
+            const res = await fetch('/api/v1/files/upload-analyze', {
+                method: 'POST',
+                headers: { 'X-API-Key': API_KEY },
+                body: formData
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (res.status === 402) switchWorkspaceTab('billing');
+                return showToast(data.detail || 'Xatolik', 'error');
             }
             await loadDashboardData();
             switchWorkspaceTab('dashboard');
-            showToast('5 ta demo operatsiya yuklandi! Dashboardda xatolar va oʻsish grafigini koʻring.', 'success');
+            showToast(`${data.imported_rows} ta qator tahlil qilindi!`, 'success');
         }
 
-        // --- MANUAL CALCULATOR ---
-        function onCalcFormChange() {
-            const type = document.getElementById('recType').value;
-            document.getElementById('costInputWrapper').style.display = type === 'revenue' ? 'block' : 'none';
-            updateLiveCalcPreview();
-        }
+        async function registerCompany(e) {
+            e.preventDefault();
+            const organization_name = document.getElementById('regOrgName').value;
+            const email = document.getElementById('regEmail').value;
+            const industry = document.getElementById('regIndustry').value;
+            const plan_code = document.getElementById('regPlanCode').value;
 
-        function updateLiveCalcPreview() {
-            const type = document.getElementById('recType').value;
-            const gross = parseFloat(document.getElementById('recGross').value) || 0;
-            const cost = type === 'revenue' ? (parseFloat(document.getElementById('recCost').value) || 0) : 0;
-            const taxRate = parseFloat(document.getElementById('recTaxRate').value) || 0;
+            const res = await fetch('/api/v1/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ organization_name, email, industry, plan_code })
+            });
+            const data = await res.json();
+            if (!res.ok) return showToast(data.detail || 'Xatolik', 'error');
 
-            const taxAmt = gross * taxRate;
-            const net = type === 'revenue' ? (gross - cost - taxAmt) : -gross;
+            API_KEY = data.api_key;
+            TENANT_ID = data.tenant_id;
+            ORG_NAME = data.organization_name;
+            CURRENT_PLAN_CODE = data.plan.code;
 
-            document.getElementById('prevGross').innerText = `$${gross.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-            document.getElementById('prevCost').innerText = `$${cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-            document.getElementById('prevTax').innerText = `$${taxAmt.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-            document.getElementById('prevNet').innerText = `${net >= 0 ? '+' : ''}$${net.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+            localStorage.setItem('fp_v4_api_key', API_KEY);
+            localStorage.setItem('fp_v4_tenant_id', TENANT_ID);
+            localStorage.setItem('fp_v4_org_name', ORG_NAME);
+            localStorage.setItem('fp_v4_plan_code', CURRENT_PLAN_CODE);
 
-            const warnBox = document.getElementById('preAuditWarningBox');
-            if (type === 'revenue' && gross > 0) {
-                const margin = ((net / gross) * 100).toFixed(1);
-                if (cost >= gross * 0.75) {
-                    warnBox.className = 'p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300';
-                    warnBox.innerText = `DIQQAT XATO XAVFI: Tannarx tushumning 75% idan yuqori! Sof marja atigi ${margin}%.`;
-                } else {
-                    warnBox.className = 'p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-xs text-emerald-300';
-                    warnBox.innerText = `Marja sogʻlom (${margin}%). Ushbu operatsiya kompaniya oʻsish indeksini yaxshilaydi.`;
-                }
-            } else {
-                warnBox.className = 'p-4 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-xs text-amber-300';
-                warnBox.innerText = `Ushbu operatsiya umumiy xarajatlarni $${gross.toLocaleString()} ga oshiradi.`;
-            }
+            closeAuthModal();
+            syncAuthUI();
+            renderPricingCards();
+            await loadDashboardData();
+            switchWorkspaceTab('dashboard');
+            showToast(`${ORG_NAME} ulandi!`, 'success');
         }
 
         async function submitFinancialRecord() {
@@ -1387,163 +869,87 @@
                 body: JSON.stringify({ record_type, category, title, gross_amount, cost_amount, tax_rate })
             });
             const data = await res.json();
-            if (!res.ok) return showToast(data.detail || 'Xatolik', 'error');
-
+            if (!res.ok) {
+                if (res.status === 402) switchWorkspaceTab('billing');
+                return showToast(data.detail || 'Xatolik', 'error');
+            }
             await loadDashboardData();
             switchWorkspaceTab('dashboard');
-            showToast('Operatsiya hisoblandi va Dashboard yangilandi!', 'success');
+            showToast('Hisob-kitob bajarildi!', 'success');
         }
 
-        // --- PAYROLL CALCULATOR ---
         async function submitPayrollCalc() {
             const employees = [
                 { name: document.getElementById('emp1Name').value, gross_salary: parseFloat(document.getElementById('emp1Sal').value) || 0 },
-                { name: document.getElementById('emp2Name').value, gross_salary: parseFloat(document.getElementById('emp2Sal').value) || 0 },
-                { name: document.getElementById('emp3Name').value, gross_salary: parseFloat(document.getElementById('emp3Sal').value) || 0 },
-                { name: document.getElementById('emp4Name').value, gross_salary: parseFloat(document.getElementById('emp4Sal').value) || 0 }
-            ].filter(e => e.gross_salary > 0);
-
+                { name: document.getElementById('emp2Name').value, gross_salary: parseFloat(document.getElementById('emp2Sal').value) || 0 }
+            ];
             const res = await fetch('/api/v1/payroll/calculate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-API-Key': API_KEY },
                 body: JSON.stringify({ employees, income_tax_rate: 0.12 })
             });
             const data = await res.json();
+            if (!res.ok) return showToast(data.detail || 'Xatolik', 'error');
             const box = document.getElementById('payrollResultBox');
             box.classList.remove('hidden');
             box.innerText = JSON.stringify(data.summary, null, 2);
             await loadDashboardData();
-            showToast('Oylik maoshlar va soliqlar hisoblanib balansga kiritildi!', 'success');
+            showToast('Maosh hisoblandi!', 'success');
         }
 
-        // --- WHAT-IF GROWTH SIMULATOR ---
-        function runGrowthSimulation() {
-            const revChange = parseFloat(document.getElementById('simRevSlider').value) || 0;
-            const costCut = parseFloat(document.getElementById('simCostSlider').value) || 0;
-            const taxPct = parseFloat(document.getElementById('simTaxSlider').value) || 0;
-
-            document.getElementById('simRevVal').innerText = `${revChange >= 0 ? '+' : ''}${revChange}%`;
-            document.getElementById('simCostVal').innerText = `-${costCut}%`;
-            document.getElementById('simTaxVal').innerText = `${taxPct}%`;
-
-            const baseRev = CACHED_KPIS.total_revenue > 0 ? CACHED_KPIS.total_revenue : 50000;
-            const baseExp = CACHED_KPIS.total_expense > 0 ? CACHED_KPIS.total_expense : 25000;
-            const baseNet = CACHED_KPIS.total_revenue > 0 ? CACHED_KPIS.net_profit : 19000;
-
-            const projRev = baseRev * (1 + revChange / 100);
-            const projExp = baseExp * (1 - costCut / 100);
-            const projTax = projRev * (taxPct / 100);
-            const projNet = projRev - projExp - projTax;
-            const delta = projNet - baseNet;
-
-            document.getElementById('simProjRev').innerText = `$${projRev.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-            document.getElementById('simProjExp').innerText = `$${projExp.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-            document.getElementById('simProjNet').innerText = `$${projNet.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-            document.getElementById('simProjDelta').innerText = `Hozirgi holatga nisbatan oʻzgarish: ${delta >= 0 ? '+' : ''}$${delta.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-        }
-
-        // --- LOAD ANALYTICS, CHARTS & AUDIT LOG ---
         async function loadDashboardData() {
             if (!API_KEY) return;
             const res = await fetch('/api/v1/dashboard/analytics', {
                 headers: { 'X-API-Key': API_KEY }
             });
             if (!res.ok) return;
-
             const data = await res.json();
             const k = data.analytics.kpis;
-            CACHED_KPIS = k;
-            CACHED_RECORDS = data.records || [];
+            const plan = data.plan;
 
-            // Update KPI Cards
-            document.getElementById('kpiRevenue').innerText = `$${k.total_revenue.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-            document.getElementById('kpiExpense').innerText = `$${k.total_expense.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-            document.getElementById('kpiTax').innerText = `$${k.total_tax_reserved.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-            document.getElementById('kpiProfit').innerText = `$${k.net_profit.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-            document.getElementById('kpiProfit').className = `text-2xl font-black mt-2 ${k.net_profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            CURRENT_PLAN_CODE = plan.code;
+            document.getElementById('sidebarPlanBadge').innerText = plan.name;
+            const maxRecLabel = plan.max_records >= 999999999 ? 'Cheksiz' : plan.max_records.toLocaleString();
+            document.getElementById('sidebarQuotaText').innerText = `${data.analytics.total_records} / ${maxRecLabel}`;
 
-            const expRatio = k.total_revenue > 0 ? ((k.total_expense / k.total_revenue) * 100).toFixed(1) : '0.0';
-            document.getElementById('kpiExpenseRatio').innerText = `Tushumning ${expRatio}% qismi`;
-            document.getElementById('kpiMarginText').innerText = `Rentabellik: ${k.profit_margin_pct}%`;
-            document.getElementById('dashboardRecordCount').innerText = `${data.analytics.total_records} ta operatsiya tahlil qilindi`;
-
-            // Update Growth Index
+            document.getElementById('kpiRevenue').innerText = `$${k.total_revenue.toLocaleString()}`;
+            document.getElementById('kpiExpense').innerText = `$${k.total_expense.toLocaleString()}`;
+            document.getElementById('kpiTax').innerText = `$${k.total_tax_reserved.toLocaleString()}`;
+            document.getElementById('kpiProfit').innerText = `$${k.net_profit.toLocaleString()}`;
             document.getElementById('kpiGrowthScore').innerText = k.growth_score;
+            document.getElementById('kpiMargin').innerText = `${k.profit_margin_pct}%`;
             document.getElementById('sidebarGrowthBadge').innerText = `${k.growth_score} / 100`;
-            document.getElementById('growthProgressBar').style.width = `${k.growth_score}%`;
-            document.getElementById('growthStatusLabel').innerText =
-                k.growth_score >= 75 ? 'YUQORI OʻSISH' : (k.growth_score >= 50 ? 'BARQAROR' : 'XAVFLI ZONA');
 
-            // Update Tax Planner Comparison
-            document.getElementById('taxCompareTurnover').innerText = `$${(k.total_revenue * 0.04).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-            document.getElementById('taxCompareVat').innerText = `$${(k.total_revenue * 0.12).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-
-            // Render Errors List
             const errs = data.analytics.errors_detected || [];
             document.getElementById('errorCountBadge').innerText = `${errs.length} ta xato`;
-            document.getElementById('sidebarErrorsBadge').innerText = `${errs.length} ta`;
             const errBox = document.getElementById('errorsListContainer');
-
-            if (errs.length === 0) {
-                errBox.innerHTML = `
-                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 leading-relaxed">
-                        <strong>[OK] Kritik xatolar topilmadi.</strong> Barcha operatsiyalarda marja va balans nazorat ostida.
-                    </div>
-                `;
-            } else {
-                errBox.innerHTML = errs.map(e => `
-                    <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/40 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="font-black text-rose-400">[${e.severity}]</span>
-                            <span class="font-mono-code text-[11px] text-slate-300">${e.location}</span>
-                        </div>
-                        <div class="text-slate-200 leading-relaxed">${e.issue}</div>
-                        <div class="text-emerald-400 font-semibold pt-1 border-t border-rose-500/20">
-                            Yechim: ${e.fix}
-                        </div>
+            errBox.innerHTML = errs.length === 0
+                ? `<div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">Kritik xatolar topilmadi.</div>`
+                : errs.map(e => `
+                    <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/40 space-y-1">
+                        <div class="font-bold text-rose-300">[${e.severity}] — ${e.location}</div>
+                        <div class="text-slate-200">${e.issue}</div>
+                        <div class="text-emerald-400 font-semibold">Yechim: ${e.fix}</div>
                     </div>
                 `).join('');
-            }
 
-            // Render Weaknesses & Recommendations
             const weaks = data.analytics.weaknesses || [];
             document.getElementById('weaknessCountBadge').innerText = `${weaks.length} ta kamchilik`;
             const weakBox = document.getElementById('weaknessesListContainer');
-
-            let weakHtml = weaks.map(w => `
-                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/35 space-y-1">
+            weakBox.innerHTML = weaks.map(w => `
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1">
                     <div class="font-bold text-amber-300">${w.area}</div>
-                    <div class="text-slate-200 leading-relaxed">${w.detail}</div>
+                    <div class="text-slate-200">${w.detail}</div>
                 </div>
+            `).join('') + (data.analytics.recommendations || []).map(r => `
+                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-cyan-300">Tavsiya: ${r}</div>
             `).join('');
 
-            weakHtml += (data.analytics.recommendations || []).map(r => `
-                <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 leading-relaxed">
-                    <strong>Strategik Tavsiya:</strong> ${r}
-                </div>
-            `).join('');
-
-            weakBox.innerHTML = weakHtml;
-
-            // Render Audit Table
-            renderAuditTable(CACHED_RECORDS);
-
-            // Render Charts
-            renderVisualCharts(CACHED_RECORDS, k);
-            runGrowthSimulation();
-        }
-
-        function renderAuditTable(records) {
             const tbody = document.getElementById('auditTableBody');
-            if (!records || records.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500 font-sans">Hozircha yozuvlar yoʻq.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = records.map(r => `
-                <tr class="hover:bg-slate-900/70 transition">
+            tbody.innerHTML = (data.records || []).map(r => `
+                <tr class="hover:bg-slate-900/60">
                     <td class="py-3 px-4 text-cyan-400 font-bold">${r.id}</td>
                     <td class="py-3 px-4 uppercase text-slate-300">${r.record_type}</td>
-                    <td class="py-3 px-4 text-slate-400 font-sans">${r.category}</td>
                     <td class="py-3 px-4 text-white font-sans">${r.title}</td>
                     <td class="py-3 px-4 text-white">$${r.gross_amount.toLocaleString()}</td>
                     <td class="py-3 px-4 text-slate-400">$${r.cost_amount.toLocaleString()}</td>
@@ -1553,108 +959,43 @@
                     </td>
                 </tr>
             `).join('');
+
+            renderCharts(data.records || [], k);
+            renderPricingCards();
         }
 
-        function filterAuditTable() {
-            const q = (document.getElementById('auditSearchInput').value || '').toLowerCase();
-            const filtered = CACHED_RECORDS.filter(r =>
-                r.title.toLowerCase().includes(q) ||
-                r.category.toLowerCase().includes(q) ||
-                r.id.toLowerCase().includes(q)
-            );
-            renderAuditTable(filtered);
-        }
-
-        // --- CHART.JS VISUALIZATION ENGINE ---
-        function renderVisualCharts(records, kpis) {
-            const ordered = [...records].reverse().slice(-12);
-            const labels = ordered.length > 0 ? ordered.map(r => r.id) : ['Boshlangʻich'];
-            const grossSeries = ordered.length > 0 ? ordered.map(r => r.gross_amount) : [0];
-            const netSeries = ordered.length > 0 ? ordered.map(r => r.net_impact) : [0];
-
-            // 1. Trend Bar/Line Chart
-            const ctxTrend = document.getElementById('financialTrendChart').getContext('2d');
+        function renderCharts(records, kpis) {
+            const ordered = [...records].reverse().slice(-10);
+            const ctx1 = document.getElementById('financialTrendChart').getContext('2d');
             if (trendChartInstance) trendChartInstance.destroy();
-
-            trendChartInstance = new Chart(ctxTrend, {
+            trendChartInstance = new Chart(ctx1, {
                 type: 'bar',
                 data: {
-                    labels: labels,
+                    labels: ordered.length ? ordered.map(r => r.id) : ['Boshlangʻich'],
                     datasets: [
-                        {
-                            label: 'Umumiy Summa ($)',
-                            data: grossSeries,
-                            backgroundColor: 'rgba(0, 242, 254, 0.55)',
-                            borderColor: '#00F2FE',
-                            borderWidth: 1,
-                            borderRadius: 6
-                        },
-                        {
-                            label: 'Sof Taʼsir ($)',
-                            data: netSeries,
-                            backgroundColor: 'rgba(16, 185, 129, 0.7)',
-                            borderColor: '#10B981',
-                            borderWidth: 1,
-                            borderRadius: 6
-                        }
+                        { label: 'Summa ($)', data: ordered.length ? ordered.map(r => r.gross_amount) : [0], backgroundColor: 'rgba(0,242,254,0.6)' },
+                        { label: 'Sof Taʼsir ($)', data: ordered.length ? ordered.map(r => r.net_impact) : [0], backgroundColor: 'rgba(16,185,129,0.75)' }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { labels: { color: '#CBD5E1', font: { size: 11 } } }
-                    },
-                    scales: {
-                        x: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.25)' } },
-                        y: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.25)' } }
-                    }
-                }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#CBD5E1' } } } }
             });
 
-            // 2. Capital Breakdown Doughnut Chart
-            const ctxBreak = document.getElementById('capitalBreakdownChart').getContext('2d');
+            const ctx2 = document.getElementById('capitalBreakdownChart').getContext('2d');
             if (breakdownChartInstance) breakdownChartInstance.destroy();
-
-            const netVal = Math.max(0, kpis.net_profit);
-            const expVal = Math.max(0, kpis.total_expense);
-            const taxVal = Math.max(0, kpis.total_tax_reserved);
-            const hasAny = (netVal + expVal + taxVal) > 0;
-
-            breakdownChartInstance = new Chart(ctxBreak, {
+            const vals = [Math.max(0, kpis.net_profit), Math.max(0, kpis.total_expense), Math.max(0, kpis.total_tax_reserved)];
+            breakdownChartInstance = new Chart(ctx2, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Sof Foyda', 'Xarajat & Tannarx', 'Soliq Zaxirasi'],
-                    datasets: [{
-                        data: hasAny ? [netVal, expVal, taxVal] : [1, 0, 0],
-                        backgroundColor: hasAny
-                            ? ['#10B981', '#F43F5E', '#F59E0B']
-                            : ['rgba(51, 65, 85, 0.5)', 'transparent', 'transparent'],
-                        borderWidth: 0
-                    }]
+                    labels: ['Sof Foyda', 'Xarajat', 'Soliq'],
+                    datasets: [{ data: vals.some(v => v > 0) ? vals : [1, 0, 0], backgroundColor: ['#10B981', '#F43F5E', '#F59E0B'], borderWidth: 0 }]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '68%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { color: '#CBD5E1', font: { size: 11 }, padding: 12 }
-                        }
-                    }
-                }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#CBD5E1' } } } }
             });
         }
 
-        // --- FILE DOWNLOADS ---
         async function downloadGeneratedFile(fileType) {
-            if (!API_KEY) return;
-            const res = await fetch(`/api/v1/files/generate/${fileType}`, {
-                headers: { 'X-API-Key': API_KEY }
-            });
-            if (!res.ok) return showToast('Fayl yaratishda xatolik yuz berdi', 'error');
-
+            const res = await fetch(`/api/v1/files/generate/${fileType}`, { headers: { 'X-API-Key': API_KEY } });
+            if (!res.ok) return showToast('Xatolik', 'error');
             const blob = await res.blob();
             const extMap = { pnl_csv: 'csv', audit_txt: 'txt', tax_json: 'json' };
             const url = URL.createObjectURL(blob);
@@ -1662,19 +1003,14 @@
             a.href = url;
             a.download = `Foxpay_${fileType}_${TENANT_ID}.${extMap[fileType]}`;
             a.click();
-            showToast('Tayyor hisobot fayli yuklab olindi!', 'success');
+            showToast('Fayl yuklab olindi!', 'success');
         }
 
-        // --- PURGE & LOGOUT ---
         async function purgeTenantRecords() {
-            if (!confirm("Barcha kiritilgan moliyaviy yozuvlar bazadan o'chirilsinmi?")) return;
-            await fetch('/api/v1/privacy/purge', {
-                method: 'DELETE',
-                headers: { 'X-API-Key': API_KEY }
-            });
-            CACHED_RECORDS = [];
+            if (!confirm("Barcha yozuvlar o'chirilsinmi?")) return;
+            await fetch('/api/v1/privacy/purge', { method: 'DELETE', headers: { 'X-API-Key': API_KEY } });
             await loadDashboardData();
-            showToast('Barcha yozuvlar tozalandi.', 'info');
+            showToast('Tozalandi.', 'info');
         }
 
         function logoutSession() {
@@ -1682,9 +1018,9 @@
             API_KEY = '';
             TENANT_ID = '';
             ORG_NAME = '';
-            CACHED_RECORDS = [];
+            CURRENT_PLAN_CODE = 'free';
             syncAuthUI();
-            showToast('Kabinetdan chiqildi.', 'info');
+            renderPricingCards();
         }
     </script>
 </body>
